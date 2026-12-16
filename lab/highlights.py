@@ -65,7 +65,13 @@ EVENTS = [   # (regex on the event string, score, text or None = the string itse
     (r'^echo game', 3, 'the echo game: the person says a word and waits for its try', 'the echo game', 'lesson'), (r'^word lesson:.*yes!', 6, 'the word lesson: its try is praised', 'praised', 'lesson'),
     (r'^word lesson:.*names the (\w+)', 3, 'the word lesson: the person names the {1}', 'the {1} is named', 'lesson'), (r'^word lesson', 2, None, 'word lesson', 'lesson'),
     (r'^light lesson:.*explains', 4, 'the light lesson: the person explains the switch', 'the light lesson', 'lesson'), (r'^light lesson', 2, None, 'light lesson', 'lesson'),
-    (r'^did you say', 4, 'the person asks: did you say that?', 'did you say', 'talk'), (r'^the person leaves it alone', 5, 'the person leaves it alone', 'left alone', 'alone'),
+    (r'^did you say "(.+?)"', 5, 'the person hears something like "{1}" in its sound and asks back: did you say {1}?', 'did you say {1}?', 'talk'),
+    (r'^did you say', 4, 'the person asks: did you say that?', 'did you say', 'talk'),
+    (r'^word lesson:.*answers its sound with the name - "(.+?)"', 5, 'the word lesson: the person answers its sound with the word "{1}"', 'answered with "{1}"', 'lesson'),
+    (r'^it called out at the light - "(.+?)"', 3, 'it calls out at the light: "{1}"', 'calls "{1}" at the light', 'call'),
+    (r'^called: "(.+?)" \(they are coming\)', 5, 'it calls "{1}", and they are coming', 'calls "{1}": they come', 'call'),
+    (r'^called: "(.+?)" \(acknowledged\)', 4, 'it calls "{1}" and the person answers it', 'calls "{1}": answered', 'call'),
+    (r'^it cried hungry: "(.+?)" \(the milk is coming\)', 7, 'it cries from hunger, a sound like "{1}", and the milk is coming', 'cries "{1}": the milk comes', 'cry'), (r'^the person leaves it alone', 5, 'the person leaves it alone', 'left alone', 'alone'),
     (r'^the person is back with it', 4, 'the person is back with it', 'the person is back', 'alone'), (r'^the person stops short', 2, None, 'the person stops short', 'person'),
     (r'^person lifts the (\w+)', 2, 'the person lifts the {1}', 'the person lifts the {1}', 'person'), (r'^person puts the (\w+)', 2, 'the person puts the {1} down', 'the person puts the {1}', 'person'),
     (r'^person touches the (\w+)', 2, 'the person touches the {1}', 'the person touches the {1}', 'person'), (r'^person looks at the (\w+)', 2, 'the person looks at the {1}', 'joint attention', 'person'),
@@ -79,8 +85,16 @@ EVENTS = [(re.compile(p), s, t, ti, k) for p, s, t, ti, k in EVENTS]
 def moments(frames, world, memory):
     """[{i, score, kind, text, title}] for every notable moment of the day; memory: {'handled': [...]} across the life so far (updated here)"""
     out = []; lamp_first = True; handled = set(memory.setdefault('handled', [])); today_handled = set()
+    words = set(memory.setdefault('words', [])); today_words = set(); first_sound = memory.get('firstSound')
     for i, f in enumerate(frames):
         l9 = f.get('life9') or {}; drv = f.get('driver')
+        if f.get('said'):                                                          # (patch 2) its own sounds
+            own = f.get('own')
+            if not first_sound:
+                first_sound = True; memory['firstSound'] = {'day': memory.get('dayNow', 0), 'i': i}
+                out.append({'i': i, 'score': 9, 'kind': 'speech', 'text': 'it makes the first sound of its life' + (f', and it comes out close to the word "{own}"' if own else ', a mumble that is no word yet'), 'title': 'its first sound'})
+            elif own and own not in words and own not in today_words:
+                today_words.add(own); out.append({'i': i, 'score': 5, 'kind': 'speech', 'text': f'its sound comes out close to the word "{own}" for the first time in its life', 'title': f'first "{own}"'})
         for c in (l9.get('change') or []):
             k, by, t = c.get('kind'), c.get('by'), c.get('thing')
             sub = {'t': nice(t), 'into': nice(c.get('into')), 'on': nice(c.get('on')), 'of': nice(c.get('of'))}
@@ -113,7 +127,7 @@ def moments(frames, world, memory):
         if th.get('steps'): out.append({'i': i, 'score': 5, 'kind': 'think', 'text': f"it stops and thinks: {th['steps']} step{'s' if th['steps'] != 1 else ''} ahead in its head before it acts", 'title': 'thinks before acting'})
         if f.get('said') and f.get('understood') and not any(o['i'] == i and o['kind'] == 'understood' for o in out):
             out.append({'i': i, 'score': 8, 'kind': 'understood', 'text': f'it says "{f["understood"]}" and is understood', 'title': f'says {f["understood"]}'})
-    memory['handled'] = sorted(handled | today_handled)
+    memory['handled'] = sorted(handled | today_handled); memory['words'] = sorted(words | today_words)
     return out
 
 # ---------- 2. the segments ----------
@@ -150,6 +164,8 @@ def template(ctx, segs):
         txt = '. '.join(m['text'][0].upper() + m['text'][1:] for m in s['facts'][:2]) + '.'
         items.append({'title': s['title'][0].upper() + s['title'][1:], 'text': f"{ctx['clock'](s['facts'][0]['i'])}. " + txt})
     intro = f"Day {ctx['day']} of {ctx['life']}: {ctx['moments']} moments, about {ctx['minutes']} minutes of its life." + (f" Today: {ctx['today']}." if ctx['today'] else '')
+    sp = ctx['summary'].get('speech') or {}
+    if sp: intro += f" Listen for its own voice: it makes {sp['sounds']} sounds today" + (f", and the ones closest to a word sound like {', '.join(sp['closestToWords'][:3])}" if sp['closestToWords'] else ', none of them a word yet') + '.'
     sm = ctx['summary']; outro = f"By the end of the day it lifted things {sm['lifts']} time{'s' if sm['lifts'] != 1 else ''}, handled {sm['thingsHandled']} different things, went back to a thing from memory {sm['returnsFromMemory']} time{'s' if sm['returnsFromMemory'] != 1 else ''}, made {sm['said']} sounds, was understood {sm['understood']} time{'s' if sm['understood'] != 1 else ''}, and put the light on by itself {sm['lightsSelf']} time{'s' if sm['lightsSelf'] != 1 else ''}."
     return {'intro': intro, 'outro': outro, 'items': items, 'by': 'template'}
 
@@ -158,7 +174,11 @@ SYS = ("You write the narration of a short documentary video about a baby robot:
        "simulation recorded them. Write what the narrator says over each moment. Rules: present tense; warm, plain English for a general audience, no jargon; "
        "one or two sentences, at most 30 words each; say only what the facts say and never invent causes, feelings or events; when a fact is about memory, a "
        "first time, speaking and being understood, asking for help, a conflict of wants or thinking before acting, add a few words on why it matters for a baby. "
-       "Also write an intro (what day of which life this is, what the day holds) and an outro (the day's numbers in words), at most two sentences each. "
+       "The baby's own language matters most to the watchers: 'summary.speech' says how many sounds it made, which words its sounds came closest to, "
+       "which words the person understood, and whether today holds the first sound of its life; the purple bubble on the picture shows what its inner voice "
+       "sounds like and whether it decides to say it out loud. In the intro, after the day, tell the watchers in one sentence what to listen for in its voice today; "
+       "in the outro, say in words how its language went (sounds, closest words, understood). Speak slowly: short sentences, a full stop between thoughts. When an item says dark is true, say that it happens in the dark, without sight; when held_by_person is true, that it is in the person's arms. "
+       "Also write an intro (what day of which life this is, what the day holds, what to listen for) and an outro (the day's numbers in words, its language), at most three sentences each. "
        "Answer with JSON only: {\"intro\": \"...\", \"outro\": \"...\", \"items\": [{\"title\": \"at most 6 words\", \"text\": \"...\"}]} with exactly as many items as given, in the same order.")
 
 def llm(ctx, segs, model):
@@ -200,13 +220,36 @@ def speak(text, path, speaker):
         except Exception: pass
         _voice = (v, SynthesisConfig)
     v, SC = _voice
-    chunks = list(v.synthesize(text, syn_config=SC(speaker_id=int(speaker), length_scale=1.05)))
+    chunks = list(v.synthesize(text, syn_config=SC(speaker_id=int(speaker), length_scale=1.22, sentence_silence=0.35)))
     a = np.concatenate([c.audio_float_array for c in chunks]).astype(np.float32); sr = chunks[0].sample_rate
     n16 = int(round(len(a) * 16000 / sr)); w = np.interp(np.linspace(0, len(a) - 1, n16), np.arange(len(a)), a)
     w = np.concatenate([np.zeros(1600, np.float32), w, np.zeros(4000, np.float32)])          # a tenth of a second before, a quarter after
     pcm = np.clip(w * 0.95 / max(1e-6, float(np.abs(w).max())) * 0.8, -1, 1); pcm = (pcm * 32767).astype('<i2')
     with wave.open(path, 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(16000); f.writeframes(pcm.tobytes())
     return round(len(pcm) / 16000, 2)
+
+# ---------- the setup explainer, once per life ----------
+SETUP = [
+    ('What you are watching', "This is a baby robot. It is a neural network that is born knowing nothing, and lives day by day in a simulated family home: a kitchen, a bedroom, "
+     "a living room and a bathroom. It has an eye, ears, a mouth, a hand and wheels. The family carries it, feeds it, talks to it, names things for it and plays games with it. "
+     "Every night it learns from what happened in its day. Nobody writes its words or its moves: everything it does comes out of the network."),
+    ('How to read the picture', "The purple bubble is its inner voice: the sound its mouth would make, and whether it decides to say it out loud or stay quiet. "
+     "The yellow label is what the network would do next. Beside the room you see what its eye sees, what it believes, how it feels, its decision and its hand. "
+     "The day and the clock are at the top. When a special moment happens, a card like this one appears, and the narrator tells you what you see."),
+]
+
+def make_setup(key, args):
+    od = os.path.join(OUT, key); os.makedirs(od, exist_ok=True); p = os.path.join(od, 'setup.json')
+    if os.path.exists(p) and not args.force: return
+    life = re.sub(r'^(\d)-life$', r'life \1', key.replace('curriculum_', '')).replace('life', 'life ').replace('-s', ', seed ').replace('_cont', ' (continued)')
+    parts = []
+    for k, (title, text) in enumerate(SETUP):
+        if k == 0: text = text.replace('This is a baby robot.', f'This is {life}: a baby robot.')
+        part = {'title': title, 'text': text}
+        if not args.no_voice: wp = 'setup-%d.wav' % (k + 1); part['wav'] = wp; part['dur'] = speak(text, os.path.join(od, wp), args.speaker)
+        parts.append(part)
+    json.dump({'key': key, 'life': life, 'parts': parts, 'made': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}, open(p, 'w'))
+    print(f'{key}: setup explainer, {len(parts)} parts' + (f", {sum(x.get('dur', 0) for x in parts):.0f} s" if not args.no_voice else ''))
 
 # ---------- one day ----------
 def day_doc(key, day):
@@ -217,17 +260,25 @@ def day_doc(key, day):
 def make_day(key, day, args):
     d, p = day_doc(key, day)
     if d is None: print('no such day:', p); return False
+    try: make_setup(key, args)
+    except Exception as e: print('  setup explainer failed:', str(e)[:160])
     eps = d.get('episodes') or []; ep = next((e for e in eps if e.get('kind') == 'live'), eps[0] if eps else None)
     if not ep or not ep.get('frames'): print('no frames:', p); return False
     fr = ep['frames']; n = len(fr); world = d.get('world') or {}
     od = os.path.join(OUT, key); os.makedirs(od, exist_ok=True); mp = os.path.join(od, 'memory.json')
     memory = json.load(open(mp)) if os.path.exists(mp) else {}
+    memory['dayNow'] = day
     if memory.get('day', 0) >= day and not args.force: memory = dict(memory)           # an older day made again: the memory stays as it is
     ms = moments(fr, world, memory); segs = segments(ms, n, args.max)
     today = next((str(e)[6:].strip() for f in fr[:40] for e in (f.get('events') or []) if str(e).startswith('today:')), '')
     lifts = sum(1 for m in ms if m['kind'] == 'hand:lift'); handled = len({m['title'].split('the ')[-1] for m in ms if m['kind'].startswith('hand:')})
     summary = {'lifts': lifts, 'thingsHandled': handled, 'returnsFromMemory': sum(1 for m in ms if m['kind'] == 'memory'), 'thoughtFirst': sum(1 for m in ms if m['kind'] == 'think'), 'said': sum(1 for f in fr if f.get('said')), 'understood': sum(1 for m in ms if m['kind'] == 'understood'), 'lightsSelf': sum(1 for m in ms if m['kind'] == 'lamp'),
                'carriedMoments': sum(1 for f in fr if f.get('driver') != 'self'), 'bumps': sum(1 for m in ms if m['kind'] == 'bump')}
+    import collections
+    owns = collections.Counter(f.get('own') for f in fr if f.get('said') and f.get('own')); und = collections.Counter(f.get('understood') for f in fr if f.get('understood'))
+    speaks = sum(1 for f in fr if f.get('said')); quiet = sum(1 for f in fr if (f.get('think') or {}).get('line') and 'stays quiet' in f['think']['line'])
+    summary['speech'] = {'sounds': speaks, 'closestToWords': [w for w, _ in owns.most_common(4)], 'understoodWords': [w for w, _ in und.most_common(4)], 'keptQuiet': quiet,
+                         'firstSoundOfItsLife': bool(memory.get('firstSound') and memory['firstSound'].get('day') == day)}
     life = re.sub(r'^(\d)-life$', r'life \1', key.replace('curriculum_', '')).replace('life', 'life ').replace('-s', ', seed ').replace('_cont', ' (continued)')
     ctx = {'life': life, 'day': day, 'moments': n, 'minutes': round(n * MOMENT / 60), 'today': today, 'summary': summary, 'clock': lambda i: clock(fr[i].get('hour')),
            'held': lambda s: fr[s['facts'][0]['i']].get('driver') != 'self', 'dark': lambda s: not fr[s['facts'][0]['i']].get('lit', True)}

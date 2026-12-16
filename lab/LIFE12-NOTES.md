@@ -14,8 +14,9 @@ outside the self is acceptable; goal: speak, ask, answer). This is stage 1: the 
   pWord >= 0.08, then waits 4 moments (why 'organ').
 - W4 the speaking parent (school/parent12.py): names what it looks at, holds or what is near, explains, asks 'where is the X?' and answers
   it, answers the baby's sounds (praise when the word fits what it holds or sees, else words), reads tiny stories; template mode here
-  (sentences from the scene) or llm mode (a language model outside the self writes the utterances from the same scene; key at
-  /app/local/secrets/anthropic.key, never in the workspace). --parent off|template|llm.
+  (sentences from the scene) or llm mode (a language model outside the self writes the utterances from the same scene; the
+  owner's Featherless token at /app/local/secrets/featherless.token -> DeepSeek-V4.1-Flash with thinking off, or an Anthropic key at
+  /app/local/secrets/anthropic.key if one is ever placed; never in the workspace; 16 Dec: the owner keeps only the Featherless key). --parent off|template|llm.
 - S2 the open vocabulary (school/vocab12.py; replaces the fixed 287-word list of S1, 16 Dec, the owner's point: a parent who speaks
   freely must not meet an ear that knows a fixed list): no word is fixed in advance. Every word a parent says is a label for the
   moment it is said in (piper gives each word's start and end) and gets an id the first time it is heard, up to 4096 slots the self

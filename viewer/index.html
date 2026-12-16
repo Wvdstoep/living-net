@@ -669,17 +669,19 @@ async function hlPlan(u, n) {                                     // highlights 
   const narr = REC.chans.includes('narrator'), base = `data/hl/${m[1]}/`;
   const need = async h => { let buf = null; if (narr && h.wav) { try { buf = await buffer(base + h.wav); } catch (e) {} } const dur = buf ? buf.duration : (h.dur || 0); return { buf, len: Math.ceil(dur * REC.speed / MOMENT) + 2 }; };
   const segs = []; const add = async (h, a, b, title, text, tail) => { const q = await need(h); if (b - a + 1 < q.len) { if (tail) a = Math.max(0, b - q.len + 1); else b = Math.min(n - 1, a + q.len - 1); } segs.push({ i0: a, i1: b, title, text, buf: q.buf }); };
-  await add(d.intro || {}, 0, 0, `day ${d.day} · ${d.life}`, (d.intro || {}).text || '', false);
+  let su = null; try { const r = await fetch(base + 'setup.json'); if (r.ok) su = await r.json(); } catch (e) {}   // (patch 11) the explainer of the setup, once per life
+  let at = 0; for (const part of (su && su.parts) || []) { await add(part, at, at, part.title, part.text, false); at = segs[segs.length - 1].i1 + 1; }
+  await add(d.intro || {}, at, at, `day ${d.day} · ${d.life}`, (d.intro || {}).text || '', false);
   for (const h of d.highlights || []) await add(h, Math.min(n - 1, h.i0), Math.min(n - 1, h.i1), `${h.at} · ${h.title}`, h.text, false);
   await add(d.outro || {}, n - 1, n - 1, 'the end of the day', (d.outro || {}).text || '', true);
   const out = []; for (const sg of segs) { if (out.length && sg.i0 <= out[out.length - 1].i1) sg.i0 = out[out.length - 1].i1 + 1; if (sg.i0 <= sg.i1) out.push(sg); }
   out.forEach((sg, k) => { sg.k = k + 1; sg.of = out.length; }); return out;
 }
 function recCaption(V) {                                           // the explainer card of the highlight being drawn
-  const c = REC.cap; if (!c || !c.text) return; const g = REC.g, fs = Math.max(11, Math.round(Math.min(V.h / 26, V.w / 40))), lh = Math.round(fs * 1.3), pad = Math.round(fs * 0.7), tw = V.w - 4 * pad;
+  const c = REC.cap; if (!c || !c.text) return; const g = REC.g, fs = Math.max(11, Math.round(Math.min(V.h / 7.5, V.w / 50))), lh = Math.round(fs * 1.3), pad = Math.round(fs * 0.6), tw = V.w - 4 * pad;   // (patch 11) sized for the band
   g.font = `400 ${fs}px system-ui, sans-serif`; const lines = []; for (const para of String(c.text).split('\n')) { let line = ''; for (const w of para.split(/\s+/)) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > tw && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); }
-  const h = pad * 2 + fs * 1.25 + lh * lines.length, y0 = V.y + V.h - h - pad;
-  g.fillStyle = 'rgba(12,15,18,0.84)'; g.fillRect(V.x + pad, y0, V.w - 2 * pad, h); g.textBaseline = 'top';
+  const h = Math.min(V.h, pad * 2 + fs * 1.25 + lh * lines.length), y0 = V.y + Math.round((V.h - h) / 2);
+  g.fillStyle = '#161b21'; g.fillRect(V.x + pad, y0, V.w - 2 * pad, h); g.textBaseline = 'top';
   g.fillStyle = '#f0b429'; g.font = `600 ${fs}px system-ui, sans-serif`; g.fillText(`${c.title}${c.of ? '   ·   ' + c.k + ' of ' + c.of : ''}`, V.x + 2 * pad, y0 + pad, tw);
   g.fillStyle = '#f2f2f2'; g.font = `400 ${fs}px system-ui, sans-serif`; lines.forEach((l, j) => g.fillText(l, V.x + 2 * pad, y0 + pad + fs * 1.25 + j * lh, tw));
 }
@@ -799,9 +801,10 @@ function recPanel(f, R) {                                         // the network
   }
 }
 function recDraw() {                                              // the 3D picture, the telemetry column and two lines of text on the export canvas
-  const g = REC.g, cv = REC.cv, V = REC.lay.v; g.fillStyle = '#0c0f12'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(renderer.domElement, V.x, V.y, V.w, V.h);
+  const g = REC.g, cv = REC.cv, V0 = REC.lay.v, band = REC.hl ? Math.round(V0.h * 0.2) : 0, V = { x: V0.x, y: V0.y, w: V0.w, h: V0.h - band };   // (patch 11) a band under the room for the card
+  g.fillStyle = '#0c0f12'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(renderer.domElement, V.x, V.y, V.w, V.h);
   if (S.ep && REC.lay.panels.length) { const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (f) for (const R of REC.lay.panels) try { recPanel(f, R); } catch (e) {} }
-  recCaption(V);
+  if (band) recCaption({ x: V0.x, y: V0.y + V.h, w: V0.w, h: band });
   if (!REC.text || !S.ep) return; const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (!f) return;
   const [a, b] = recTitle(f); const fs = Math.max(10, Math.round(Math.min(V.h / 30, V.w / 48))); g.font = `600 ${fs}px system-ui, sans-serif`; g.textBaseline = 'top';
   const pad = Math.round(fs * 0.5); const w = Math.min(V.w - 2 * pad, Math.max(g.measureText(a).width, b ? g.measureText(b).width : 0) + pad * 2);
