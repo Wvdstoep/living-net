@@ -72,3 +72,11 @@ and only then the self (a word-in-hand head). What counts as a success: P1 and P
 - The viewer's Seeds page reads the cohort; the hourly watch reports test days and faults; nothing is stopped or restarted without the user.
 - Unit test: `tests/test_wordlesson11.py` (6 parts, passed 16 Dec 13:0x UTC). Regression: `lab/patches/u_regress.sh` on living-net11
   (log /app/local/checks/life11/regress.log).
+
+## Running fast, without batteries (16 Dec, the user)
+
+From life 11 on, the panel's "Every this many days it takes the test battery" accepts 0: no battery at all, not even on the last day
+(-1 the same). A one-day step of a cohort member is never a "last day" any more (before, a cohort member would have taken the battery
+every day). Without batteries a day is about 10 minutes (the day ~6 min, the night 96 steps ~3-4 min), so 100 days are about 17 hours for
+one seed and about 50 hours for a cohort of three. What is still measured every day: the nightly ledger (said, understood, word lesson,
+lifts, metres, presses, lights) in log.json and on the Seeds page.

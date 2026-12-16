@@ -36,7 +36,7 @@ Life 11 is life 10's code (round T) plus one change, the **word lesson** (`lab/p
 thing the self's own hand lifts, answers its sounds with the name, and praises the word said with the thing in hand. It adds a battery part
 `nameHeld` (`living-net11/school/tests11.py`: the contrast P(says X | holds X) − P(says X | holds another thing), and near-a-parent minus alone).
 `living-net11/` holds only the files that differ from `living-net10/` (`school/homelife.py`, `school/ledger10.py`, `school/test_child.py`,
-`school/tests11.py`, `tests/test_wordlesson11.py`); apply the patch to a copy of `living-net10` to rebuild it. The pre-registration, with the
+`school/tests11.py`, `school/run_life.py`, `tests/test_wordlesson11.py`); apply the patch to a copy of `living-net10` to rebuild it. The pre-registration, with the
 predictions written before birth, is `lab/LIFE11-NOTES.md`. Life 11 is lived as a cohort of three seeds, one day each in turn, by the lab
 controller (`lab/controller.py`); the viewer's Seeds page shows them side by side.
 
@@ -98,3 +98,5 @@ Code: MIT. Notes, report, tables and run data: CC BY 4.0. Seed assets: built fro
 ## Rules the project keeps
 
 The self's input stays sound only (plus its own eyes and body); labels only grade and teach at night. One life at a time. A life is started and stopped only by the owner's decision; code changes to a living life go through a copy, a test, a regression, a stop and a continue, all logged. Finished lives are never continued; their last self is the baseline. Everything a run writes often goes to local disk, the small results to the workspace, the archives to the box with a checksum.
+
+From life 11 on, `--test_every 0` (the panel's battery field at 0) runs a life with no battery at all: about 10 minutes a day, only the nightly ledger is measured.
