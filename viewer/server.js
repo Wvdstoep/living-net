@@ -136,6 +136,13 @@ function priv(req, res) {
 }
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; if (p.endsWith('/')) p += 'index.html';   // (2026-12-13) /v2/ -> /v2/index.html
+  if (p === '/p' || p.startsWith('/p/')) {                       // (16 Dec) the owner's private pages (living-net-eval/private/web), only when signed in
+    if (!sessionUser(req)) { res.writeHead(404); return res.end('not found'); }
+    let q = p.slice(2) || '/'; if (q.endsWith('/')) q += 'index.html';
+    const base = path.join(root, '..', 'private', 'web'), f = path.normalize(path.join(base, q));
+    if (!f.startsWith(base + path.sep) || q.split('/').some(x => x.startsWith('.'))) { res.writeHead(404); return res.end('not found'); }
+    return fs.readFile(f, (err, buf) => { if (err) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.end(buf); }); }
   if (p === '/api/auth') { if (req.method === 'POST') return auth(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) sign-in: one owner account, one-time signup
   if (p === '/api/lab') { if (req.method === 'POST') return lab(req, res); res.writeHead(405); return res.end('POST only'); }
   if (p === '/api/private') { if (req.method === 'POST') return priv(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) the owner's private publishing notes, lab password

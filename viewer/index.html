@@ -1355,6 +1355,7 @@ const PRIVHELP = { 'PUBLISH.md': 'the plan: name, ORCID, Zenodo DOI, arXiv or OS
 function privCard() {
   const rows = (privFiles || []).map(f => `<tr><td><b>${esc(f.name)}</b><div class="note">${esc(PRIVHELP[f.name] || '')}</div></td><td class="note">${(f.size / 1024).toFixed(1)} KB · ${esc(f.mtime.slice(0, 16).replace('T', ' '))} UTC</td><td><button data-priv="${esc(f.name)}">⬇ download</button></td></tr>`).join('');
   return `<div class="card"><h3>🔒 Your publishing notes (private)</h3><p class="note">Kept on your server only, not on GitHub. Your sign-in above opens them.</p>
+    ${AUTH.user ? '<div class="row"><a href="p/" target="_blank" rel="noopener">🔒 open your private pages</a></div>' : ''}
     <div class="row"><button id="privShow">${privFiles ? 'refresh the list' : 'show my notes'}</button>${privFiles && privFiles.length ? ' <button id="privAll">⬇ download all</button>' : ''} <span class="note">${esc(privMsg)}</span></div>
     ${privFiles ? (privFiles.length ? `<table>${rows}</table>` : '<p class="note">No notes in the private folder.</p>') : ''}</div>`;
 }
