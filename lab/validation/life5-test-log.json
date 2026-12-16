@@ -1,0 +1,335 @@
+{
+ "profile": "gemini",
+ "real": true,
+ "world": "baby",
+ "days": [
+  {
+   "day": 1,
+   "mem": {
+    "day": 1400,
+    "night": 2144,
+    "test": 2180,
+    "save": 2211,
+    "peak": 2964
+   },
+   "moments": 341,
+   "night": {
+    "kept": true,
+    "before": 13.37,
+    "after": 6.065
+   },
+   "min": 3.0,
+   "talk": {
+    "said": 13,
+    "understood": 0,
+    "answered": 0,
+    "free": 48,
+    "words": {}
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 1,
+    "best": {
+     "on": 0.011
+    }
+   },
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 19,
+    "subtitled": 32,
+    "words": 40,
+    "subP": 0.8
+   },
+   "ladder": {
+    "stage": 1,
+    "tries": {
+     "2": [
+      1,
+      0
+     ],
+     "1": [
+      4,
+      4
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 2,
+   "mem": {
+    "day": 2213,
+    "night": 2712,
+    "test": 2829,
+    "save": 2871,
+    "peak": 3563
+   },
+   "moments": 336,
+   "night": {
+    "kept": true,
+    "before": 7.44,
+    "after": 6.025
+   },
+   "min": 15.7,
+   "talk": {
+    "said": 49,
+    "understood": 0,
+    "answered": 0,
+    "free": 32,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 0,
+    "best": {
+     "on": 0.011,
+     "yes": 0.0
+    }
+   },
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 18,
+    "subtitled": 31,
+    "words": 38,
+    "subP": 0.785
+   },
+   "ladder": {
+    "stage": 2,
+    "tries": {
+     "1": [
+      4,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "tests": [
+  {
+   "namesLit": 0.209,
+   "namesDark": 0.1,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.0,
+   "hearWord": 0.078,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.05,
+   "depthTwoEyesCorr": 0.439,
+   "roomLit": 0.667,
+   "roomDark": 0.35,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.588,
+   "roomEyesClosedMoved": 0.533,
+   "nMoved": 60,
+   "lightOnNet": 0.0,
+   "towardSwitchNet_m": -0.93,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.001,
+   "pressHitNet": 0.0,
+   "lightOnRandom": 0.0,
+   "towardSwitchRandom_m": -0.54,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.0,
+   "lightOnSkill": 0.0,
+   "ladder1Net": 0.0,
+   "ladder1Random": 0.0,
+   "ladder2Net": 0.167,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.083,
+   "ladder4Net": 0.0,
+   "ladder4Random": 0.0,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "agencyCarried": 0.024,
+   "agencySelf": 0.024,
+   "agencyRight": 0.894,
+   "nCarriedMoves": 203,
+   "nOwnMoves": 24,
+   "sayCarried": 0.097,
+   "sayFree": 0.083,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.125,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.056,
+   "imagineLook": 0.85,
+   "expectLookNoImagining": 0.851,
+   "sameAsNow": 0.96,
+   "imagineLookOwnMoves": 0.896,
+   "sameAsNowOwnMoves": 0.972,
+   "thinkSteps_dark": 0.07,
+   "thinkSteps_lit": 0.04,
+   "thinkSteps_held": 0.06,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.0,
+   "thinkStepsDarkEvening": 0.36,
+   "lightOnThinkSkill": 0.0,
+   "day": 1,
+   "hearFamily": 0.015,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 2,
+   "understoodWords": [
+    "little",
+    "now"
+   ],
+   "wordsSaid": []
+  },
+  {
+   "namesLit": 0.128,
+   "namesDark": 0.2,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.1,
+   "hearWord": 0.144,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.126,
+   "depthTwoEyesCorr": 0.528,
+   "roomLit": 0.607,
+   "roomDark": 0.35,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.365,
+   "roomEyesClosedMoved": 0.367,
+   "nMoved": 60,
+   "lightOnNet": 0.0,
+   "towardSwitchNet_m": -0.66,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.0,
+   "pressHitNet": 0.0,
+   "lightOnRandom": 0.0,
+   "towardSwitchRandom_m": -0.54,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.0,
+   "lightOnSkill": 0.0,
+   "ladder1Net": 0.167,
+   "ladder1Random": 0.083,
+   "ladder2Net": 0.167,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.083,
+   "ladder4Net": 0.0,
+   "ladder4Random": 0.0,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "agencyCarried": 0.056,
+   "agencySelf": 0.058,
+   "agencyRight": 0.911,
+   "nCarriedMoves": 194,
+   "nOwnMoves": 19,
+   "sayCarried": 0.258,
+   "sayFree": 0.2,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.049,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 1.0,
+   "imagineLook": 0.864,
+   "expectLookNoImagining": 0.862,
+   "sameAsNow": 0.976,
+   "imagineLookOwnMoves": 0.835,
+   "sameAsNowOwnMoves": 0.979,
+   "thinkSteps_dark": 0.02,
+   "thinkSteps_lit": 0.03,
+   "thinkSteps_held": 0.03,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.0,
+   "thinkStepsDarkEvening": 0.13,
+   "lightOnThinkSkill": 0.0,
+   "day": 2,
+   "hearFamily": 0.01,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 1,
+   "understoodWords": [
+    "teddy"
+   ],
+   "wordsSaid": []
+  }
+ ],
+ "familyFrom": 1,
+ "lab": {
+  "until_age": 2,
+  "lessons": 6,
+  "lesson_steps": false,
+  "press_cost": 0.5,
+  "echo": 4,
+  "practice": 1,
+  "linger": 0,
+  "test_every": 1,
+  "night_steps": 12
+ },
+ "mastery": {
+  "open": false,
+  "mastered": 0,
+  "of": 20,
+  "stuck": [],
+  "day": 2,
+  "toddler": {
+   "open": false,
+   "core": [],
+   "coreOf": 9,
+   "coreMissing": [
+    "namesLit",
+    "namesDark",
+    "roomLit",
+    "roomDark",
+    "roomBlind",
+    "depth",
+    "ladder1",
+    "ladder2",
+    "ladder3"
+   ],
+   "rising": [
+    "thingSound",
+    "hearWord",
+    "mine"
+   ],
+   "notRising": [
+    "mineVsCarried",
+    "understood",
+    "askLight",
+    "imagine",
+    "thinkSwitch"
+   ],
+   "overdue": false
+  }
+ }
+}

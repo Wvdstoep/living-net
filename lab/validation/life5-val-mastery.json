@@ -1,0 +1,547 @@
+{
+ "toddler": {
+  "open": false,
+  "core": [],
+  "coreOf": 9,
+  "coreMissing": [
+   "namesLit",
+   "namesDark",
+   "roomLit",
+   "roomDark",
+   "roomBlind",
+   "depth",
+   "ladder1",
+   "ladder2",
+   "ladder3"
+  ],
+  "rising": [],
+  "notRising": [
+   "thingSound",
+   "hearWord",
+   "mine",
+   "mineVsCarried",
+   "understood",
+   "askLight",
+   "imagine",
+   "thinkSwitch"
+  ],
+  "overdue": false
+ },
+ "open": false,
+ "mastered": 0,
+ "of": 20,
+ "untested": [],
+ "stuck": [],
+ "day": 4,
+ "hold": 3,
+ "skills": [
+  {
+   "skill": "namesLit",
+   "what": "names what it sees (lit)",
+   "required": true,
+   "tested": true,
+   "value": 0.128,
+   "yardstick": 0.125,
+   "margin": 0.15,
+   "gain": 0.003,
+   "bestGain": 0.029,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.029
+    ],
+    [
+     4,
+     0.003
+    ]
+   ]
+  },
+  {
+   "skill": "namesDark",
+   "what": "names what it sees in the dark (infrared)",
+   "required": true,
+   "tested": true,
+   "value": 0.067,
+   "yardstick": 0.125,
+   "margin": 0.15,
+   "gain": -0.058,
+   "bestGain": -0.008,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     -0.008
+    ],
+    [
+     4,
+     -0.058
+    ]
+   ]
+  },
+  {
+   "skill": "thingSound",
+   "what": "knows a thing from its sound",
+   "required": true,
+   "tested": true,
+   "value": 0.1,
+   "yardstick": 0.125,
+   "margin": 0.15,
+   "gain": -0.025,
+   "bestGain": 0.05,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.05
+    ],
+    [
+     4,
+     -0.025
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "hearWord",
+   "what": "hears which word a stranger says",
+   "required": true,
+   "tested": true,
+   "value": 0.1,
+   "yardstick": 0.111,
+   "margin": 0.15,
+   "gain": -0.011,
+   "bestGain": 0.011,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.011
+    ],
+    [
+     4,
+     -0.011
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "roomLit",
+   "what": "knows which room it is in (lit)",
+   "required": true,
+   "tested": true,
+   "value": 0.423,
+   "yardstick": 0.338,
+   "margin": 0.15,
+   "gain": 0.085,
+   "bestGain": 0.085,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.022
+    ],
+    [
+     4,
+     0.085
+    ]
+   ]
+  },
+  {
+   "skill": "roomDark",
+   "what": "knows which room it is in (dark)",
+   "required": true,
+   "tested": true,
+   "value": 0.27,
+   "yardstick": 0.338,
+   "margin": 0.1,
+   "gain": -0.068,
+   "bestGain": 0.094,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.094
+    ],
+    [
+     4,
+     -0.068
+    ]
+   ]
+  },
+  {
+   "skill": "roomBlind",
+   "what": "keeps track of the room with eyes closed",
+   "required": true,
+   "tested": true,
+   "value": 0.064,
+   "yardstick": 0.338,
+   "margin": 0.1,
+   "gain": -0.274,
+   "bestGain": -0.235,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     -0.235
+    ],
+    [
+     4,
+     -0.274
+    ]
+   ]
+  },
+  {
+   "skill": "depth",
+   "what": "sees depth with two eyes",
+   "required": true,
+   "tested": true,
+   "value": 0.801,
+   "yardstick": 0.0,
+   "margin": 0.5,
+   "gain": 0.801,
+   "bestGain": 0.801,
+   "passNow": true,
+   "streak": 2,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.647
+    ],
+    [
+     4,
+     0.801
+    ]
+   ]
+  },
+  {
+   "skill": "lightSwitch",
+   "what": "turns the light on (vs the random walker)",
+   "required": true,
+   "tested": true,
+   "value": 0.042,
+   "yardstick": 0.0,
+   "margin": 0.15,
+   "gain": 0.042,
+   "bestGain": 0.042,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.042
+    ]
+   ]
+  },
+  {
+   "skill": "ladder1",
+   "what": "ladder 1: its press makes the light",
+   "required": true,
+   "tested": true,
+   "value": 0.083,
+   "yardstick": 0.0,
+   "margin": 0.25,
+   "gain": 0.083,
+   "bestGain": 0.083,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.083
+    ]
+   ]
+  },
+  {
+   "skill": "ladder2",
+   "what": "ladder 2: goes to what it sees",
+   "required": true,
+   "tested": true,
+   "value": 0.25,
+   "yardstick": 0.167,
+   "margin": 0.25,
+   "gain": 0.083,
+   "bestGain": 0.083,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.083
+    ]
+   ]
+  },
+  {
+   "skill": "ladder3",
+   "what": "ladder 3: finds the switch at dusk",
+   "required": true,
+   "tested": true,
+   "value": 0.0,
+   "yardstick": 0.083,
+   "margin": 0.25,
+   "gain": -0.083,
+   "bestGain": -0.083,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     -0.083
+    ],
+    [
+     4,
+     -0.083
+    ]
+   ]
+  },
+  {
+   "skill": "ladder4",
+   "what": "ladder 4: the switch in the dark, near",
+   "required": false,
+   "tested": true,
+   "value": 0.0,
+   "yardstick": 0.0,
+   "margin": 0.25,
+   "gain": 0.0,
+   "bestGain": 0.0,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ]
+   ]
+  },
+  {
+   "skill": "ladder5",
+   "what": "ladder 5: the switch in the dark, anywhere",
+   "required": false,
+   "tested": true,
+   "value": 0.083,
+   "yardstick": 0.083,
+   "margin": 0.25,
+   "gain": 0.0,
+   "bestGain": 0.0,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     -0.083
+    ],
+    [
+     4,
+     0.0
+    ]
+   ]
+  },
+  {
+   "skill": "mine",
+   "what": "knows a movement is its own",
+   "required": true,
+   "tested": true,
+   "value": 0.5,
+   "yardstick": 0.5,
+   "margin": 0.35,
+   "gain": 0.0,
+   "bestGain": 0.0,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "mineVsCarried",
+   "what": "tells own moves from being carried",
+   "required": true,
+   "tested": true,
+   "value": 0.134,
+   "yardstick": 0.13,
+   "margin": 0.15,
+   "gain": 0.004,
+   "bestGain": 0.004,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.002
+    ],
+    [
+     4,
+     0.004
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "understood",
+   "what": "is understood when it speaks",
+   "required": true,
+   "tested": true,
+   "value": 0.0,
+   "yardstick": 0.0,
+   "margin": 0.2,
+   "gain": 0.0,
+   "bestGain": 0.0,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "askLight",
+   "what": "asks for the light and gets it (vs random)",
+   "required": true,
+   "tested": true,
+   "value": 0.0,
+   "yardstick": 0.0,
+   "margin": 0.1,
+   "gain": 0.0,
+   "bestGain": 0.0,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "imagine",
+   "what": "imagines what it will see (vs no imagining)",
+   "required": false,
+   "tested": true,
+   "value": 0.878,
+   "yardstick": 0.87,
+   "margin": 0.05,
+   "gain": 0.008,
+   "bestGain": 0.008,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     -0.002
+    ],
+    [
+     4,
+     0.008
+    ]
+   ],
+   "rising": false
+  },
+  {
+   "skill": "thinkSwitch",
+   "what": "thinking first makes the switch work better",
+   "required": false,
+   "tested": true,
+   "value": 0.0,
+   "yardstick": 0.0,
+   "margin": 0.05,
+   "gain": 0.0,
+   "bestGain": 0.0,
+   "passNow": false,
+   "streak": 0,
+   "mastered": false,
+   "stuck": false,
+   "trend": [
+    [
+     2,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ]
+   ],
+   "rising": false
+  }
+ ]
+}

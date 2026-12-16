@@ -1,0 +1,26 @@
+{
+ "steps": 637,
+ "minutes": 15.0,
+ "held_out": {
+  "real word (no decoding)": {
+   "understood": 0.343,
+   "distance": 0.0
+  },
+  "v1 picture + 40 rounds": {
+   "understood": 0.343,
+   "distance": 1.425
+  },
+  "v1 picture + 100 rounds (cheap step)": {
+   "understood": 0.343,
+   "distance": 1.426
+  },
+  "full picture + 100 rounds": {
+   "understood": 0.333,
+   "distance": 0.75
+  },
+  "full picture + learned decoder + 8 polish (voice 2)": {
+   "understood": 0.324,
+   "distance": 0.848
+  }
+ }
+}

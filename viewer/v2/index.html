@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>living-net — how it feels</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+<style>
+  :root { --bg: #0f1115; --card: #171a21; --line: #262b36; --text: #e8e9ee; --sub: #9aa1b1; --orange: #f0a030; --blue: #6090e0; --green: #50c070; --red: #e04040; --purple: #a678f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #0f1115ee; backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; font-weight: 600; }
+  select, button { background: #20242e; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
+  button.on { background: var(--orange); color: #111; border-color: var(--orange); }
+  main { max-width: 1280px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { main { grid-template-columns: 340px 1fr; } .wide { grid-column: 1 / -1; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .card h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin: 0 0 8px; font-weight: 600; }
+  .sub { color: var(--sub); font-size: 13px; }
+  .state { font-size: 14px; }
+  .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .gauge { background: #11141a; border-radius: 12px; padding: 10px 12px; }
+  .gauge .lbl { display: flex; justify-content: space-between; font-size: 13px; color: var(--sub); }
+  .gauge .big { font-size: 28px; font-weight: 700; }
+  .track { height: 14px; background: #262b36; border-radius: 7px; overflow: hidden; margin-top: 6px; }
+  .track > span { display: block; height: 100%; border-radius: 7px; transition: width .25s; }
+  .feel { display: grid; grid-template-columns: 118px 1fr 44px; gap: 6px 8px; align-items: center; font-size: 13px; }
+  .feel .t { height: 9px; background: #262b36; border-radius: 5px; overflow: hidden; }
+  .feel .t > span { display: block; height: 100%; border-radius: 5px; transition: width .25s; }
+  .feel .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .group { color: var(--sub); font-size: 12px; margin: 8px 0 2px; grid-column: 1 / -1; letter-spacing: .05em; text-transform: uppercase; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { background: #20242e; border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+  .chip.good { background: #1f3a2a; color: #8fe0a8; } .chip.bad { background: #3a1f1f; color: #f0a0a0; } .chip.warn { background: #3a3120; color: #f0d090; } .chip.purple { background: #2e2240; color: #d0b8ff; }
+  canvas.flat { width: 100%; display: block; border-radius: 10px; background: #11141a; }
+  #timeline { height: 110px; cursor: pointer; }
+  #three { width: 100%; aspect-ratio: 4 / 3; min-height: 520px; border-radius: 10px; overflow: hidden; background: #0c0f12; position: relative; }
+  #three canvas { display: block; width: 100% !important; height: 100% !important; }
+  .over { position: absolute; left: 8px; top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .over button { font-size: 12px; padding: 4px 8px; background: #20242ecc; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+  .eye img { width: 150px; height: 112px; image-rendering: pixelated; border-radius: 8px; background: #000; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.cur { background: #1f2430; }
+  tr.click { cursor: pointer; }
+  .tbl { overflow-x: auto; }
+  input[type=range] { width: 100%; }
+  a { color: var(--blue); }
+  .events { font-size: 13px; color: var(--sub); max-height: 120px; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>living-net</h1>
+  <select id="run"></select>
+  <select id="day"></select>
+  <button id="play">Play</button>
+  <select id="speed"><option value="500">1x</option><option value="250">2x</option><option value="125">4x</option><option value="50">10x</option></select>
+  <button id="follow" class="on" title="stay at the newest moment of a live day">Follow live</button>
+  <select id="sound"><option value="">Sound: off</option><option value="house">Sound: the house</option><option value="audio">Sound: its ears</option><option value="voice">Sound: its voice</option><option value="mind">Sound: its inner voice</option></select>
+  <span class="sub"><a href="/">classic 3D viewer</a> · <a href="/#lab">lab</a></span>
+</header>
+<main>
+  <section class="card wide">
+    <div class="state" id="state">loading…</div>
+    <input type="range" id="seek" min="0" max="0" value="0">
+    <div class="sub" id="moment"></div>
+    <canvas id="timeline" class="flat"></canvas>
+    <div class="sub" id="tlLegend"></div>
+  </section>
+  <section class="card">
+    <h2>How it feels now</h2>
+    <div class="gauges" id="gauges"></div>
+    <div class="feel" id="feel"></div>
+    <div id="moved" class="chips"></div>
+    <h2 style="margin-top:14px">Its eyes and ears</h2>
+    <div class="row" id="senses"></div>
+    <h2 style="margin-top:14px">What happened today</h2>
+    <div class="events" id="events"></div>
+  </section>
+  <section class="card">
+    <h2>What it does, and what comes of it</h2>
+    <div id="does"></div>
+    <h2 style="margin-top:12px">Where it is</h2>
+    <div id="three"><div class="over"><button id="cam">Camera: overview</button><button id="walls">Low walls</button><button id="proj" class="on">Its picture in the room</button></div></div>
+    <div class="sub" id="mapLegend">orange trail: its own driving · white: carried · red marks: bumps · walls, floors and things wear the real photos its eye gets, by the run's photo mode (metre / wall / panorama) · the picture in front of its head is what its eye gets this moment · dark rooms: light off · drag to turn, wheel to zoom</div>
+  </section>
+  <section class="card wide">
+    <h2>Its days</h2>
+    <div class="tbl"><table id="days"></table></div>
+    <div class="sub" style="margin-top:6px">fed = by a person (rhythm: unasked) · bottle = it drank at the fridge · cries = hungry cries heard / answered / lost · min store = the lowest energy of the day · ended = the day ended on an empty store</div>
+  </section>
+</main>
+<audio id="audio" preload="none"></audio>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from '../vendor/OrbitControls.js';
+const $ = id => document.getElementById(id);
+const S = { runs: [], names: {}, key: null, dayKey: 'now', index: [], doc: null, frames: [], i: 0, playing: false, follow: true, timer: null, poll: null, world: null, worldKey: null, soundKind: '', soundUrl: '', cam: 'overview', low: true, proj: true };
+const FEEL = [
+  ['life 8: the stores', [['H', 6, 'hunger', '#f08030'], ['T', 7, 'stress', '#d03060'], ['W', 8, 'weakness', '#8090b0'], ['Z', 9, 'satisfaction', '#50c070'], ['Y', 10, 'tiredness', '#6080c0']]],
+  ['the body', [['D', 0, 'unmet need', '#e0604a'], ['S', 1, 'contact need', '#5aa9e6'], ['A', 2, 'activation', '#e0a030'], ['P', 4, 'pain', '#ff3030'], ['B', 5, 'boredom', '#909090']]],
+  ['its doing', [['g', 3, 'goal trace', '#a678f0']]]];
+const MOVED = { blocked: ['blocked', 'bad'], progress: ['progress', 'good'], contact: ['contact', 'good'], surprise: ['surprise', 'warn'], effort: ['effort', ''], settling: ['settling', ''], active: ['moving itself', ''], pain: ['PAIN: it hit something', 'bad'], change: ['it changed something', 'good'], still: ['nothing happens', ''], cried: ['it cried', 'warn'], fed: ['FED', 'good'], frozen: ['held or dark: cannot act', ''] };
+
+async function getJ(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+
+// ---------------------------------------------------------------- the 3D room
+const host = $('three');
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0f12);
+const camera = new THREE.PerspectiveCamera(42, 1.6, 0.05, 100); camera.position.set(4, 10, 12);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(4, 0, 4); controls.enableDamping = true; controls.maxPolarAngle = Math.PI / 2.05;
+scene.add(new THREE.HemisphereLight(0xcfd8e6, 0x1a1c22, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(6, 12, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); scene.add(sun);
+const P = (x, y, z = 0) => new THREE.Vector3(x, z, y);
+const col = c => new THREE.Color(c[0], c[1], c[2]);
+function overview(sx, sy) {
+  const r = host.getBoundingClientRect(); const asp = Math.max(0.5, r.width / Math.max(1, r.height)); const vf = camera.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * asp);
+  const d = Math.max((sx * 0.5) / Math.tan(hf), (sy * 0.58) / Math.tan(vf)) + 0.8; const tilt = 0.9;
+  controls.target.copy(P(sx / 2, sy / 2, 0.2)); camera.position.set(sx / 2, 0.2 + d * Math.sin(tilt), sy / 2 + d * Math.cos(tilt)); }
+const O = { world: null, floors: [], lights: [], walls: [], things: {}, robot: null, man: null, trail: null, bumps: null, eyePlane: null, eyeTex: null, eyeKey: null, frustum: null, bubble: null, labels: {} };
+
+function label(text, opts = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); const fs = opts.size || 34;
+  g.font = `600 ${fs}px system-ui, sans-serif`; const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = fs + 20;
+  g.font = `600 ${fs}px system-ui, sans-serif`; g.fillStyle = opts.bg || 'rgba(16,20,24,0.82)';
+  g.beginPath(); g.roundRect(0, 0, w, c.height, 14); g.fill();
+  if (opts.border) { g.strokeStyle = opts.border; g.lineWidth = 3; g.stroke(); }
+  g.fillStyle = opts.fg || '#e6e9ec'; g.textBaseline = 'middle'; g.fillText(text, 14, c.height / 2 + 1);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
+  const k = (opts.scale || 0.28) / fs * 34 * 0.055; sp.scale.set(w / c.height * k, k, 1);   /* the same size on screen at any distance */ sp.renderOrder = 10; return sp;
+}
+function wipe(g) { g.traverse(o => { if (o === g) return; if (o.geometry) o.geometry.dispose(); const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { if (!m) return; if (m.map) m.map.dispose(); m.dispose(); }); }); g.clear(); }
+
+// ---- what the eye really gets: real photos per metre of wall and tinted photo crops on the things (lab/export_textures.py)
+const CEIL = 2.5, PANO_H = 1.5; const TEX = { idx: null, img: {}, ready: false, pano: {} };
+const MODE = () => (S.world && S.world.photos) || 'metre';   // how the eye's photos dress the rooms: metre (7C), wall, pano (life 8)
+async function loadTex() {
+  try { TEX.idx = await getJ('tex/index.json'); } catch (e) { return; }
+  const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  for (const k in TEX.idx.photos) TEX.img['room' + k] = await load('tex/room' + k + '.png');
+  TEX.img.things = await load('tex/things.png'); TEX.ready = !!TEX.img.things && Object.values(TEX.img).every(Boolean);
+}
+async function loadPanos(w) {
+  // the rooms' panoramas named by the run (world.panos: room index -> name), kept as pixel data for sampling
+  for (const k in (w.panos || {})) { const n = w.panos[k]; if (TEX.pano[n]) continue;
+    const im = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'tex/pano_' + n + '.png'; }); if (!im) continue;
+    const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d'); g.drawImage(im, 0, 0); TEX.pano[n] = { d: g.getImageData(0, 0, im.width, im.height).data, w: im.width, h: im.height }; }
+}
+function panoOf(r) { const n = S.world.panos && S.world.panos[String(r)]; return n ? TEX.pano[n] : null; }
+function panoPix(P, x, y, hgt, cxr, cyr, out, o) {
+  // the same rule as homelife.render: the point as seen from the room's centre at 1.5 m, longitude -> column, latitude -> row
+  const th = Math.atan2(y - cyr, x - cxr), dc = Math.max(0.3, Math.hypot(x - cxr, y - cyr));
+  const col = Math.floor((((-th / (2 * Math.PI)) % 1) + 1) % 1 * (P.w - 1)), row = Math.min(P.h - 1, Math.max(0, Math.floor((0.5 - Math.atan((hgt - PANO_H) / dc) / Math.PI) * (P.h - 1))));
+  const j = (row * P.w + col) * 4; out[o] = P.d[j]; out[o + 1] = P.d[j + 1]; out[o + 2] = P.d[j + 2]; out[o + 3] = 255;
+}
+function roomCentre(r) { const rm = S.world.rooms[r]; return [(rm.x + (rm.x1 ?? rm.x + 4)) / 2, (rm.y + (rm.y1 ?? rm.y + 4)) / 2]; }
+function roomOf(x, y) { const rs = S.world.rooms; for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (x >= r.x && x < (r.x1 ?? r.x + 4) && y >= r.y && y < (r.y1 ?? r.y + 4)) return i; } return -1; }
+function wallFace(r, c, a0, a1, flip, vert) {
+  // the face of a wall as seen from room r: along it, every metre of wu = (position along) + c shows one real photo of that
+  // kind of room, photo (floor(wu) + 31 r) mod n, its columns following wu mod 1 and its rows the full floor-to-ceiling height (homelife.render)
+  const kind = TEX.idx.rooms[S.world.rooms[r].name] ?? 0, ph = TEX.idx.photos[kind], Z = ph.size, n = ph.n, cols = TEX.idx.cols, img = TEX.img['room' + kind];
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round((a1 - a0) * Z)); cv.height = Z; const g = cv.getContext('2d'); const mode = MODE(), P = mode === 'pano' ? panoOf(r) : null;
+  if (P) {   // the room's panorama: every pixel of the face sampled as the eye samples it
+    const id = g.createImageData(cv.width, cv.height); const [cxr, cyr] = roomCentre(r);
+    for (let py = 0; py < Z; py++) { const hgt = CEIL * (1 - (py + 0.5) / Z); for (let px = 0; px < cv.width; px++) { const a = a0 + (px + 0.5) / Z; panoPix(P, vert ? c : a, vert ? a : c, hgt, cxr, cyr, id.data, (py * cv.width + px) * 4); } }
+    g.putImageData(id, 0, 0);
+  } else if (mode === 'wall') {   // one photo per wall face, stretched over its 4 m span (faces aligned to multiples of 4 m)
+    for (let k = Math.floor(a0 / 4); k * 4 < a1; k++) {
+      const s0 = Math.max(a0, 4 * k), s1 = Math.min(a1, 4 * k + 4); if (s1 <= s0) continue;
+      const pidx = (((k + 3 * (vert ? 1 : 0) + 31 * r) % n) + n) % n; const sx = (pidx % cols) * Z, sy = Math.floor(pidx / cols) * Z;
+      const u0 = (s0 - 4 * k) / 4 * Z, u1 = (s1 - 4 * k) / 4 * Z; g.drawImage(img, sx + u0, sy, Math.max(1, u1 - u0), Z, (s0 - a0) * Z, 0, Math.max(1, (s1 - s0) * Z), Z);
+    }
+  } else for (let k = Math.floor(a0 + c); k < a1 + c; k++) {   // one photo per metre of wu = along + c (7C)
+    const s0 = Math.max(a0, k - c), s1 = Math.min(a1, k + 1 - c); if (s1 <= s0) continue;
+    const pidx = (((k + 31 * r) % n) + n) % n; const sx = (pidx % cols) * Z, sy = Math.floor(pidx / cols) * Z;
+    const u0 = (s0 + c - k) * Z, u1 = (s1 + c - k) * Z; g.drawImage(img, sx + u0, sy, Math.max(1, u1 - u0), Z, (s0 - a0) * Z, 0, Math.max(1, u1 - u0), Z);
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.wrapS = THREE.RepeatWrapping;
+  if (flip) { t.repeat.x = -1; t.offset.x = 1; }
+  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 });
+}
+function floorTex(r) {
+  // the floor as the eye gets it: the room's colour in 0.5 m checks (0.85 / 1.0)
+  const rw = (r.x1 ?? r.x + 4) - r.x, rh = (r.y1 ?? r.y + 4) - r.y; const cv = document.createElement('canvas'); const ri = S.world.rooms.indexOf(r); const P = MODE() === 'pano' ? panoOf(ri) : null;
+  if (P) { const K = 32; cv.width = Math.round(rw * K); cv.height = Math.round(rh * K); const g = cv.getContext('2d'); const id = g.createImageData(cv.width, cv.height); const [cxr, cyr] = roomCentre(ri);
+    for (let j = 0; j < cv.height; j++) for (let i = 0; i < cv.width; i++) panoPix(P, r.x + (i + 0.5) / K, r.y + (j + 0.5) / K, 0, cxr, cyr, id.data, (j * cv.width + i) * 4);
+    g.putImageData(id, 0, 0); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; }
+  cv.width = Math.round(rw * 2); cv.height = Math.round(rh * 2); const g = cv.getContext('2d');
+  for (let j = 0; j < cv.height; j++) for (let i = 0; i < cv.width; i++) { const x = r.x + i * 0.5, y = r.y + j * 0.5; const m = 0.85 + 0.15 * ((Math.floor(x * 2) + Math.floor(y * 2)) % 2); g.fillStyle = `rgb(${Math.round(r.floor[0] * m * 255)},${Math.round(r.floor[1] * m * 255)},${Math.round(r.floor[2] * m * 255)})`; g.fillRect(i, j, 1, 1); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; return t;
+}
+function thingMat(name, colour) {
+  const i = TEX.ready ? TEX.idx.things[name] : undefined;
+  if (i == null) return new THREE.MeshStandardMaterial({ color: col(colour), roughness: 0.65 });
+  const n = Object.keys(TEX.idx.things).length; const t = new THREE.Texture(TEX.img.things); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.repeat.set(1 / n, 1); t.offset.set(i / n, 0); t.needsUpdate = true;
+  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.75 });
+}
+
+function buildWorld(w) {
+  if (O.world) { wipe(O.world); scene.remove(O.world); }
+  const g = new THREE.Group(); O.world = g; scene.add(g); O.floors = []; O.lights = []; O.walls = []; O.things = {};
+  const sx = w.sx || w.size || 8, sy = w.sy || w.size || 8; overview(sx, sy);
+  w.rooms.forEach((r, i) => {
+    const rw = (r.x1 ?? r.x + 4) - r.x, rh = (r.y1 ?? r.y + 4) - r.y, cx = r.x + rw / 2, cy = r.y + rh / 2;
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(rw, rh), new THREE.MeshStandardMaterial({ color: 0xffffff, map: floorTex(r), roughness: 0.95 })); f.rotation.x = -Math.PI / 2; f.position.copy(P(cx, cy)); f.receiveShadow = true; g.add(f); O.floors.push({ m: f, base: new THREE.Color(0xffffff) });
+    const L = new THREE.PointLight(0xffe2a8, 0, 7, 1.6); L.position.copy(P(cx, cy, 2.3)); g.add(L); O.lights.push(L);
+    const nm = label(r.name, { size: 30, scale: 0.3, bg: 'rgba(0,0,0,0.5)', fg: '#d6dce3' }); nm.position.copy(P(cx, cy, 0.06)); g.add(nm);
+    const [swx, swy] = r.switch; const sw = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.14), new THREE.MeshStandardMaterial({ color: 0x777777 })); sw.position.copy(P(swx, swy, 1.2)); g.add(sw);
+  });
+  const plain = () => new THREE.MeshStandardMaterial({ color: 0xd9d4cc, roughness: 0.85 });
+  for (const [x0, y0, x1, y1] of w.walls) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; let mats = plain();
+    if (TEX.ready) {   // box faces: +x, -x, top, bottom, +z (world +y), -z (world -y); each face shows what the room on that side sees
+      const rx1 = roomOf(x1 + 0.05, cy), rx0 = roomOf(x0 - 0.05, cy), ry1 = roomOf(cx, y1 + 0.05), ry0 = roomOf(cx, y0 - 0.05);
+      mats = [rx1 >= 0 ? wallFace(rx1, x1, y0, y1, true, true) : plain(), rx0 >= 0 ? wallFace(rx0, x0, y0, y1, false, true) : plain(), plain(), plain(), ry1 >= 0 ? wallFace(ry1, y1, x0, x1, false, false) : plain(), ry0 >= 0 ? wallFace(ry0, y0, x0, x1, true, false) : plain()];
+    }
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 1, y1 - y0), mats); m.position.copy(P(cx, cy, 0.5)); m.castShadow = m.receiveShadow = true; g.add(m); O.walls.push(m); }
+  setWalls();
+  for (const t of w.things) {
+    const solid = !t.movable; const dw = t.w, dd = solid ? Math.min(t.w, 0.8) : t.w;
+    const geo = t.movable && t.w <= 0.35 ? new THREE.SphereGeometry(t.w / 2, 20, 14) : new THREE.BoxGeometry(dw, t.h, dd);
+    const m = new THREE.Mesh(geo, thingMat(t.name, t.colour)); m.position.copy(P(t.x, t.y, t.h / 2)); m.castShadow = m.receiveShadow = true; g.add(m);
+    const l = label(t.name, { size: 26, scale: 0.22 }); l.position.copy(P(t.x, t.y, t.h + 0.28)); g.add(l);
+    O.things[t.name] = { m, l, h: t.h, name: t.name, sound: t.sound };
+  }
+  if (!O.robot) buildRobot();
+}
+function setWalls() { const h = S.low ? 0.8 : CEIL; for (const m of O.walls) { m.scale.y = h; m.position.y = h / 2; if (Array.isArray(m.material)) for (const mt of m.material) if (mt.map) { mt.map.repeat.y = h / CEIL; mt.map.offset.y = 0; } } $('walls').textContent = S.low ? 'Low walls' : 'Full walls'; }
+
+function buildRobot() {
+  const R = new THREE.Group(); const body = new THREE.MeshStandardMaterial({ color: 0xe8ecef, roughness: 0.4, metalness: 0.2 }); const dark = new THREE.MeshStandardMaterial({ color: 0x2b3640, roughness: 0.5 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.14, 28), dark); base.position.y = 0.11; R.add(base);
+  for (const s of [-1, 1]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 20), dark); wh.rotation.x = Math.PI / 2; wh.position.set(0, 0.09, s * 0.24); R.add(wh); }
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.5, 0.34), body); torso.position.y = 0.45; torso.castShadow = true; R.add(torso);
+  const chest = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.16), new THREE.MeshStandardMaterial({ color: 0x5aa9e6, emissive: 0x1d4a6e })); chest.position.set(0.135, 0.52, 0); R.add(chest); O.chest = chest;
+  const head = new THREE.Group(); head.position.y = 0.92; R.add(head);
+  const skull = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.3), body); skull.castShadow = true; head.add(skull);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.09, 0.24), new THREE.MeshStandardMaterial({ color: 0x0b0f12 })); visor.position.set(0.131, 0.01, 0); head.add(visor);
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x5aa9e6, emissiveIntensity: 1.5 })); e.position.set(0.14, 0.01, s * 0.06); head.add(e); }
+  const arm = new THREE.Group(); arm.position.set(0.05, 0.62, -0.2); R.add(arm); const upper = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.05), body); upper.position.x = 0.17; arm.add(upper); O.arm = arm;
+  // its picture: a plane in front of its head, the eye image projected into the room, with the lines of its view
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92, side: THREE.DoubleSide }); const eyePlane = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.9), eyeMat);
+  eyePlane.position.set(1.35, 0.95, 0); eyePlane.rotation.y = Math.PI / 2; R.add(eyePlane); O.eyePlane = eyePlane;
+  const frame = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([
+    P(0.14, 0, 0.92), P(1.35, -0.45, 1.4), P(0.14, 0, 0.92), P(1.35, 0.45, 1.4), P(0.14, 0, 0.92), P(1.35, -0.45, 0.5), P(0.14, 0, 0.92), P(1.35, 0.45, 0.5),
+    P(1.35, -0.45, 1.4), P(1.35, 0.45, 1.4), P(1.35, 0.45, 1.4), P(1.35, 0.45, 0.5), P(1.35, 0.45, 0.5), P(1.35, -0.45, 0.5), P(1.35, -0.45, 0.5), P(1.35, -0.45, 1.4)]),
+    new THREE.LineBasicMaterial({ color: 0x5aa9e6, transparent: true, opacity: 0.55 })); R.add(frame); O.frustum = frame;
+  const bubble = new THREE.Group(); bubble.position.y = 1.5; R.add(bubble); O.bubble = bubble; O.bubbleText = null;
+  scene.add(R); O.robot = R;
+  const man = new THREE.Group(); const skin = new THREE.MeshStandardMaterial({ color: 0xd9a77c }), cloth = new THREE.MeshStandardMaterial({ color: 0x3d6b9e });
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.85, 0.3), new THREE.MeshStandardMaterial({ color: 0x2b2f36 })); legs.position.y = 0.43; man.add(legs);
+  const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.6, 0.42), cloth); trunk.position.y = 1.15; man.add(trunk);
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), skin); face.position.y = 1.6; man.add(face);
+  const tag = label('the person', { size: 26, scale: 0.24, bg: 'rgba(223,230,236,0.92)', fg: '#111' }); tag.position.set(0, 1.95, 0); man.add(tag);
+  man.visible = false; scene.add(man); O.man = man;
+  const N = 240; const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3)); tg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 3), 3)); tg.setDrawRange(0, 0);
+  O.trail = new THREE.Line(tg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9 })); O.trail.frustumCulled = false; scene.add(O.trail);
+  O.bumps = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff4040 }), 60); O.bumps.count = 0; scene.add(O.bumps);
+}
+
+function setBubble(text, bg) { if (O.bubbleText === text) return; O.bubbleText = text; wipe(O.bubble); if (!text) return; O.bubble.add(label(text, { size: 32, scale: 0.3, bg, fg: '#111' })); }
+
+function eyeTexture(f) {
+  const key = f.eye ? f.eye.slice(0, 64) + f.eye.length : null;
+  if (key === O.eyeKey) return; O.eyeKey = key;
+  const mat = O.eyePlane.material; if (mat.map) { mat.map.dispose(); mat.map = null; }
+  if (!f.eye) { mat.color.set(0x111111); mat.needsUpdate = true; return; }
+  const img = new Image(); img.onload = () => { if (O.eyeKey !== key) return; const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.needsUpdate = true; if (mat.map) mat.map.dispose(); mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; }; img.src = 'data:image/png;base64,' + f.eye;
+}
+
+function render3d(f) {
+  if (!O.world) return;
+  const w = S.world; w.rooms.forEach((r, i) => { const on = f.lights && f.lights[i]; O.lights[i].intensity = on ? 2.2 : 0; const fl = O.floors[i]; fl.m.material.color.copy(fl.base).multiplyScalar(on ? 1 : 0.5); });
+  const things = f.things || {}; for (const n in O.things) { const t = O.things[n]; const p = things[n]; if (p) { t.m.visible = t.l.visible = !p[2]; t.m.position.copy(P(p[0], p[1], t.m.geometry.type === 'SphereGeometry' ? t.m.geometry.parameters.radius : t.h / 2)); t.l.position.copy(P(p[0], p[1], t.h + 0.28)); } t.m.material.emissive.set((f.sounding || []).includes(n) ? 0x7a6a20 : 0x000000); }
+  const R = O.robot; R.position.copy(P(f.x, f.y)); R.rotation.y = -f.h; O.arm.rotation.z = (f.exe && f.exe.cmd && f.exe.cmd[2]) ? 0 : -1.1; O.eyePlane.visible = O.frustum.visible = S.proj; eyeTexture(f);
+  O.chest.material.emissive.set(f.driver === 'self' ? 0x8a4a10 : 0x1d4a6e);
+  setBubble(f.said ? (f.why === 'cry' ? 'cries' : (f.understood ? '“' + f.understood + '”' : f.own ? '~' + f.own : 'makes a sound')) : (f.driver === 'self' ? '' : 'carried'), f.said ? (f.why === 'cry' ? 'rgba(224,64,64,0.95)' : 'rgba(240,180,41,0.95)') : 'rgba(230,234,238,0.9)');
+  if (f.person) { O.man.visible = true; O.man.position.copy(P(f.person[0], f.person[1])); O.man.lookAt(P(f.x, 0, f.y)); } else O.man.visible = f.driver !== 'self' ? (O.man.position.copy(P(f.x - 0.4 * Math.cos(f.h), f.y - 0.4 * Math.sin(f.h))), true) : false;
+  // the trail: the last 240 moments, orange for its own driving, white for carried; bumps as red marks
+  const i0 = Math.max(0, S.i - 239); const pos = O.trail.geometry.attributes.position, cl = O.trail.geometry.attributes.color; let n = 0, nb = 0; const m4 = new THREE.Matrix4();
+  for (let i = i0; i <= S.i; i++) { const b = S.frames[i]; pos.setXYZ(n, b.x, 0.05, b.y); const own = b.driver === 'self'; const a = 0.25 + 0.75 * (i - i0) / Math.max(1, S.i - i0); cl.setXYZ(n, own ? 0.94 * a : 0.9 * a, own ? 0.63 * a : 0.9 * a, own ? 0.19 * a : 0.9 * a); n++;
+    if ((b.feelEv || {}).pain && nb < 60) { m4.makeTranslation(b.x, 0.08, b.y); O.bumps.setMatrixAt(nb++, m4); } }
+  pos.needsUpdate = cl.needsUpdate = true; O.trail.geometry.setDrawRange(0, n); O.bumps.count = nb; O.bumps.instanceMatrix.needsUpdate = true;
+}
+function frame3d() { requestAnimationFrame(frame3d); const r = host.getBoundingClientRect(); const W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height)); if (renderer.domElement.width !== W * renderer.getPixelRatio() || renderer.domElement.height !== H * renderer.getPixelRatio()) { renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); } if (S.cam === 'follow' && S.frames[S.i]) { const f = S.frames[S.i]; camera.position.lerp(P(f.x - 3.8 * Math.cos(f.h), f.y - 3.8 * Math.sin(f.h), 2.4), 0.08); controls.target.lerp(P(f.x + 0.6 * Math.cos(f.h), f.y + 0.6 * Math.sin(f.h), 0.9), 0.12); } controls.update(); renderer.render(scene, camera); }
+renderer.domElement.addEventListener('webglcontextlost', () => setTimeout(() => location.reload(), 1500));
+frame3d();
+$('cam').onclick = () => { S.cam = S.cam === 'overview' ? 'follow' : 'overview'; $('cam').textContent = 'Camera: ' + (S.cam === 'overview' ? 'overview' : 'behind it'); if (S.cam === 'overview' && S.world) overview(S.world.sx || 8, S.world.sy || 8); };
+$('walls').onclick = () => { S.low = !S.low; setWalls(); };
+$('proj').onclick = () => { S.proj = !S.proj; $('proj').className = S.proj ? 'on' : ''; if (S.frames[S.i]) render3d(S.frames[S.i]); };
+
+// ---------------------------------------------------------------- data and the page
+async function init() {
+  try { S.runs = await getJ('/data/live/runs.json'); } catch (e) { S.runs = []; }
+  try { const lab = await getJ('/lab/runs.json'); for (const k in lab) S.names['curriculum_' + k] = lab[k].name; } catch (e) {}
+  S.runs = S.runs.filter(r => !r.key.startsWith('real'));
+  const q = new URLSearchParams(location.search); S.key = q.get('run') && S.runs.some(r => r.key === q.get('run')) ? q.get('run') : (S.runs[0] || {}).key;
+  $('run').innerHTML = S.runs.map(r => `<option value="${r.key}" ${r.key === S.key ? 'selected' : ''}>${(S.names[r.key] || r.name).slice(0, 60)}</option>`).join('');
+  $('run').onchange = () => { S.key = $('run').value; S.dayKey = 'now'; history.replaceState(null, '', '?run=' + S.key); loadRun(); };
+  $('day').onchange = () => { S.dayKey = $('day').value; S.follow = S.dayKey === 'now'; $('follow').className = S.follow ? 'on' : ''; loadDoc(); };
+  $('play').onclick = () => setPlaying(!S.playing);
+  $('follow').onclick = () => { S.follow = !S.follow; $('follow').className = S.follow ? 'on' : ''; if (S.follow) { S.i = S.frames.length - 1; render(); } };
+  $('seek').oninput = () => { S.follow = false; $('follow').className = ''; S.i = +$('seek').value; render(); syncAudio(true); };
+  $('sound').onchange = () => { S.soundKind = $('sound').value; setSound(); };
+  $('timeline').onclick = ev => { const r = $('timeline').getBoundingClientRect(); S.follow = false; $('follow').className = ''; S.i = Math.max(0, Math.min(S.frames.length - 1, Math.round((ev.clientX - r.left) / r.width * (S.frames.length - 1)))); render(); syncAudio(true); };
+  window.addEventListener('resize', () => renderTimeline());
+  document.addEventListener('keydown', ev => { if (ev.target.tagName === 'SELECT' || ev.target.tagName === 'INPUT') return; if (ev.key === ' ') { ev.preventDefault(); setPlaying(!S.playing); } if (ev.key === 'ArrowRight') { S.follow = false; S.i = Math.min(S.frames.length - 1, S.i + 1); render(); } if (ev.key === 'ArrowLeft') { S.follow = false; S.i = Math.max(0, S.i - 1); render(); } });
+  await loadTex();
+  if (S.key) loadRun(); else $('state').textContent = 'no live runs yet';
+}
+
+async function loadRun() {
+  try { S.index = await getJ(`/data/live/${S.key}/index.json`); } catch (e) { S.index = []; }
+  const opts = [`<option value="now">now: the day it is living</option>`].concat([...S.index].reverse().map(d => `<option value="${d.day}">day ${d.day} · ${d.moments} moments${d.test ? ' · test day' : ''}${d.night === false ? ' · night rolled back' : ''}</option>`));
+  $('day').innerHTML = opts.join(''); $('day').value = S.dayKey;
+  renderDays(); loadDoc();
+}
+
+async function takeDoc(doc) {
+  S.doc = doc; const q = new URLSearchParams(location.search).get('photos');   // ?photos=wall|pano: preview a photo mode on any run (the run's own mode otherwise)
+  if (q && doc.world.photos !== q) { doc.world.photos = q; if (q === 'pano' && !doc.world.panos) { try { const names = await getJ('tex/panos.json'); const kinds = ['kitchen', 'living', 'bedroom', 'bathroom'], cnt = {}; doc.world.panos = {};
+    doc.world.rooms.forEach((rm, i) => { const key = (rm.name === 'playroom' ? 'playroom' : kinds[['kitchen', 'living', 'bedroom', 'bathroom', 'nursery', 'playroom'].indexOf(rm.name) % 4] || 'living') + '_train'; const j = cnt[key] || 0; cnt[key] = j + 1; doc.world.panos[String(i)] = names[key][j % names[key].length]; }); } catch (e) {} } }
+  const wk = JSON.stringify(doc.world).length + '|' + (doc.world.name || '') + '|' + S.key + '|' + (doc.world.photos || '');
+  if (wk !== S.worldKey) { S.worldKey = wk; S.world = doc.world; if (doc.world.photos === 'pano') await loadPanos(doc.world); buildWorld(doc.world); }
+  S.frames = (doc.episodes[0] || {}).frames || [];
+}
+
+async function loadDoc() {
+  const url = S.dayKey === 'now' ? `/data/live/${S.key}/now.json` : `/data/live/${S.key}/day-${String(S.dayKey).padStart(3, '0')}.json`;
+  let doc; try { doc = await getJ(url); } catch (e) { $('state').textContent = 'no data for this day yet (' + e.message + ')'; return; }
+  const n0 = S.frames.length; await takeDoc(doc);
+  if (S.follow || S.i >= S.frames.length) S.i = Math.max(0, S.frames.length - 1);
+  $('seek').max = Math.max(0, S.frames.length - 1);
+  render(); setSound(n0 !== S.frames.length);
+  clearInterval(S.poll); S.poll = null;
+  if (S.dayKey === 'now') S.poll = setInterval(async () => { try { const d = await getJ(url); const ep = d.episodes[0] || {}; if ((ep.frames || []).length !== S.frames.length || ep.state !== (S.doc.episodes[0] || {}).state) { await takeDoc(d); if (S.follow) S.i = S.frames.length - 1; $('seek').max = Math.max(0, S.frames.length - 1); render(); setSound(true); } } catch (e) {} }, 5000);
+}
+
+function setPlaying(on) {
+  S.playing = on; $('play').textContent = on ? 'Pause' : 'Play'; $('play').className = on ? 'on' : ''; clearInterval(S.timer); S.timer = null;
+  if (on) { if (S.i >= S.frames.length - 1) S.i = 0; S.follow = false; $('follow').className = ''; S.timer = setInterval(() => { if (S.i < S.frames.length - 1) { S.i++; render(); syncAudio(false); } else setPlaying(false); }, +$('speed').value); syncAudio(true); }
+  else $('audio').pause();
+}
+
+function setSound(changed) {
+  const ep = (S.doc || {}).episodes ? S.doc.episodes[0] : null; const a = $('audio');
+  if (!S.soundKind || !ep || !ep[S.soundKind]) { a.pause(); a.removeAttribute('src'); S.soundUrl = ''; return; }
+  const url = '/' + ep[S.soundKind];
+  if (url !== S.soundUrl && (changed || !S.soundUrl)) { S.soundUrl = url; a.src = url; a.load(); }
+  syncAudio(true);
+}
+function syncAudio(force) {
+  const a = $('audio'); if (!S.soundKind || !a.src) return; const t = S.i * 0.5;
+  if (force || Math.abs(a.currentTime - t) > 1.2) { try { a.currentTime = t; } catch (e) {} }
+  if (S.playing && a.paused) a.play().catch(() => {}); if (!S.playing) a.pause();
+}
+function fmtHour(h) { if (h == null) return ''; const m = Math.round((h % 1) * 60); return `${Math.floor(h)}:${String(m).padStart(2, '0')}`; }
+
+function render() {
+  const f = S.frames[S.i]; const ep = S.doc ? S.doc.episodes[0] : null;
+  if (!f) { $('state').textContent = (ep && ep.title) || 'no moments yet'; return; }
+  const st = ep.state || 'lived', nm = S.names[S.key] || S.key;
+  const stateTxt = { living: 'living now', testing: 'taking its test battery', sleeping: 'asleep (the night learns)', slept: 'asleep, the next day comes', lived: 'a day it lived' }[st] || st;
+  const di = S.index.find(d => d.day === S.doc.age_days); const blind = di && di.energy && di.energy.blind;
+  $('state').innerHTML = `<b>${nm.split(':')[0]}</b> · ${ep.title} · <b>${stateTxt}</b>${ep.updated ? ' · updated ' + ep.updated : ''}${blind ? ' · <span class="chip warn">blind day: brightness and colour only</span>' : ''}`;
+  $('seek').value = S.i; $('moment').textContent = `moment ${S.i + 1} / ${S.frames.length} · ${fmtHour(f.hour)} · ${f.driver === 'self' ? 'its own commands move it' : 'the person carries it'}${f.alone ? ' · ALONE' : ''}${f.nap ? ' · ASLEEP (a nap)' : ''}${f.lit != null ? ' · light here ' + f.lit.toFixed(2) : ''}`;
+  renderFeel(f); renderDoes(f); render3d(f); renderSenses(f); renderTimeline(); let evs = f.events || []; if (!evs.length) { for (let k = S.i; k >= 0 && !evs.length; k--) evs = S.frames[k].events || []; } $('events').innerHTML = evs.slice(-10).map(e => '· ' + e).join('<br>') || '<span class="sub">nothing noted yet today</span>';
+  $('days').querySelectorAll('tr').forEach(r => r.classList.toggle('cur', r.dataset.day == S.doc.age_days));
+}
+function gauge(label, v, c, note) { const pct = Math.round(Math.max(0, Math.min(1, v)) * 100); return `<div class="gauge"><div class="lbl"><span>${label}</span><span>${note || ''}</span></div><div class="big" style="color:${c}">${pct}%</div><div class="track"><span style="width:${pct}%;background:${c}"></span></div></div>`; }
+function renderFeel(f) {
+  const fe = f.feel || []; let g = '';
+  if (f.energy != null) g += gauge('energy store (food)', f.energy, f.energy < 0.25 ? 'var(--red)' : f.energy < 0.5 ? 'var(--orange)' : 'var(--green)', f.energy < 0.25 ? 'nearly empty' : f.energy < 0.6 ? 'getting hungry' : 'fed');
+  if (f.rest != null) g += gauge('rest store (sleep)', f.rest, f.rest < 0.25 ? 'var(--red)' : f.rest < 0.5 ? 'var(--orange)' : 'var(--blue)', f.rest < 0.5 ? 'tired' : 'rested');
+  if (!g) g = `<div class="gauge sub" style="grid-column:1/-1">no stores in this life (before life 8): the body feelings below</div>`;
+  $('gauges').innerHTML = g; let h = '';
+  for (const [grp, items] of FEEL) { const rows = items.filter(([, j]) => fe.length > j); if (!rows.length) continue; h += `<div class="group">${grp}</div>` + rows.map(([k, j, name, c]) => `<div>${name} <span class="sub">(${k})</span></div><div class="t"><span style="width:${Math.round((fe[j] || 0) * 100)}%;background:${c}"></span></div><div class="v">${(fe[j] || 0).toFixed(2)}</div>`).join(''); }
+  $('feel').innerHTML = h || '<div class="sub">no felt body in this frame</div>';
+  const ev = Object.entries(f.feelEv || {}).filter(([k, v]) => v && !['E', 'R'].includes(k));
+  $('moved').innerHTML = (ev.length ? '<span class="sub">what moved it: </span>' : '') + ev.map(([k, v]) => { const [t, c] = MOVED[k] || [k, '']; return `<span class="chip ${c}">${t}${typeof v === 'number' && v !== 1 ? ' ' + v.toFixed(2) : ''}</span>`; }).join('');
+}
+function renderDoes(f) {
+  const d = f.dec || {}, e = f.exe || {}, c = f.cons; const chips = [];
+  if (e.cmd) chips.push(`<span class="chip">${f.driver === 'self' ? 'drives' : 'wants'}: forward ${e.cmd[0].toFixed(2)} m, turn ${e.cmd[1].toFixed(0)}°${e.cmd[2] ? ', PRESS' : ''}</span>`);
+  if (f.said) chips.push(`<span class="chip ${f.why === 'cry' ? 'bad' : 'purple'}">${f.why === 'cry' ? 'CRIES (stress reflex)' : f.why === 'think' ? 'speaks (thought it worth it)' : f.why === 'echo' ? 'tries the echo word' : f.why === 'urge' ? 'speaks (urge)' : 'makes a sound'}${f.understood ? ' · understood as “' + f.understood + '”' : f.own ? ' · closest to “' + f.own + '”' : ''}${e.loud ? ' · loud' : ' · quiet'}</span>`);
+  else chips.push(`<span class="chip">quiet (urge to speak ${((f.sayP || 0) * 100).toFixed(0)}%)</span>`);
+  if (d.plan && d.plan.steps) chips.push(`<span class="chip purple">thought ${d.plan.steps} step${d.plan.steps > 1 ? 's' : ''} first</span>`);
+  if (f.agency != null) chips.push(`<span class="chip">feels the movement as its own: ${(f.agency * 100).toFixed(0)}%</span>`);
+  const fe = f.feelEv || {}; const came = [];
+  if (fe.fed) came.push('<span class="chip good">the milk came</span>'); if (fe.pain) came.push('<span class="chip bad">it hit something</span>');
+  if (c) { if (c.reply) came.push(`<span class="chip good">the person answered: ${c.reply}</span>`); if (c.lit) came.push('<span class="chip good">the light came</span>'); if (c.praise) came.push('<span class="chip good">praised</span>'); }
+  if ((f.heard || []).length) came.push(`<span class="chip">hears: ${f.heard.join(', ')}</span>`);
+  $('does').innerHTML = `<div class="chips">${chips.join('')}</div>` + (came.length ? `<div class="chips" style="margin-top:6px"><span class="sub">what came of it: </span>${came.join('')}</div>` : '');
+}
+function renderSenses(f) {
+  const eye = f.eye ? `<div class="eye"><img src="data:image/png;base64,${f.eye}" alt="its eye"><div class="sub">its colour eye</div></div>` : '';
+  const ir = f.ir ? `<div class="eye"><img src="data:image/png;base64,${f.ir}" alt="infrared"><div class="sub">infrared (sees in the dark)</div></div>` : '';
+  const w = (f.words || []).slice(0, 3).map(([n, p]) => `${n} ${(p * 100).toFixed(0)}%`).join(', ');
+  const txt = `<div style="min-width:200px"><div><span class="sub">sees:</span> ${f.sees || '—'}</div><div><span class="sub">sounding:</span> ${(f.sounding || []).join(', ') || '—'} <span class="sub">· loudness ${(f.loud || 0).toFixed(2)}</span></div><div><span class="sub">expects to hear:</span> ${w || '—'}</div><div><span class="sub">believes it is in:</span> ${S.world && f.roomBelief ? S.world.rooms[f.roomBelief.indexOf(Math.max(...f.roomBelief))].name : '—'} <span class="sub">(really: ${S.world ? S.world.rooms[f.room].name : f.room})</span></div></div>`;
+  $('senses').innerHTML = eye + ir + txt;
+}
+function fit(c) { const r = c.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1; if (c.width !== Math.round(r.width * dpr) || c.height !== Math.round(r.height * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); } const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, r.width, r.height]; }
+function renderTimeline() {
+  const [g, W, H] = fit($('timeline')); g.clearRect(0, 0, W, H); const n = S.frames.length; if (!n) return;
+  const x = i => n > 1 ? i / (n - 1) * W : 0; const pad = 14; const y = v => pad + (1 - v) * (H - 2 * pad);
+  for (let i = 0; i < n; i++) { const f = S.frames[i]; const x0 = x(i), x1 = x(i + 1) + 1; if (f.alone) { g.fillStyle = '#2a2436'; g.fillRect(x0, 0, x1 - x0, H); } if (f.nap) { g.fillStyle = '#1e2a40'; g.fillRect(x0, 0, x1 - x0, H); } if (f.lit != null && f.lit < 0.3) { g.fillStyle = '#1a1a1a'; g.fillRect(x0, H - 6, x1 - x0, 6); } }
+  const hasE = S.frames.some(f => f.energy != null);
+  const line = (get, c) => { g.beginPath(); let started = false; for (let i = 0; i < n; i++) { const v = get(S.frames[i]); if (v == null) continue; if (!started) { g.moveTo(x(i), y(v)); started = true; } else g.lineTo(x(i), y(v)); } g.strokeStyle = c; g.lineWidth = 2; g.stroke(); };
+  if (hasE) { line(f => f.rest, '#6080c0'); line(f => f.energy, '#f0a030'); line(f => f.feel && f.feel.length > 7 ? f.feel[7] : null, '#d0306080'); }
+  else { line(f => f.feel ? f.feel[0] : null, '#e0604a'); line(f => f.feel ? f.feel[2] : null, '#e0a03080'); }
+  for (let i = 0; i < n; i++) { const fe = S.frames[i].feelEv || {}; if (fe.fed) { g.fillStyle = '#50c070'; g.beginPath(); g.moveTo(x(i), pad - 2); g.lineTo(x(i) - 5, pad - 12); g.lineTo(x(i) + 5, pad - 12); g.fill(); } if (fe.pain) { g.fillStyle = '#aaa'; g.fillRect(x(i) - 1, H - 14, 2, 8); } if (fe.cried || S.frames[i].why === 'cry') { g.fillStyle = '#e04040'; g.fillRect(x(i), H - 24, 1.5, 8); } }
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x(S.i), 0); g.lineTo(x(S.i), H); g.stroke();
+  $('tlLegend').innerHTML = hasE ? '<span style="color:#f0a030">— energy</span> · <span style="color:#6080c0">— rest</span> · <span style="color:#d03060">— stress</span> · <span style="color:#50c070">▲ fed</span> · <span style="color:#e04040">| cried</span> · <span style="color:#aaa">| bump</span> · purple band: alone · blue band: asleep (a nap) · dark strip: light off · click to jump' : '<span style="color:#e0604a">— unmet need</span> · <span style="color:#e0a030">— activation</span> · <span style="color:#aaa">| bump</span> · purple band: alone · blue band: asleep (a nap) · dark strip: light off · click to jump';
+}
+function renderDays() {
+  const rows = [...S.index].reverse();
+  const h = ['<tr><th>day</th><th>moments</th><th>fed</th><th>bottle</th><th>cries heard / answered / lost</th><th>min store</th><th>bumps</th><th>alone</th><th>said / understood</th><th>night</th></tr>'];
+  for (const d of rows) { const e = d.energy || {}, fe = d.feel || {}, al = d.alone || {};
+    h.push(`<tr class="click" data-day="${d.day}"><td>${d.day}${d.test ? ' ✎' : ''}${e.blind ? ' 👶' : ''}</td><td>${d.moments}</td><td>${e.fed != null ? e.fed + (e.rhythm ? ' <span class="sub">(' + e.rhythm + ' unasked)</span>' : '') : '—'}</td><td>${e.selfFed != null ? e.selfFed : '—'}</td><td>${e.cries != null ? `${e.cries} / ${e.answered} / ${e.lostCries}` : '—'}</td><td>${fe.minE != null ? (fe.minE * 100).toFixed(0) + '%' + (e.emptyAt ? ' <span class="chip bad">ended</span>' : '') : '—'}</td><td>${fe.bumps != null ? fe.bumps : '—'}</td><td>${al.moments ? al.moments + (al.aloneDay ? ' <span class="sub">(alone day)</span>' : '') : '—'}</td><td>${d.said != null ? d.said + ' / ' + d.understood : '—'}</td><td>${d.night === true ? 'kept' : d.night === false ? '<span class="chip bad">rolled back</span>' : '—'}</td></tr>`); }
+  $('days').innerHTML = h.join('');
+  $('days').querySelectorAll('tr.click').forEach(tr => tr.onclick = () => { S.dayKey = tr.dataset.day; $('day').value = S.dayKey; S.follow = false; $('follow').className = ''; S.i = 0; loadDoc(); });
+}
+init();
+</script>
+</body>
+</html>

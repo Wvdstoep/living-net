@@ -1,0 +1,9776 @@
+{
+ "profile": "gemini",
+ "real": true,
+ "world": "baby7",
+ "days": [
+  {
+   "day": 66,
+   "mem": {
+    "day": 2273,
+    "night": 2742,
+    "save": 2835,
+    "peak": 3683
+   },
+   "moments": 437,
+   "night": {
+    "kept": true,
+    "before": 4.647,
+    "after": 4.547,
+    "press": {
+     "before": 0.46,
+     "after": 0.46,
+     "n": 41,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2271
+     ]
+    },
+    "parts": {
+     "act": [
+      2.2511,
+      2.2229
+     ],
+     "dfeel": [
+      0.3157,
+      0.2636
+     ],
+     "feel": [
+      0.0267,
+      0.0272
+     ],
+     "look": [
+      0.9613,
+      0.9629
+     ],
+     "talk": [
+      4.6889,
+      4.6693
+     ],
+     "words": [
+      20.3164,
+      19.3625
+     ]
+    },
+    "feel": {
+     "mae": 0.068,
+     "persist": 0.0205,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0314,
+     "dper1": 0.0205,
+     "dmae4": 0.0504,
+     "dper4": 0.0488,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 4.6,
+   "talk": {
+    "said": 143,
+    "understood": 5,
+    "answered": 8,
+    "free": 198,
+    "words": {
+     "off": 2,
+     "tomorrow": 1,
+     "no": 1,
+     "on": 1
+    },
+    "own": {
+     "go": 3,
+     "wet": 3,
+     "milk": 1,
+     "on": 4,
+     "walk": 1,
+     "morning": 2,
+     "no": 7,
+     "now": 1,
+     "off": 4,
+     "two": 2,
+     "one": 4,
+     "bird": 3,
+     "tomorrow": 2,
+     "hello": 1,
+     "play": 2
+    },
+    "feel": {
+     "sumD": 47.81649999999999,
+     "sumS": 68.74530000000001,
+     "sumA": 52.43719999999995,
+     "maxD": 0.5984,
+     "maxA": 0.564,
+     "n": 437,
+     "saidHighD": 3,
+     "highD": 3,
+     "bumps": 5
+    },
+    "chains": {
+     "n": 437,
+     "free": 198,
+     "spoke": 143,
+     "answered": 45,
+     "pressed": 78,
+     "lit5": 0,
+     "plannerSay": 98
+    },
+    "why": {
+     "think": 90,
+     "explore": 7,
+     "urge": 34,
+     "echo": 12
+    },
+    "voice": {
+     "n": 143,
+     "sum": [
+      62.86599999999998,
+      51.610999999999976,
+      95.38300000000004,
+      63.22
+     ],
+     "nNeed": 17,
+     "sumNeed": [
+      8.626,
+      6.701,
+      13.883999999999999,
+      6.0120000000000005
+     ]
+    },
+    "onDark": 3,
+    "onLit": 1,
+    "onWhenLight": 2,
+    "play": {
+     "teddy": {
+      "self": 1,
+      "carrier": 0
+     }
+    },
+    "sceneWord": {
+     "n": 78,
+     "hit": 0.167,
+     "shuffled": 0.064,
+     "const": 0.474,
+     "routine": 0.551
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 1,
+    "best": {
+     "door": 0.055,
+     "big": 0.0,
+     "play": 0.0
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 17,
+    "subtitled": 29,
+    "words": 38,
+    "subP": 0.8,
+    "calls": {
+     "calls": 34,
+     "answered": 13
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 0,
+    "tries": {
+     "1": [
+      16,
+      14
+     ],
+     "2.0": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 67,
+   "mem": {
+    "day": 2779,
+    "night": 3107,
+    "save": 3147,
+    "peak": 4066
+   },
+   "moments": 514,
+   "night": {
+    "kept": true,
+    "before": 4.727,
+    "after": 4.514,
+    "press": {
+     "before": 0.61,
+     "after": 0.42,
+     "n": 38,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2295
+     ]
+    },
+    "parts": {
+     "act": [
+      2.2623,
+      2.3086
+     ],
+     "dfeel": [
+      0.2587,
+      0.2303
+     ],
+     "feel": [
+      0.0294,
+      0.0272
+     ],
+     "look": [
+      0.9581,
+      1.0018
+     ],
+     "talk": [
+      5.1316,
+      5.077
+     ],
+     "words": [
+      20.1021,
+      18.9405
+     ]
+    },
+    "feel": {
+     "mae": 0.0724,
+     "persist": 0.0197,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0286,
+     "dper1": 0.0199,
+     "dmae4": 0.0605,
+     "dper4": 0.062,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 11.8,
+   "talk": {
+    "said": 237,
+    "understood": 5,
+    "answered": 7,
+    "free": 181,
+    "words": {
+     "on": 3,
+     "morning": 1,
+     "hot": 1
+    },
+    "own": {
+     "one": 2,
+     "morning": 2,
+     "no": 5,
+     "go": 2,
+     "on": 6,
+     "bird": 3,
+     "gone": 1,
+     "play": 1,
+     "hot": 1,
+     "up": 1,
+     "down": 1
+    },
+    "why": {
+     "urge": 32,
+     "think": 185,
+     "explore": 8,
+     "echo": 12
+    },
+    "feel": {
+     "sumD": 86.32910000000007,
+     "sumS": 67.34670000000004,
+     "sumA": 57.66290000000001,
+     "maxD": 0.6874,
+     "maxA": 0.5735,
+     "n": 514,
+     "saidHighD": 31,
+     "highD": 60,
+     "bumps": 5
+    },
+    "voice": {
+     "n": 237,
+     "sum": [
+      118.479,
+      87.53000000000006,
+      177.08100000000007,
+      93.79800000000003
+     ],
+     "nNeed": 73,
+     "sumNeed": [
+      40.339999999999996,
+      30.290999999999997,
+      56.855,
+      34.516
+     ]
+    },
+    "chains": {
+     "n": 514,
+     "free": 181,
+     "spoke": 237,
+     "answered": 54,
+     "pressed": 75,
+     "lit5": 0,
+     "plannerSay": 189
+    },
+    "play": {
+     "ball": {
+      "self": 1,
+      "carrier": 4
+     },
+     "teddy": {
+      "self": 1,
+      "carrier": 0
+     }
+    },
+    "onDark": 6,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 120,
+     "hit": 0.283,
+     "shuffled": 0.125,
+     "const": 0.2,
+     "routine": 0.375
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 4,
+    "best": {
+     "door": 0.055,
+     "big": 0.0,
+     "play": 0.0,
+     "on": 0.778
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "lab": {
+    "night_steps": 24
+   },
+   "family": {
+    "sentences": 19,
+    "subtitled": 27,
+    "words": 39,
+    "subP": 0.785,
+    "calls": {
+     "calls": 26,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 0,
+    "tries": {
+     "1": [
+      3,
+      3
+     ],
+     "2.0": [
+      9,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2.0": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 68,
+   "mem": {
+    "day": 3147,
+    "night": 3162,
+    "test": 4226,
+    "save": 4253,
+    "peak": 4421
+   },
+   "moments": 576,
+   "night": {
+    "kept": true,
+    "before": 4.883,
+    "after": 4.484,
+    "press": {
+     "before": 0.31,
+     "after": 0.5,
+     "n": 36,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2304
+     ]
+    },
+    "parts": {
+     "act": [
+      2.3804,
+      2.2429
+     ],
+     "dfeel": [
+      0.238,
+      0.2315
+     ],
+     "feel": [
+      0.03,
+      0.0271
+     ],
+     "look": [
+      1.0502,
+      0.9884
+     ],
+     "talk": [
+      5.3336,
+      5.0265
+     ],
+     "words": [
+      21.214,
+      18.3709
+     ]
+    },
+    "feel": {
+     "mae": 0.0682,
+     "persist": 0.0239,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0284,
+     "dper1": 0.0239,
+     "dmae4": 0.0625,
+     "dper4": 0.0665,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 19.3,
+   "talk": {
+    "said": 283,
+    "understood": 6,
+    "answered": 10,
+    "free": 272,
+    "words": {
+     "play": 2,
+     "wet": 1,
+     "on": 2,
+     "morning": 1
+    },
+    "own": {
+     "go": 4,
+     "bird": 1,
+     "on": 12,
+     "play": 4,
+     "hello": 2,
+     "good": 2,
+     "tomorrow": 1,
+     "cold": 1,
+     "morning": 3,
+     "more": 2,
+     "wet": 2,
+     "off": 1,
+     "gone": 2,
+     "no": 1,
+     "one": 1
+    },
+    "why": {
+     "think": 240,
+     "urge": 36,
+     "explore": 1,
+     "echo": 6
+    },
+    "feel": {
+     "sumD": 89.32819999999997,
+     "sumS": 79.12739999999998,
+     "sumA": 77.40859999999999,
+     "maxD": 0.7295,
+     "maxA": 0.6564,
+     "n": 576,
+     "saidHighD": 18,
+     "highD": 31,
+     "bumps": 26
+    },
+    "voice": {
+     "n": 283,
+     "sum": [
+      131.38999999999996,
+      113.70600000000002,
+      211.87200000000004,
+      99.67000000000006
+     ],
+     "nNeed": 50,
+     "sumNeed": [
+      27.106,
+      19.285999999999998,
+      38.614,
+      18.718999999999998
+     ]
+    },
+    "chains": {
+     "n": 576,
+     "free": 272,
+     "spoke": 283,
+     "answered": 66,
+     "pressed": 136,
+     "lit5": 0,
+     "plannerSay": 245
+    },
+    "onDark": 7,
+    "onLit": 5,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 125,
+     "hit": 0.272,
+     "shuffled": 0.136,
+     "const": 0.304,
+     "routine": 0.424
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 2,
+    "best": {
+     "door": 0.055,
+     "big": 0.0,
+     "play": 0.0,
+     "on": 0.778
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 26,
+    "subtitled": 39,
+    "words": 52,
+    "subP": 0.77,
+    "calls": {
+     "calls": 25,
+     "answered": 5
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 0,
+    "tries": {
+     "1": [
+      4,
+      2
+     ],
+     "2.0": [
+      10,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2.0": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 69,
+   "mem": {
+    "day": 4253,
+    "night": 4253,
+    "save": 4262,
+    "peak": 4983
+   },
+   "moments": 684,
+   "night": {
+    "kept": true,
+    "before": 4.544,
+    "after": 4.403,
+    "press": {
+     "before": 0.47,
+     "after": 0.29,
+     "n": 34,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2282
+     ]
+    },
+    "parts": {
+     "act": [
+      2.258,
+      2.4356
+     ],
+     "dfeel": [
+      0.2249,
+      0.2179
+     ],
+     "feel": [
+      0.0279,
+      0.0267
+     ],
+     "look": [
+      0.9796,
+      0.939
+     ],
+     "talk": [
+      5.1714,
+      5.1165
+     ],
+     "words": [
+      17.9307,
+      16.7342
+     ]
+    },
+    "feel": {
+     "mae": 0.0645,
+     "persist": 0.0177,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0218,
+     "dper1": 0.0179,
+     "dmae4": 0.0491,
+     "dper4": 0.0509,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 55.4,
+   "talk": {
+    "said": 107,
+    "understood": 3,
+    "answered": 6,
+    "free": 287,
+    "words": {
+     "on": 2,
+     "cold": 1
+    },
+    "own": {
+     "go": 2,
+     "morning": 1,
+     "wet": 1,
+     "on": 4,
+     "bird": 7,
+     "hello": 4,
+     "play": 2,
+     "cold": 3,
+     "no": 3,
+     "one": 2,
+     "tomorrow": 1,
+     "forward": 1,
+     "follow": 1,
+     "ball": 1
+    },
+    "feel": {
+     "sumD": 41.253999999999984,
+     "sumS": 143.91060000000016,
+     "sumA": 68.7847,
+     "maxD": 0.3412,
+     "maxA": 0.5137,
+     "n": 684,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 12
+    },
+    "chains": {
+     "n": 684,
+     "free": 287,
+     "spoke": 107,
+     "answered": 32,
+     "pressed": 78,
+     "lit5": 0,
+     "plannerSay": 32
+    },
+    "why": {
+     "urge": 63,
+     "think": 32,
+     "explore": 6,
+     "echo": 6
+    },
+    "voice": {
+     "n": 107,
+     "sum": [
+      43.301,
+      40.586999999999975,
+      78.47800000000001,
+      40.78100000000001
+     ],
+     "nNeed": 0,
+     "sumNeed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "onDark": 0,
+    "onLit": 4,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 135,
+     "hit": 0.274,
+     "shuffled": 0.059,
+     "const": 0.244,
+     "routine": 0.415
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 3,
+    "best": {
+     "door": 0.055,
+     "big": 0.0,
+     "play": 0.0,
+     "on": 0.778
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 25,
+    "subtitled": 34,
+    "words": 50,
+    "subP": 0.755,
+    "calls": {
+     "calls": 15,
+     "answered": 5
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 0,
+    "tries": {
+     "1": [
+      4,
+      2
+     ],
+     "2.0": [
+      12,
+      4
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2.0": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 70,
+   "mem": {
+    "day": 4262,
+    "night": 4262,
+    "save": 4267,
+    "peak": 4990
+   },
+   "moments": 557,
+   "night": {
+    "kept": true,
+    "before": 4.456,
+    "after": 4.376,
+    "press": {
+     "before": 0.14,
+     "after": 0.21,
+     "n": 28,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2301
+     ]
+    },
+    "parts": {
+     "act": [
+      2.3219,
+      2.0848
+     ],
+     "dfeel": [
+      0.2194,
+      0.2126
+     ],
+     "feel": [
+      0.0301,
+      0.0331
+     ],
+     "look": [
+      0.9492,
+      0.9799
+     ],
+     "talk": [
+      5.1378,
+      5.1101
+     ],
+     "words": [
+      17.0287,
+      16.3887
+     ]
+    },
+    "feel": {
+     "mae": 0.0623,
+     "persist": 0.0263,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0258,
+     "dper1": 0.0263,
+     "dmae4": 0.0532,
+     "dper4": 0.0595,
+     "dn": 40
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 62.1,
+   "talk": {
+    "said": 76,
+    "understood": 3,
+    "answered": 6,
+    "free": 260,
+    "words": {
+     "tap": 1,
+     "on": 2
+    },
+    "own": {
+     "walk": 1,
+     "play": 1,
+     "no": 2,
+     "bathroom": 1,
+     "on": 5,
+     "off": 2,
+     "tap": 1,
+     "one": 1
+    },
+    "why": {
+     "think": 30,
+     "urge": 27,
+     "explore": 7,
+     "echo": 12
+    },
+    "feel": {
+     "sumD": 27.220899999999986,
+     "sumS": 158.63680000000002,
+     "sumA": 83.89150000000005,
+     "maxD": 0.3487,
+     "maxA": 0.5313,
+     "n": 557,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 7
+    },
+    "voice": {
+     "n": 76,
+     "sum": [
+      40.681999999999995,
+      32.388000000000005,
+      50.882,
+      27.351999999999997
+     ],
+     "nNeed": 3,
+     "sumNeed": [
+      1.279,
+      1.6790000000000003,
+      1.411,
+      1.605
+     ]
+    },
+    "chains": {
+     "n": 557,
+     "free": 260,
+     "spoke": 76,
+     "answered": 15,
+     "pressed": 62,
+     "lit5": 0,
+     "plannerSay": 31
+    },
+    "onDark": 3,
+    "onLit": 2,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 91,
+     "hit": 0.154,
+     "shuffled": 0.055,
+     "const": 0.308,
+     "routine": 0.538
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 6,
+    "best": {
+     "door": 0.105,
+     "big": 0.0,
+     "play": 0.0,
+     "on": 0.778
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 0,
+    "subtitled": 0,
+    "words": 0,
+    "subP": 0.74,
+    "calls": {
+     "calls": 0,
+     "answered": 0
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 0,
+    "tries": {
+     "1": [
+      5,
+      2
+     ],
+     "2.0": [
+      11,
+      5
+     ],
+     "3": [
+      1,
+      1
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2.0": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 71,
+   "mem": {
+    "day": 4267,
+    "night": 4267,
+    "save": 4274,
+    "peak": 4990
+   },
+   "moments": 628,
+   "night": {
+    "kept": true,
+    "before": 4.453,
+    "after": 4.154,
+    "press": {
+     "before": 0.27,
+     "after": 0.27,
+     "n": 26,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2288
+     ]
+    },
+    "parts": {
+     "act": [
+      2.1569,
+      2.1348
+     ],
+     "dfeel": [
+      0.2034,
+      0.1954
+     ],
+     "feel": [
+      0.0344,
+      0.033
+     ],
+     "look": [
+      1.0054,
+      1.0157
+     ],
+     "talk": [
+      5.0587,
+      4.8195
+     ],
+     "words": [
+      16.9086,
+      14.1588
+     ]
+    },
+    "feel": {
+     "mae": 0.0726,
+     "persist": 0.0078,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0119,
+     "dper1": 0.0078,
+     "dmae4": 0.0309,
+     "dper4": 0.0326,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 77.8,
+   "talk": {
+    "said": 79,
+    "understood": 3,
+    "answered": 5,
+    "free": 168,
+    "words": {
+     "no": 1,
+     "hello": 1,
+     "bird": 1
+    },
+    "own": {
+     "no": 6,
+     "cold": 1,
+     "hello": 1,
+     "bird": 5,
+     "forward": 4,
+     "one": 1,
+     "go": 2,
+     "ball": 1,
+     "on": 2
+    },
+    "why": {
+     "think": 33,
+     "explore": 10,
+     "urge": 33,
+     "echo": 3
+    },
+    "feel": {
+     "sumD": 37.19740000000001,
+     "sumS": 219.03390000000007,
+     "sumA": 65.25949999999997,
+     "maxD": 0.3131,
+     "maxA": 0.54,
+     "n": 628,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 2
+    },
+    "voice": {
+     "n": 79,
+     "sum": [
+      38.309999999999995,
+      29.738999999999997,
+      56.488,
+      32.261
+     ],
+     "nNeed": 0,
+     "sumNeed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "chains": {
+     "n": 628,
+     "free": 168,
+     "spoke": 79,
+     "answered": 28,
+     "pressed": 39,
+     "lit5": 0,
+     "plannerSay": 33
+    },
+    "onDark": 2,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 93,
+     "hit": 0.118,
+     "shuffled": 0.075,
+     "const": 0.247,
+     "routine": 0.323
+    }
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 0,
+    "best": {
+     "door": 0.105,
+     "big": 0.0,
+     "play": 0.0,
+     "on": 0.778
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 19,
+    "subtitled": 33,
+    "words": 42,
+    "subP": 0.725,
+    "calls": {
+     "calls": 17,
+     "answered": 1
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 0,
+    "tries": {
+     "1": [
+      3,
+      2
+     ],
+     "2.0": [
+      4,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2.0": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 72,
+   "mem": {
+    "day": 4274,
+    "night": 4274,
+    "test": 4400,
+    "save": 4405,
+    "peak": 4990
+   },
+   "moments": 435,
+   "night": {
+    "kept": true,
+    "before": 4.098,
+    "after": 3.967,
+    "press": {
+     "before": 0.25,
+     "after": 0.07,
+     "n": 28,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2265
+     ]
+    },
+    "parts": {
+     "act": [
+      1.927,
+      1.9768
+     ],
+     "dfeel": [
+      0.1896,
+      0.1894
+     ],
+     "feel": [
+      0.042,
+      0.0527
+     ],
+     "look": [
+      1.0129,
+      1.1082
+     ],
+     "talk": [
+      4.6148,
+      4.5156
+     ],
+     "words": [
+      14.7214,
+      13.8223
+     ]
+    },
+    "feel": {
+     "mae": 0.0822,
+     "persist": 0.0241,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0263,
+     "dper1": 0.0245,
+     "dmae4": 0.0612,
+     "dper4": 0.0605,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 84.9,
+   "talk": {
+    "said": 203,
+    "understood": 7,
+    "answered": 11,
+    "free": 151,
+    "words": {
+     "play": 2,
+     "wet": 1,
+     "door": 1,
+     "more": 3
+    },
+    "own": {
+     "soft": 1,
+     "play": 2,
+     "wet": 1,
+     "door": 9,
+     "loud": 1,
+     "food": 3,
+     "tap": 1,
+     "more": 9,
+     "hello": 2,
+     "morning": 2,
+     "no": 1,
+     "gone": 1,
+     "playroom": 1,
+     "go": 1,
+     "bird": 7,
+     "forward": 2,
+     "one": 1
+    },
+    "why": {
+     "think": 178,
+     "urge": 14,
+     "explore": 2,
+     "echo": 9
+    },
+    "feel": {
+     "sumD": 117.81139999999994,
+     "sumS": 114.96089999999997,
+     "sumA": 48.76210000000005,
+     "maxD": 1.0,
+     "maxA": 0.4806,
+     "n": 435,
+     "saidHighD": 49,
+     "highD": 92,
+     "bumps": 4
+    },
+    "voice": {
+     "n": 203,
+     "sum": [
+      93.13700000000001,
+      70.83800000000001,
+      152.31599999999995,
+      73.05399999999999
+     ],
+     "nNeed": 81,
+     "sumNeed": [
+      42.24399999999998,
+      29.142000000000007,
+      63.775,
+      30.439000000000004
+     ]
+    },
+    "chains": {
+     "n": 435,
+     "free": 151,
+     "spoke": 203,
+     "answered": 23,
+     "pressed": 33,
+     "lit5": 0,
+     "plannerSay": 187
+    },
+    "sceneWord": {
+     "n": 77,
+     "hit": 0.39,
+     "shuffled": 0.104,
+     "const": 0.312,
+     "routine": 0.442
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 4,
+    "best": {
+     "door": 0.382,
+     "big": 0.029,
+     "play": 0.0,
+     "on": 0.778
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "family": {
+    "sentences": 0,
+    "subtitled": 0,
+    "words": 0,
+    "subP": 0.71,
+    "calls": {
+     "calls": 0,
+     "answered": 0
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      5,
+      3
+     ],
+     "2.0": [
+      8,
+      6
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2.0": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 73,
+   "mem": {
+    "day": 2249,
+    "night": 2965,
+    "save": 3065,
+    "peak": 3800
+   },
+   "moments": 546,
+   "night": {
+    "kept": true,
+    "before": 4.389,
+    "after": 4.19,
+    "press": {
+     "before": 0.04,
+     "after": 0.12,
+     "n": 26,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2291
+     ]
+    },
+    "parts": {
+     "act": [
+      2.2995,
+      2.1887
+     ],
+     "dfeel": [
+      0.2607,
+      0.1829
+     ],
+     "feel": [
+      0.0538,
+      0.0482
+     ],
+     "look": [
+      1.0737,
+      0.9676
+     ],
+     "talk": [
+      4.6193,
+      4.5417
+     ],
+     "words": [
+      16.9928,
+      16.4353
+     ]
+    },
+    "feel": {
+     "mae": 0.0718,
+     "persist": 0.0176,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0247,
+     "dper1": 0.0164,
+     "dmae4": 0.0566,
+     "dper4": 0.0545,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 6.6,
+   "talk": {
+    "said": 201,
+    "understood": 8,
+    "answered": 7,
+    "free": 255,
+    "words": {
+     "tap": 1,
+     "door": 1,
+     "more": 1,
+     "play": 3,
+     "off": 1,
+     "on": 1
+    },
+    "own": {
+     "forward": 1,
+     "no": 8,
+     "door": 2,
+     "one": 2,
+     "tap": 2,
+     "go": 2,
+     "more": 5,
+     "cold": 1,
+     "play": 3,
+     "on": 3,
+     "walk": 1,
+     "bird": 2,
+     "off": 3
+    },
+    "feel": {
+     "sumD": 21.192800000000016,
+     "sumS": 86.52230000000002,
+     "sumA": 80.21389999999995,
+     "maxD": 0.5189,
+     "maxA": 0.5841,
+     "n": 546,
+     "saidHighD": 0,
+     "highD": 2,
+     "bumps": 4
+    },
+    "chains": {
+     "n": 546,
+     "free": 255,
+     "spoke": 201,
+     "answered": 48,
+     "pressed": 60,
+     "lit5": 0,
+     "plannerSay": 141
+    },
+    "why": {
+     "urge": 47,
+     "think": 141,
+     "explore": 4,
+     "echo": 9
+    },
+    "voice": {
+     "n": 201,
+     "sum": [
+      94.90700000000002,
+      70.66999999999999,
+      141.15600000000003,
+      71.12599999999998
+     ],
+     "nNeed": 6,
+     "sumNeed": [
+      3.0389999999999997,
+      2.27,
+      5.228999999999999,
+      2.711
+     ]
+    },
+    "onDark": 0,
+    "onLit": 3,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 115,
+     "hit": 0.383,
+     "shuffled": 0.183,
+     "const": 0.252,
+     "routine": 0.443
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 4,
+    "best": {
+     "big": 0.002,
+     "door": 0.127,
+     "on": 0.072
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 40,
+    "moved": 37,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 0,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 40,
+    "newSeen": 0,
+    "len": 40,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 21,
+    "subtitled": 42,
+    "words": 47,
+    "subP": 0.695,
+    "calls": {
+     "calls": 9,
+     "answered": 2
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      4,
+      1
+     ],
+     "2.1": [
+      10,
+      6
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 74,
+   "mem": {
+    "day": 3065,
+    "night": 3502,
+    "save": 3511,
+    "peak": 4001
+   },
+   "moments": 572,
+   "night": {
+    "kept": true,
+    "before": 4.428,
+    "after": 4.317,
+    "press": {
+     "before": 0.03,
+     "after": 0.08,
+     "n": 36,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2284
+     ]
+    },
+    "parts": {
+     "act": [
+      2.7045,
+      2.6018
+     ],
+     "dfeel": [
+      0.199,
+      0.1813
+     ],
+     "feel": [
+      0.0463,
+      0.0429
+     ],
+     "look": [
+      0.9893,
+      0.9872
+     ],
+     "talk": [
+      4.7685,
+      4.742
+     ],
+     "words": [
+      17.3291,
+      16.6084
+     ]
+    },
+    "feel": {
+     "mae": 0.0621,
+     "persist": 0.0178,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0181,
+     "dper1": 0.0166,
+     "dmae4": 0.0554,
+     "dper4": 0.0578,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 13.6,
+   "talk": {
+    "said": 155,
+    "understood": 2,
+    "answered": 5,
+    "free": 251,
+    "words": {
+     "tap": 1,
+     "tomorrow": 1
+    },
+    "own": {
+     "go": 2,
+     "no": 4,
+     "tap": 3,
+     "gone": 1,
+     "bird": 3,
+     "big": 2,
+     "dark": 1,
+     "tomorrow": 1,
+     "one": 4,
+     "off": 1,
+     "forward": 1,
+     "on": 5
+    },
+    "feel": {
+     "sumD": 34.310300000000005,
+     "sumS": 83.93159999999995,
+     "sumA": 76.5129999999999,
+     "maxD": 0.3669,
+     "maxA": 0.5138,
+     "n": 572,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 8
+    },
+    "chains": {
+     "n": 572,
+     "free": 251,
+     "spoke": 155,
+     "answered": 25,
+     "pressed": 66,
+     "lit5": 0,
+     "plannerSay": 90
+    },
+    "why": {
+     "urge": 52,
+     "think": 90,
+     "explore": 10,
+     "echo": 3
+    },
+    "voice": {
+     "n": 155,
+     "sum": [
+      75.789,
+      52.87100000000004,
+      106.04799999999997,
+      55.73299999999999
+     ],
+     "nNeed": 6,
+     "sumNeed": [
+      2.254,
+      2.9490000000000003,
+      4.966,
+      2.809
+     ]
+    },
+    "onDark": 0,
+    "onLit": 5,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 133,
+     "hit": 0.338,
+     "shuffled": 0.06,
+     "const": 0.256,
+     "routine": 0.451
+    }
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 1,
+    "best": {
+     "big": 0.199,
+     "door": 0.127,
+     "on": 0.072
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 50,
+    "moved": 45,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 1,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 50,
+    "newSeen": 0,
+    "len": 50,
+    "aloneDay": false,
+    "lostCalls": 4
+   },
+   "family": {
+    "sentences": 18,
+    "subtitled": 25,
+    "words": 36,
+    "subP": 0.68,
+    "calls": {
+     "calls": 14,
+     "answered": 5
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      11,
+      5
+     ],
+     "1": [
+      2,
+      1
+     ],
+     "3": [
+      1,
+      1
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 75,
+   "mem": {
+    "day": 3511,
+    "night": 3450,
+    "save": 3457,
+    "peak": 4305
+   },
+   "moments": 592,
+   "night": {
+    "kept": true,
+    "before": 4.569,
+    "after": 4.298,
+    "press": {
+     "before": 0.34,
+     "after": 0.26,
+     "n": 35,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2289
+     ]
+    },
+    "parts": {
+     "act": [
+      2.7248,
+      2.6215
+     ],
+     "dfeel": [
+      0.1899,
+      0.1792
+     ],
+     "feel": [
+      0.0457,
+      0.0398
+     ],
+     "look": [
+      0.9692,
+      0.9722
+     ],
+     "talk": [
+      4.8568,
+      4.6943
+     ],
+     "words": [
+      18.8857,
+      16.6942
+     ]
+    },
+    "feel": {
+     "mae": 0.0787,
+     "persist": 0.0172,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.019,
+     "dper1": 0.0154,
+     "dmae4": 0.0435,
+     "dper4": 0.0458,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 20.4,
+   "talk": {
+    "said": 95,
+    "understood": 2,
+    "answered": 4,
+    "free": 257,
+    "words": {
+     "morning": 1,
+     "tap": 1
+    },
+    "own": {
+     "bird": 5,
+     "morning": 1,
+     "one": 3,
+     "up": 1,
+     "left": 1,
+     "tap": 2,
+     "two": 1,
+     "wet": 1,
+     "big": 1,
+     "play": 1,
+     "follow": 1,
+     "walk": 1,
+     "on": 1,
+     "light": 1,
+     "water": 1
+    },
+    "why": {
+     "urge": 40,
+     "think": 44,
+     "explore": 8,
+     "echo": 3
+    },
+    "feel": {
+     "sumD": 42.6458,
+     "sumS": 178.62850000000017,
+     "sumA": 77.78589999999993,
+     "maxD": 0.4434,
+     "maxA": 0.586,
+     "n": 592,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 15
+    },
+    "voice": {
+     "n": 95,
+     "sum": [
+      47.51500000000001,
+      31.03,
+      66.529,
+      35.894999999999996
+     ],
+     "nNeed": 4,
+     "sumNeed": [
+      2.2169999999999996,
+      1.6440000000000001,
+      2.855,
+      1.109
+     ]
+    },
+    "chains": {
+     "n": 592,
+     "free": 257,
+     "spoke": 95,
+     "answered": 19,
+     "pressed": 66,
+     "lit5": 0,
+     "plannerSay": 45
+    },
+    "onDark": 0,
+    "onLit": 1,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 101,
+     "hit": 0.287,
+     "shuffled": 0.119,
+     "const": 0.277,
+     "routine": 0.475
+    }
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 1,
+    "best": {
+     "big": 0.199,
+     "door": 0.127,
+     "on": 0.072
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 60,
+    "moved": 38,
+    "presses": 2,
+    "pushes": 0,
+    "bumps": 2,
+    "calls": 0,
+    "lost": 1,
+    "answered": 0,
+    "lit": 22,
+    "newSeen": 0,
+    "len": 60,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 17,
+    "subtitled": 25,
+    "words": 32,
+    "subP": 0.665,
+    "calls": {
+     "calls": 11,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      5,
+      5
+     ],
+     "2.1": [
+      6,
+      4
+     ],
+     "3": [
+      1,
+      1
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 76,
+   "mem": {
+    "day": 3457,
+    "night": 3516,
+    "test": 4431,
+    "save": 4442,
+    "peak": 4737
+   },
+   "moments": 625,
+   "night": {
+    "kept": true,
+    "before": 4.409,
+    "after": 4.201,
+    "press": {
+     "before": 0.15,
+     "after": 0.24,
+     "n": 34,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2340
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9653,
+      3.0215
+     ],
+     "dfeel": [
+      0.1956,
+      0.1869
+     ],
+     "feel": [
+      0.0362,
+      0.0345
+     ],
+     "look": [
+      0.9099,
+      0.8892
+     ],
+     "talk": [
+      4.791,
+      4.7423
+     ],
+     "words": [
+      17.2651,
+      15.983
+     ]
+    },
+    "feel": {
+     "mae": 0.0733,
+     "persist": 0.0176,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0176,
+     "dper1": 0.0168,
+     "dmae4": 0.0481,
+     "dper4": 0.0507,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 27.6,
+   "talk": {
+    "said": 144,
+    "understood": 5,
+    "answered": 8,
+    "free": 292,
+    "words": {
+     "big": 1,
+     "on": 3,
+     "morning": 1
+    },
+    "own": {
+     "two": 1,
+     "down": 1,
+     "big": 1,
+     "go": 3,
+     "tap": 2,
+     "bird": 8,
+     "more": 1,
+     "one": 2,
+     "door": 1,
+     "up": 1,
+     "on": 6,
+     "morning": 1,
+     "blocks": 1
+    },
+    "why": {
+     "think": 80,
+     "explore": 14,
+     "urge": 35,
+     "echo": 15
+    },
+    "feel": {
+     "sumD": 62.80030000000002,
+     "sumS": 122.4152,
+     "sumA": 93.78189999999991,
+     "maxD": 0.3846,
+     "maxA": 0.4832,
+     "n": 625,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 13
+    },
+    "voice": {
+     "n": 144,
+     "sum": [
+      68.70899999999997,
+      51.89500000000001,
+      100.49800000000003,
+      52.939
+     ],
+     "nNeed": 5,
+     "sumNeed": [
+      2.589,
+      1.354,
+      4.573,
+      2.231
+     ]
+    },
+    "chains": {
+     "n": 625,
+     "free": 292,
+     "spoke": 144,
+     "answered": 32,
+     "pressed": 69,
+     "lit5": 0,
+     "plannerSay": 82
+    },
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "onDark": 6,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 119,
+     "hit": 0.311,
+     "shuffled": 0.059,
+     "const": 0.244,
+     "routine": 0.345
+    }
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 3,
+    "best": {
+     "big": 0.199,
+     "door": 0.127,
+     "on": 0.66,
+     "play": 0.0
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 70,
+    "moved": 70,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 0,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 0,
+    "newSeen": 0,
+    "len": 70,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 23,
+    "subtitled": 28,
+    "words": 50,
+    "subP": 0.65,
+    "calls": {
+     "calls": 12,
+     "answered": 2
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      9,
+      4
+     ],
+     "1": [
+      2,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 77,
+   "mem": {
+    "day": 4361,
+    "night": 4352,
+    "save": 4366,
+    "peak": 5010
+   },
+   "moments": 537,
+   "night": {
+    "kept": true,
+    "before": 4.428,
+    "after": 4.304,
+    "press": {
+     "before": 0.16,
+     "after": 0.14,
+     "n": 37,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2332
+     ]
+    },
+    "parts": {
+     "act": [
+      3.2417,
+      3.0582
+     ],
+     "dfeel": [
+      0.2048,
+      0.2005
+     ],
+     "feel": [
+      0.0313,
+      0.0311
+     ],
+     "look": [
+      0.9501,
+      0.9252
+     ],
+     "talk": [
+      4.8249,
+      4.6376
+     ],
+     "words": [
+      17.0037,
+      16.1866
+     ]
+    },
+    "feel": {
+     "mae": 0.0726,
+     "persist": 0.0233,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0235,
+     "dper1": 0.0222,
+     "dmae4": 0.0528,
+     "dper4": 0.0581,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 64.6,
+   "talk": {
+    "said": 219,
+    "understood": 1,
+    "answered": 0,
+    "free": 297,
+    "words": {
+     "tap": 1
+    },
+    "own": {
+     "left": 1,
+     "book": 1,
+     "bird": 2,
+     "tap": 2,
+     "loud": 1,
+     "dark": 1,
+     "one": 1,
+     "hello": 2,
+     "door": 2,
+     "on": 1,
+     "forward": 1
+    },
+    "why": {
+     "think": 178,
+     "urge": 36,
+     "explore": 2,
+     "echo": 3
+    },
+    "feel": {
+     "sumD": 68.91839999999999,
+     "sumS": 175.3886000000003,
+     "sumA": 98.47460000000001,
+     "maxD": 0.4733,
+     "maxA": 0.5049,
+     "n": 537,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 15
+    },
+    "voice": {
+     "n": 219,
+     "sum": [
+      96.72800000000004,
+      79.01399999999997,
+      162.48600000000005,
+      73.35299999999992
+     ],
+     "nNeed": 5,
+     "sumNeed": [
+      2.481,
+      2.299,
+      3.575,
+      2.136
+     ]
+    },
+    "chains": {
+     "n": 537,
+     "free": 297,
+     "spoke": 219,
+     "answered": 19,
+     "pressed": 67,
+     "lit5": 0,
+     "plannerSay": 181
+    },
+    "onDark": 1,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "play": {
+     "teddy": {
+      "self": 2,
+      "carrier": 1
+     }
+    },
+    "sceneWord": {
+     "n": 83,
+     "hit": 0.217,
+     "shuffled": 0.096,
+     "const": 0.337,
+     "routine": 0.566
+    }
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 0,
+    "best": {
+     "big": 0.199,
+     "door": 0.127,
+     "on": 0.66,
+     "play": 0.0
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 1
+   },
+   "alone": {
+    "moments": 80,
+    "moved": 65,
+    "presses": 1,
+    "pushes": 0,
+    "bumps": 4,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 80,
+    "newSeen": 0,
+    "len": 80,
+    "aloneDay": false,
+    "lostCalls": 124
+   },
+   "family": {
+    "sentences": 0,
+    "subtitled": 0,
+    "words": 0,
+    "subP": 0.635,
+    "calls": {
+     "calls": 0,
+     "answered": 0
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      3,
+      2
+     ],
+     "2.1": [
+      10,
+      5
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 78,
+   "mem": {
+    "day": 4366,
+    "night": 4366,
+    "save": 4374,
+    "peak": 5016
+   },
+   "moments": 659,
+   "night": {
+    "kept": true,
+    "before": 4.236,
+    "after": 4.258,
+    "press": {
+     "before": 0.17,
+     "after": 0.25,
+     "n": 40,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2291
+     ]
+    },
+    "parts": {
+     "act": [
+      2.8358,
+      2.837
+     ],
+     "dfeel": [
+      0.204,
+      0.2027
+     ],
+     "feel": [
+      0.0422,
+      0.0388
+     ],
+     "look": [
+      0.9361,
+      1.0068
+     ],
+     "talk": [
+      4.8071,
+      4.8438
+     ],
+     "words": [
+      14.09,
+      12.4208
+     ]
+    },
+    "feel": {
+     "mae": 0.134,
+     "persist": 0.0265,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0274,
+     "dper1": 0.0249,
+     "dmae4": 0.0584,
+     "dper4": 0.0627,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 71.9,
+   "talk": {
+    "said": 211,
+    "understood": 13,
+    "answered": 0,
+    "free": 330,
+    "words": {
+     "morning": 1,
+     "tap": 9,
+     "play": 2,
+     "big": 1
+    },
+    "own": {
+     "morning": 2,
+     "tap": 10,
+     "play": 5,
+     "hot": 1,
+     "now": 2,
+     "go": 1,
+     "big": 2,
+     "come": 1
+    },
+    "why": {
+     "urge": 41,
+     "think": 152,
+     "explore": 9,
+     "echo": 9
+    },
+    "feel": {
+     "sumD": 166.80329999999987,
+     "sumS": 273.13220000000047,
+     "sumA": 111.97690000000004,
+     "maxD": 0.7225,
+     "maxA": 0.5176,
+     "n": 659,
+     "saidHighD": 22,
+     "highD": 56,
+     "bumps": 38
+    },
+    "voice": {
+     "n": 211,
+     "sum": [
+      102.29700000000004,
+      81.13199999999998,
+      161.828,
+      71.82900000000001
+     ],
+     "nNeed": 71,
+     "sumNeed": [
+      35.389,
+      25.717999999999986,
+      55.58399999999999,
+      24.873000000000005
+     ]
+    },
+    "chains": {
+     "n": 659,
+     "free": 330,
+     "spoke": 211,
+     "answered": 26,
+     "pressed": 62,
+     "lit5": 0,
+     "plannerSay": 152
+    },
+    "play": {
+     "teddy": {
+      "self": 2,
+      "carrier": 0
+     },
+     "ball": {
+      "self": 1,
+      "carrier": 0
+     }
+    },
+    "sceneWord": {
+     "n": 84,
+     "hit": 0.333,
+     "shuffled": 0.071,
+     "const": 0.321,
+     "routine": 0.512
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 3,
+    "best": {
+     "big": 0.199,
+     "door": 0.127,
+     "on": 0.66,
+     "play": 0.417
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 1
+   },
+   "alone": {
+    "moments": 90,
+    "moved": 50,
+    "presses": 0,
+    "pushes": 2,
+    "bumps": 15,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 90,
+    "newSeen": 0,
+    "len": 90,
+    "aloneDay": false,
+    "lostCalls": 96
+   },
+   "family": {
+    "sentences": 0,
+    "subtitled": 0,
+    "words": 0,
+    "subP": 0.62,
+    "calls": {
+     "calls": 0,
+     "answered": 0
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      9,
+      4
+     ],
+     "1": [
+      4,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 79,
+   "mem": {
+    "day": 4374,
+    "night": 4374,
+    "save": 4385,
+    "peak": 5023
+   },
+   "moments": 851,
+   "night": {
+    "kept": true,
+    "before": 4.633,
+    "after": 4.144,
+    "press": {
+     "before": 0.17,
+     "after": 0.14,
+     "n": 29,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2306
+     ]
+    },
+    "parts": {
+     "act": [
+      3.0539,
+      3.0823
+     ],
+     "dfeel": [
+      0.2114,
+      0.2074
+     ],
+     "feel": [
+      0.0463,
+      0.0518
+     ],
+     "look": [
+      1.105,
+      0.9912
+     ],
+     "talk": [
+      5.2554,
+      4.9422
+     ],
+     "words": [
+      13.7954,
+      11.6571
+     ]
+    },
+    "feel": {
+     "mae": 0.083,
+     "persist": 0.0173,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.023,
+     "dper1": 0.0175,
+     "dmae4": 0.0532,
+     "dper4": 0.0568,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 80.0,
+   "talk": {
+    "said": 185,
+    "understood": 9,
+    "answered": 11,
+    "free": 416,
+    "words": {
+     "tomorrow": 1,
+     "tap": 6,
+     "more": 2
+    },
+    "own": {
+     "go": 2,
+     "no": 6,
+     "tomorrow": 1,
+     "tap": 10,
+     "bird": 6,
+     "loud": 1,
+     "hello": 2,
+     "door": 1,
+     "more": 2,
+     "on": 2,
+     "play": 2,
+     "daddy": 1,
+     "now": 1,
+     "cold": 1
+    },
+    "feel": {
+     "sumD": 146.25099999999986,
+     "sumS": 231.5483000000002,
+     "sumA": 108.77740000000003,
+     "maxD": 0.6765,
+     "maxA": 0.5222,
+     "n": 851,
+     "saidHighD": 6,
+     "highD": 31,
+     "bumps": 56
+    },
+    "chains": {
+     "n": 851,
+     "free": 416,
+     "spoke": 185,
+     "answered": 55,
+     "pressed": 79,
+     "lit5": 0,
+     "plannerSay": 99
+    },
+    "why": {
+     "urge": 70,
+     "think": 96,
+     "echo": 12,
+     "explore": 7
+    },
+    "voice": {
+     "n": 185,
+     "sum": [
+      86.72999999999998,
+      74.18100000000001,
+      133.21399999999994,
+      64.06199999999998
+     ],
+     "nNeed": 25,
+     "sumNeed": [
+      10.627999999999998,
+      11.429000000000002,
+      17.955,
+      9.799
+     ]
+    },
+    "onDark": 1,
+    "onLit": 1,
+    "onWhenLight": 0,
+    "play": {
+     "ball": {
+      "self": 3,
+      "carrier": 0
+     }
+    },
+    "sceneWord": {
+     "n": 152,
+     "hit": 0.276,
+     "shuffled": 0.059,
+     "const": 0.322,
+     "routine": 0.428
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 2,
+    "best": {
+     "big": 0.199,
+     "door": 0.434,
+     "on": 0.66,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 100,
+    "moved": 43,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 16,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 100,
+    "newSeen": 0,
+    "len": 100,
+    "aloneDay": false,
+    "lostCalls": 3
+   },
+   "family": {
+    "sentences": 28,
+    "subtitled": 29,
+    "words": 52,
+    "subP": 0.605,
+    "calls": {
+     "calls": 20,
+     "answered": 6
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      12,
+      8
+     ],
+     "1": [
+      3,
+      1
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 80,
+   "mem": {
+    "day": 4385,
+    "night": 4385,
+    "test": 4552,
+    "save": 4563,
+    "peak": 5032
+   },
+   "moments": 769,
+   "night": {
+    "kept": true,
+    "before": 4.641,
+    "after": 4.422,
+    "press": {
+     "before": 0.14,
+     "after": 0.18,
+     "n": 28,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2284
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9803,
+      2.9187
+     ],
+     "dfeel": [
+      0.2062,
+      0.2043
+     ],
+     "feel": [
+      0.0582,
+      0.0545
+     ],
+     "look": [
+      0.9541,
+      1.0331
+     ],
+     "talk": [
+      5.0579,
+      5.0273
+     ],
+     "words": [
+      16.1808,
+      14.7778
+     ]
+    },
+    "feel": {
+     "mae": 0.1003,
+     "persist": 0.0193,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0199,
+     "dper1": 0.0179,
+     "dmae4": 0.0546,
+     "dper4": 0.0585,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 87.8,
+   "talk": {
+    "said": 206,
+    "understood": 11,
+    "answered": 14,
+    "free": 387,
+    "words": {
+     "tap": 3,
+     "big": 1,
+     "door": 4,
+     "more": 2,
+     "on": 1
+    },
+    "own": {
+     "bird": 5,
+     "no": 1,
+     "hello": 2,
+     "now": 1,
+     "play": 2,
+     "tomorrow": 1,
+     "tap": 3,
+     "hot": 2,
+     "gone": 3,
+     "big": 2,
+     "door": 5,
+     "more": 2,
+     "on": 2
+    },
+    "feel": {
+     "sumD": 134.1832000000001,
+     "sumS": 177.24380000000008,
+     "sumA": 130.27970000000008,
+     "maxD": 0.5868,
+     "maxA": 0.5554,
+     "n": 769,
+     "saidHighD": 9,
+     "highD": 38,
+     "bumps": 30
+    },
+    "chains": {
+     "n": 769,
+     "free": 387,
+     "spoke": 206,
+     "answered": 49,
+     "pressed": 86,
+     "lit5": 0,
+     "plannerSay": 109
+    },
+    "why": {
+     "think": 105,
+     "urge": 78,
+     "explore": 8,
+     "echo": 15
+    },
+    "voice": {
+     "n": 206,
+     "sum": [
+      103.54700000000007,
+      84.35999999999996,
+      143.51999999999995,
+      77.411
+     ],
+     "nNeed": 53,
+     "sumNeed": [
+      30.366999999999997,
+      22.791999999999998,
+      39.472000000000016,
+      18.529
+     ]
+    },
+    "onDark": 0,
+    "onLit": 2,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 145,
+     "hit": 0.262,
+     "shuffled": 0.041,
+     "const": 0.228,
+     "routine": 0.407
+    }
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 7,
+    "best": {
+     "big": 0.622,
+     "door": 0.467,
+     "on": 0.66,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 110,
+    "moved": 105,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 0,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 0,
+    "newSeen": 0,
+    "len": 110,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 29,
+    "subtitled": 32,
+    "words": 55,
+    "subP": 0.59,
+    "calls": {
+     "calls": 16,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      11,
+      5
+     ],
+     "1": [
+      2,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 81,
+   "mem": {
+    "day": 4563,
+    "night": 4619,
+    "save": 4624,
+    "peak": 5251
+   },
+   "moments": 579,
+   "night": {
+    "kept": true,
+    "before": 4.752,
+    "after": 4.437,
+    "press": {
+     "before": 0.36,
+     "after": 0.36,
+     "n": 25,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2266
+     ]
+    },
+    "parts": {
+     "act": [
+      2.895,
+      2.7555
+     ],
+     "dfeel": [
+      0.209,
+      0.2024
+     ],
+     "feel": [
+      0.0524,
+      0.0478
+     ],
+     "look": [
+      1.1088,
+      0.9702
+     ],
+     "talk": [
+      5.2432,
+      5.0736
+     ],
+     "words": [
+      16.5156,
+      14.0236
+     ]
+    },
+    "feel": {
+     "mae": 0.0909,
+     "persist": 0.029,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0244,
+     "dper1": 0.0247,
+     "dmae4": 0.0635,
+     "dper4": 0.065,
+     "dn": 39
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 123.2,
+   "talk": {
+    "said": 147,
+    "understood": 5,
+    "answered": 5,
+    "free": 337,
+    "words": {
+     "bye": 1,
+     "more": 2,
+     "play": 1,
+     "on": 1
+    },
+    "own": {
+     "two": 3,
+     "one": 3,
+     "gone": 2,
+     "wet": 1,
+     "play": 3,
+     "tomorrow": 1,
+     "on": 3,
+     "bird": 7,
+     "bye": 1,
+     "more": 2,
+     "door": 1,
+     "book": 1,
+     "dog": 2,
+     "forward": 1,
+     "right": 1,
+     "up": 1,
+     "off": 1
+    },
+    "why": {
+     "urge": 57,
+     "think": 78,
+     "explore": 6,
+     "echo": 6
+    },
+    "feel": {
+     "sumD": 70.15919999999997,
+     "sumS": 157.42660000000032,
+     "sumA": 89.86440000000009,
+     "maxD": 0.4024,
+     "maxA": 0.5399,
+     "n": 579,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 32
+    },
+    "voice": {
+     "n": 147,
+     "sum": [
+      74.72599999999998,
+      55.30200000000002,
+      97.34400000000002,
+      55.118
+     ],
+     "nNeed": 2,
+     "sumNeed": [
+      1.391,
+      0.48,
+      1.307,
+      0.951
+     ]
+    },
+    "chains": {
+     "n": 579,
+     "free": 337,
+     "spoke": 147,
+     "answered": 32,
+     "pressed": 71,
+     "lit5": 0,
+     "plannerSay": 82
+    },
+    "onDark": 0,
+    "onLit": 3,
+    "onWhenLight": 2,
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "sceneWord": {
+     "n": 97,
+     "hit": 0.309,
+     "shuffled": 0.072,
+     "const": 0.237,
+     "routine": 0.412
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 1,
+    "best": {
+     "big": 0.622,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 120,
+    "moved": 72,
+    "presses": 1,
+    "pushes": 0,
+    "bumps": 9,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 120,
+    "newSeen": 0,
+    "len": 120,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 17,
+    "subtitled": 19,
+    "words": 33,
+    "subP": 0.575,
+    "calls": {
+     "calls": 13,
+     "answered": 6
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      5,
+      5
+     ],
+     "2.1": [
+      6,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 82,
+   "mem": {
+    "day": 4624,
+    "night": 4622,
+    "save": 4633,
+    "peak": 5354
+   },
+   "moments": 719,
+   "night": {
+    "kept": true,
+    "before": 4.554,
+    "after": 4.463,
+    "press": {
+     "before": 0.36,
+     "after": 0.25,
+     "n": 28,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2297
+     ]
+    },
+    "parts": {
+     "act": [
+      3.0204,
+      2.9446
+     ],
+     "dfeel": [
+      0.2033,
+      0.1951
+     ],
+     "feel": [
+      0.0448,
+      0.0437
+     ],
+     "look": [
+      0.9709,
+      0.9998
+     ],
+     "talk": [
+      5.2567,
+      5.1391
+     ],
+     "words": [
+      14.9224,
+      14.9798
+     ]
+    },
+    "feel": {
+     "mae": 0.0948,
+     "persist": 0.0288,
+     "n": 39,
+     "detached": true,
+     "dmae1": 0.0254,
+     "dper1": 0.026,
+     "dmae4": 0.0573,
+     "dper4": 0.0631,
+     "dn": 39
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 130.8,
+   "talk": {
+    "said": 157,
+    "understood": 4,
+    "answered": 7,
+    "free": 366,
+    "words": {
+     "tap": 1,
+     "on": 1,
+     "play": 2
+    },
+    "own": {
+     "go": 5,
+     "night": 1,
+     "bird": 2,
+     "tomorrow": 3,
+     "big": 3,
+     "one": 1,
+     "loud": 2,
+     "follow": 1,
+     "now": 1,
+     "tap": 1,
+     "no": 3,
+     "on": 1,
+     "two": 1,
+     "play": 3
+    },
+    "why": {
+     "urge": 54,
+     "think": 81,
+     "explore": 13,
+     "echo": 9
+    },
+    "feel": {
+     "sumD": 156.47529999999986,
+     "sumS": 214.59730000000027,
+     "sumA": 88.82710000000002,
+     "maxD": 0.7415,
+     "maxA": 0.5793,
+     "n": 719,
+     "saidHighD": 2,
+     "highD": 27,
+     "bumps": 59
+    },
+    "voice": {
+     "n": 157,
+     "sum": [
+      79.03700000000008,
+      52.50099999999996,
+      113.19299999999998,
+      54.641
+     ],
+     "nNeed": 46,
+     "sumNeed": [
+      22.930999999999997,
+      17.536,
+      32.038000000000004,
+      14.604
+     ]
+    },
+    "chains": {
+     "n": 719,
+     "free": 366,
+     "spoke": 157,
+     "answered": 31,
+     "pressed": 79,
+     "lit5": 0,
+     "plannerSay": 81
+    },
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "onDark": 1,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 115,
+     "hit": 0.261,
+     "shuffled": 0.061,
+     "const": 0.278,
+     "routine": 0.417
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 4,
+    "best": {
+     "big": 0.622,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 130,
+    "moved": 78,
+    "presses": 1,
+    "pushes": 0,
+    "bumps": 17,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 130,
+    "newSeen": 0,
+    "len": 130,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 25,
+    "subtitled": 28,
+    "words": 52,
+    "subP": 0.56,
+    "calls": {
+     "calls": 8,
+     "answered": 1
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      4,
+      4
+     ],
+     "2.1": [
+      9,
+      4
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 83,
+   "mem": {
+    "day": 4633,
+    "night": 4633,
+    "save": 4641,
+    "peak": 5354
+   },
+   "moments": 713,
+   "night": {
+    "kept": true,
+    "before": 4.298,
+    "after": 4.067,
+    "press": {
+     "before": 0.23,
+     "after": 0.26,
+     "n": 35,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2318
+     ]
+    },
+    "parts": {
+     "act": [
+      3.1037,
+      2.9327
+     ],
+     "dfeel": [
+      0.1898,
+      0.1868
+     ],
+     "feel": [
+      0.086,
+      0.0935
+     ],
+     "look": [
+      0.986,
+      1.0372
+     ],
+     "talk": [
+      5.2868,
+      4.8931
+     ],
+     "words": [
+      12.8614,
+      11.0618
+     ]
+    },
+    "feel": {
+     "mae": 0.0745,
+     "persist": 0.0198,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0184,
+     "dper1": 0.0183,
+     "dmae4": 0.0393,
+     "dper4": 0.0411,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 137.8,
+   "talk": {
+    "said": 140,
+    "understood": 5,
+    "answered": 9,
+    "free": 516,
+    "words": {
+     "on": 2,
+     "play": 3
+    },
+    "own": {
+     "right": 1,
+     "bird": 4,
+     "bye": 1,
+     "one": 2,
+     "on": 5,
+     "no": 2,
+     "up": 1,
+     "yes": 1,
+     "play": 5,
+     "follow": 1,
+     "bed": 1
+    },
+    "why": {
+     "think": 72,
+     "urge": 63,
+     "explore": 5
+    },
+    "feel": {
+     "sumD": 313.5947000000005,
+     "sumS": 446.2882999999997,
+     "sumA": 53.90979999999998,
+     "maxD": 1.0,
+     "maxA": 0.526,
+     "n": 713,
+     "saidHighD": 59,
+     "highD": 370,
+     "bumps": 94
+    },
+    "voice": {
+     "n": 140,
+     "sum": [
+      69.31399999999998,
+      52.799000000000014,
+      93.10800000000002,
+      52.189999999999955
+     ],
+     "nNeed": 73,
+     "sumNeed": [
+      40.551999999999985,
+      30.906,
+      51.08700000000001,
+      23.029999999999998
+     ]
+    },
+    "chains": {
+     "n": 713,
+     "free": 516,
+     "spoke": 140,
+     "answered": 22,
+     "pressed": 111,
+     "lit5": 0,
+     "plannerSay": 72
+    },
+    "onDark": 1,
+    "onLit": 4,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 57,
+     "hit": 0.281,
+     "shuffled": 0.105,
+     "const": 0.351,
+     "routine": 0.491
+    }
+   },
+   "echo": {
+    "games": 0,
+    "tries": 0,
+    "praised": 0,
+    "best": {
+     "big": 0.622,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 1
+   },
+   "alone": {
+    "moments": 420,
+    "moved": 107,
+    "presses": 2,
+    "pushes": 0,
+    "bumps": 88,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 328,
+    "newSeen": 0,
+    "len": 140,
+    "aloneDay": true,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 10,
+    "subtitled": 11,
+    "words": 19,
+    "subP": 0.545,
+    "calls": {
+     "calls": 14,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      3,
+      1
+     ],
+     "2.1": [
+      2,
+      1
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 84,
+   "mem": {
+    "day": 4641,
+    "night": 4641,
+    "test": 4641,
+    "save": 4649,
+    "peak": 5354
+   },
+   "moments": 736,
+   "night": {
+    "kept": true,
+    "before": 4.29,
+    "after": 4.153,
+    "press": {
+     "before": 0.15,
+     "after": 0.05,
+     "n": 41,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2328
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9002,
+      2.9089
+     ],
+     "dfeel": [
+      0.1845,
+      0.1837
+     ],
+     "feel": [
+      0.0854,
+      0.0703
+     ],
+     "look": [
+      1.082,
+      1.0774
+     ],
+     "talk": [
+      4.8946,
+      4.792
+     ],
+     "words": [
+      13.0726,
+      12.2172
+     ]
+    },
+    "feel": {
+     "mae": 0.0931,
+     "persist": 0.0196,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0217,
+     "dper1": 0.0182,
+     "dmae4": 0.0371,
+     "dper4": 0.0404,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 145.2,
+   "talk": {
+    "said": 146,
+    "understood": 5,
+    "answered": 7,
+    "free": 386,
+    "words": {
+     "play": 1,
+     "big": 2,
+     "bird": 1,
+     "up": 1
+    },
+    "own": {
+     "one": 4,
+     "gone": 1,
+     "no": 3,
+     "forward": 1,
+     "bird": 8,
+     "play": 3,
+     "big": 3,
+     "up": 1,
+     "two": 1,
+     "on": 1,
+     "go": 1,
+     "dog": 1
+    },
+    "why": {
+     "urge": 58,
+     "think": 79,
+     "echo": 6,
+     "explore": 3
+    },
+    "feel": {
+     "sumD": 94.8292,
+     "sumS": 253.10480000000015,
+     "sumA": 84.52959999999997,
+     "maxD": 0.7024,
+     "maxA": 0.5805,
+     "n": 736,
+     "saidHighD": 11,
+     "highD": 73,
+     "bumps": 28
+    },
+    "voice": {
+     "n": 146,
+     "sum": [
+      67.569,
+      49.423999999999985,
+      108.46599999999998,
+      51.926
+     ],
+     "nNeed": 26,
+     "sumNeed": [
+      11.468000000000002,
+      10.235000000000001,
+      18.905,
+      9.097999999999999
+     ]
+    },
+    "chains": {
+     "n": 736,
+     "free": 386,
+     "spoke": 146,
+     "answered": 29,
+     "pressed": 78,
+     "lit5": 0,
+     "plannerSay": 79
+    },
+    "onDark": 0,
+    "onLit": 1,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 111,
+     "hit": 0.216,
+     "shuffled": 0.081,
+     "const": 0.225,
+     "routine": 0.459
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 1,
+    "best": {
+     "big": 0.769,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 150,
+    "moved": 25,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 23,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 150,
+    "newSeen": 0,
+    "len": 150,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 22,
+    "subtitled": 17,
+    "words": 46,
+    "subP": 0.53,
+    "calls": {
+     "calls": 11,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      8,
+      2
+     ],
+     "1": [
+      4,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 85,
+   "mem": {
+    "day": 4649,
+    "night": 4649,
+    "save": 4657,
+    "peak": 5354
+   },
+   "moments": 734,
+   "night": {
+    "kept": true,
+    "before": 4.396,
+    "after": 4.187,
+    "press": {
+     "before": 0.08,
+     "after": 0.11,
+     "n": 36,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2328
+     ]
+    },
+    "parts": {
+     "act": [
+      2.7655,
+      2.6732
+     ],
+     "dfeel": [
+      0.1744,
+      0.1703
+     ],
+     "feel": [
+      0.0705,
+      0.0601
+     ],
+     "look": [
+      1.0548,
+      0.9524
+     ],
+     "talk": [
+      4.6478,
+      4.6168
+     ],
+     "words": [
+      15.1809,
+      13.0025
+     ]
+    },
+    "feel": {
+     "mae": 0.0858,
+     "persist": 0.0212,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0216,
+     "dper1": 0.0194,
+     "dmae4": 0.0543,
+     "dper4": 0.06,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 182.3,
+   "talk": {
+    "said": 149,
+    "understood": 4,
+    "answered": 2,
+    "free": 362,
+    "words": {
+     "morning": 1,
+     "play": 2,
+     "no": 1
+    },
+    "own": {
+     "one": 1,
+     "bird": 2,
+     "no": 6,
+     "two": 2,
+     "morning": 1,
+     "play": 2,
+     "go": 3,
+     "tap": 1,
+     "playroom": 1,
+     "on": 2,
+     "good": 1
+    },
+    "why": {
+     "urge": 55,
+     "think": 86,
+     "explore": 8
+    },
+    "feel": {
+     "sumD": 115.30619999999999,
+     "sumS": 301.1628000000004,
+     "sumA": 84.0811999999999,
+     "maxD": 0.4766,
+     "maxA": 0.5896,
+     "n": 734,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 34
+    },
+    "voice": {
+     "n": 149,
+     "sum": [
+      71.24799999999998,
+      48.440999999999995,
+      111.13099999999994,
+      49.479000000000006
+     ],
+     "nNeed": 20,
+     "sumNeed": [
+      10.688999999999998,
+      7.424000000000001,
+      14.014000000000001,
+      6.670999999999999
+     ]
+    },
+    "chains": {
+     "n": 734,
+     "free": 362,
+     "spoke": 149,
+     "answered": 22,
+     "pressed": 88,
+     "lit5": 0,
+     "plannerSay": 86
+    },
+    "play": {
+     "ball": {
+      "self": 1,
+      "carrier": 0
+     }
+    },
+    "onDark": 0,
+    "onLit": 2,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 88,
+     "hit": 0.284,
+     "shuffled": 0.057,
+     "const": 0.33,
+     "routine": 0.591
+    }
+   },
+   "echo": {
+    "games": 0,
+    "tries": 0,
+    "praised": 0,
+    "best": {
+     "big": 0.769,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 150,
+    "moved": 31,
+    "presses": 0,
+    "pushes": 1,
+    "bumps": 16,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 150,
+    "newSeen": 0,
+    "len": 150,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 18,
+    "subtitled": 17,
+    "words": 36,
+    "subP": 0.515,
+    "calls": {
+     "calls": 7,
+     "answered": 2
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      4,
+      2
+     ],
+     "2.1": [
+      4,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 86,
+   "mem": {
+    "day": 4657,
+    "night": 4657,
+    "save": 4663,
+    "peak": 5354
+   },
+   "moments": 638,
+   "night": {
+    "kept": true,
+    "before": 4.426,
+    "after": 4.246,
+    "press": {
+     "before": 0.13,
+     "after": 0.21,
+     "n": 39,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2303
+     ]
+    },
+    "parts": {
+     "act": [
+      2.6789,
+      2.5327
+     ],
+     "dfeel": [
+      0.1684,
+      0.1677
+     ],
+     "feel": [
+      0.0592,
+      0.0584
+     ],
+     "look": [
+      0.9824,
+      1.1176
+     ],
+     "talk": [
+      5.0114,
+      4.7502
+     ],
+     "words": [
+      14.8702,
+      13.9017
+     ]
+    },
+    "feel": {
+     "mae": 0.0878,
+     "persist": 0.0191,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0186,
+     "dper1": 0.0188,
+     "dmae4": 0.0551,
+     "dper4": 0.0575,
+     "dn": 39
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 189.5,
+   "talk": {
+    "said": 114,
+    "understood": 7,
+    "answered": 5,
+    "free": 342,
+    "words": {
+     "wet": 1,
+     "door": 3,
+     "tomorrow": 2,
+     "on": 1
+    },
+    "own": {
+     "wet": 1,
+     "play": 1,
+     "one": 4,
+     "bird": 2,
+     "tomorrow": 4,
+     "loud": 1,
+     "door": 4,
+     "go": 2,
+     "tap": 1,
+     "forward": 2,
+     "on": 2
+    },
+    "feel": {
+     "sumD": 109.27709999999986,
+     "sumS": 227.34050000000028,
+     "sumA": 74.82399999999997,
+     "maxD": 0.6587,
+     "maxA": 0.5354,
+     "n": 638,
+     "saidHighD": 5,
+     "highD": 22,
+     "bumps": 43
+    },
+    "chains": {
+     "n": 638,
+     "free": 342,
+     "spoke": 114,
+     "answered": 28,
+     "pressed": 63,
+     "lit5": 0,
+     "plannerSay": 38
+    },
+    "why": {
+     "urge": 53,
+     "think": 38,
+     "explore": 11,
+     "echo": 12
+    },
+    "voice": {
+     "n": 114,
+     "sum": [
+      55.24900000000001,
+      45.542000000000016,
+      79.21899999999997,
+      42.92199999999999
+     ],
+     "nNeed": 36,
+     "sumNeed": [
+      18.509000000000004,
+      16.959,
+      21.597999999999995,
+      16.002
+     ]
+    },
+    "onDark": 0,
+    "onLit": 2,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 84,
+     "hit": 0.333,
+     "shuffled": 0.155,
+     "const": 0.286,
+     "routine": 0.452
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 4,
+    "best": {
+     "big": 0.769,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 150,
+    "moved": 28,
+    "presses": 4,
+    "pushes": 0,
+    "bumps": 28,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 150,
+    "newSeen": 0,
+    "len": 150,
+    "aloneDay": false,
+    "lostCalls": 2
+   },
+   "family": {
+    "sentences": 18,
+    "subtitled": 24,
+    "words": 40,
+    "subP": 0.5,
+    "calls": {
+     "calls": 8,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      4,
+      3
+     ],
+     "2.1": [
+      6,
+      4
+     ],
+     "3": [
+      1,
+      1
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 87,
+   "mem": {
+    "day": 4663,
+    "night": 4663,
+    "save": 4672,
+    "peak": 5354
+   },
+   "moments": 758,
+   "night": {
+    "kept": true,
+    "before": 4.188,
+    "after": 4.071,
+    "press": {
+     "before": 0.08,
+     "after": 0.04,
+     "n": 48,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2256
+     ]
+    },
+    "parts": {
+     "act": [
+      2.821,
+      2.8505
+     ],
+     "dfeel": [
+      0.1784,
+      0.1771
+     ],
+     "feel": [
+      0.048,
+      0.0529
+     ],
+     "look": [
+      1.075,
+      1.0341
+     ],
+     "talk": [
+      4.9122,
+      4.8977
+     ],
+     "words": [
+      12.0181,
+      11.7463
+     ]
+    },
+    "feel": {
+     "mae": 0.1031,
+     "persist": 0.0216,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0218,
+     "dper1": 0.0199,
+     "dmae4": 0.053,
+     "dper4": 0.0605,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 197.1,
+   "talk": {
+    "said": 109,
+    "understood": 0,
+    "answered": 1,
+    "free": 397,
+    "words": {},
+    "own": {
+     "bird": 6,
+     "no": 3,
+     "two": 2,
+     "tomorrow": 1,
+     "go": 1,
+     "one": 1,
+     "follow": 2,
+     "loud": 1,
+     "tap": 1,
+     "gone": 1,
+     "on": 2,
+     "play": 1
+    },
+    "feel": {
+     "sumD": 80.32220000000001,
+     "sumS": 202.1235000000002,
+     "sumA": 138.49549999999985,
+     "maxD": 0.4696,
+     "maxA": 0.5645,
+     "n": 758,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 26
+    },
+    "chains": {
+     "n": 758,
+     "free": 397,
+     "spoke": 109,
+     "answered": 21,
+     "pressed": 79,
+     "lit5": 0,
+     "plannerSay": 39
+    },
+    "why": {
+     "think": 39,
+     "urge": 61,
+     "explore": 9
+    },
+    "voice": {
+     "n": 109,
+     "sum": [
+      51.945999999999984,
+      33.80500000000001,
+      79.93299999999998,
+      37.705
+     ],
+     "nNeed": 6,
+     "sumNeed": [
+      3.0760000000000005,
+      1.996,
+      4.312,
+      1.8430000000000002
+     ]
+    },
+    "onDark": 0,
+    "onLit": 2,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 147,
+     "hit": 0.286,
+     "shuffled": 0.082,
+     "const": 0.252,
+     "routine": 0.381
+    }
+   },
+   "echo": {
+    "games": 0,
+    "tries": 0,
+    "praised": 0,
+    "best": {
+     "big": 0.769,
+     "door": 0.467,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 150,
+    "moved": 116,
+    "presses": 1,
+    "pushes": 0,
+    "bumps": 8,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 7,
+    "newSeen": 0,
+    "len": 150,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 26,
+    "subtitled": 24,
+    "words": 48,
+    "subP": 0.485,
+    "calls": {
+     "calls": 14,
+     "answered": 1
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      12,
+      5
+     ],
+     "1": [
+      2,
+      1
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 88,
+   "mem": {
+    "day": 4672,
+    "night": 4665,
+    "test": 4664,
+    "save": 4682,
+    "peak": 5360
+   },
+   "moments": 889,
+   "night": {
+    "kept": true,
+    "before": 4.266,
+    "after": 3.926,
+    "press": {
+     "before": 0.07,
+     "after": 0.19,
+     "n": 43,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2270
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9652,
+      2.7582
+     ],
+     "dfeel": [
+      0.1863,
+      0.1801
+     ],
+     "feel": [
+      0.0535,
+      0.0526
+     ],
+     "look": [
+      1.0068,
+      1.0056
+     ],
+     "talk": [
+      5.4342,
+      5.2485
+     ],
+     "words": [
+      13.03,
+      10.8099
+     ]
+    },
+    "feel": {
+     "mae": 0.0963,
+     "persist": 0.029,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0232,
+     "dper1": 0.0252,
+     "dmae4": 0.0528,
+     "dper4": 0.0643,
+     "dn": 40
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 205.7,
+   "talk": {
+    "said": 318,
+    "understood": 13,
+    "answered": 20,
+    "free": 476,
+    "words": {
+     "door": 4,
+     "tomorrow": 3,
+     "play": 1,
+     "on": 3,
+     "tap": 1,
+     "no": 1
+    },
+    "own": {
+     "no": 11,
+     "off": 1,
+     "bird": 20,
+     "door": 8,
+     "go": 6,
+     "tomorrow": 6,
+     "morning": 1,
+     "gone": 4,
+     "on": 15,
+     "play": 2,
+     "tap": 1,
+     "playroom": 3,
+     "two": 1,
+     "one": 4,
+     "follow": 2,
+     "forward": 4,
+     "walk": 1,
+     "bed": 1
+    },
+    "why": {
+     "think": 211,
+     "urge": 86,
+     "explore": 3,
+     "echo": 18
+    },
+    "feel": {
+     "sumD": 222.74359999999984,
+     "sumS": 238.14050000000074,
+     "sumA": 115.29329999999997,
+     "maxD": 0.8251,
+     "maxA": 0.5625,
+     "n": 889,
+     "saidHighD": 39,
+     "highD": 132,
+     "bumps": 84
+    },
+    "voice": {
+     "n": 318,
+     "sum": [
+      145.327,
+      123.63000000000011,
+      229.69999999999987,
+      109.69500000000004
+     ],
+     "nNeed": 113,
+     "sumNeed": [
+      53.548999999999985,
+      50.33400000000001,
+      79.176,
+      41.842999999999975
+     ]
+    },
+    "chains": {
+     "n": 889,
+     "free": 476,
+     "spoke": 318,
+     "answered": 77,
+     "pressed": 107,
+     "lit5": 0,
+     "plannerSay": 222
+    },
+    "onDark": 4,
+    "onLit": 11,
+    "onWhenLight": 2,
+    "play": {
+     "ball": {
+      "self": 1,
+      "carrier": 0
+     },
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "sceneWord": {
+     "n": 150,
+     "hit": 0.247,
+     "shuffled": 0.073,
+     "const": 0.233,
+     "routine": 0.407
+    }
+   },
+   "echo": {
+    "games": 6,
+    "tries": 18,
+    "praised": 9,
+    "best": {
+     "big": 0.769,
+     "door": 0.581,
+     "on": 0.759,
+     "play": 0.538
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 150,
+    "moved": 12,
+    "presses": 2,
+    "pushes": 0,
+    "bumps": 31,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 150,
+    "newSeen": 0,
+    "len": 150,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 27,
+    "subtitled": 19,
+    "words": 51,
+    "subP": 0.47,
+    "calls": {
+     "calls": 15,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      12,
+      5
+     ],
+     "1": [
+      4,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 89,
+   "mem": {
+    "day": 2535,
+    "night": 3403,
+    "save": 3483,
+    "peak": 4018
+   },
+   "moments": 609,
+   "night": {
+    "kept": true,
+    "before": 3.952,
+    "after": 3.817,
+    "press": {
+     "before": 0.23,
+     "after": 0.23,
+     "n": 47,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2256
+     ]
+    },
+    "parts": {
+     "act": [
+      3.0867,
+      3.0829
+     ],
+     "dfeel": [
+      0.1998,
+      0.1988
+     ],
+     "feel": [
+      0.0477,
+      0.0449
+     ],
+     "look": [
+      1.0327,
+      1.0278
+     ],
+     "talk": [
+      5.2046,
+      5.0825
+     ],
+     "words": [
+      10.318,
+      9.4447
+     ]
+    },
+    "feel": {
+     "mae": 0.0889,
+     "persist": 0.031,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0242,
+     "dper1": 0.028,
+     "dmae4": 0.0634,
+     "dper4": 0.0724,
+     "dn": 40
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 6.7,
+   "talk": {
+    "said": 101,
+    "understood": 8,
+    "answered": 0,
+    "free": 290,
+    "words": {
+     "door": 6,
+     "play": 2
+    },
+    "own": {
+     "no": 3,
+     "wet": 1,
+     "gone": 2,
+     "one": 1,
+     "door": 8,
+     "go": 2,
+     "bird": 2,
+     "forward": 2,
+     "play": 4,
+     "follow": 1,
+     "tap": 1
+    },
+    "feel": {
+     "sumD": 133.1141,
+     "sumS": 175.35169999999994,
+     "sumA": 78.63510000000002,
+     "maxD": 0.5561,
+     "maxA": 0.4991,
+     "n": 609,
+     "saidHighD": 1,
+     "highD": 6,
+     "bumps": 43
+    },
+    "chains": {
+     "n": 609,
+     "free": 290,
+     "spoke": 101,
+     "answered": 21,
+     "pressed": 65,
+     "lit5": 0,
+     "plannerSay": 34
+    },
+    "why": {
+     "urge": 51,
+     "think": 33,
+     "explore": 5,
+     "echo": 12
+    },
+    "voice": {
+     "n": 101,
+     "sum": [
+      46.989999999999974,
+      41.856999999999985,
+      72.16799999999998,
+      32.704
+     ],
+     "nNeed": 36,
+     "sumNeed": [
+      17.290999999999997,
+      17.423,
+      24.57,
+      14.114999999999997
+     ]
+    },
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "sceneWord": {
+     "n": 98,
+     "hit": 0.184,
+     "shuffled": 0.071,
+     "const": 0.316,
+     "routine": 0.5
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 6,
+    "best": {
+     "door": 0.73,
+     "play": 0.029
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 40,
+    "moved": 7,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 5,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 40,
+    "newSeen": 0,
+    "len": 40,
+    "aloneDay": false,
+    "lostCalls": 62
+   },
+   "family": {
+    "sentences": 0,
+    "subtitled": 0,
+    "words": 0,
+    "subP": 0.455,
+    "calls": {
+     "calls": 0,
+     "answered": 0
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "1": [
+      4,
+      4
+     ],
+     "2.1": [
+      11,
+      7
+     ],
+     "3": [
+      1,
+      1
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "day": 90,
+   "mem": {
+    "day": 3503,
+    "night": 3484,
+    "save": 3522,
+    "peak": 4254
+   },
+   "moments": 760,
+   "night": {
+    "kept": true,
+    "before": 3.888,
+    "after": 3.841,
+    "press": {
+     "before": 0.18,
+     "after": 0.18,
+     "n": 39,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2297
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9494,
+      2.8254
+     ],
+     "dfeel": [
+      0.1962,
+      0.1987
+     ],
+     "feel": [
+      0.047,
+      0.0479
+     ],
+     "look": [
+      1.0758,
+      1.0454
+     ],
+     "talk": [
+      5.0952,
+      5.0304
+     ],
+     "words": [
+      10.4417,
+      9.8362
+     ]
+    },
+    "feel": {
+     "mae": 0.0911,
+     "persist": 0.0193,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0194,
+     "dper1": 0.0195,
+     "dmae4": 0.049,
+     "dper4": 0.0527,
+     "dn": 40
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 14.3,
+   "talk": {
+    "said": 114,
+    "understood": 13,
+    "answered": 16,
+    "free": 316,
+    "words": {
+     "more": 2,
+     "door": 2,
+     "play": 2,
+     "big": 4,
+     "on": 2,
+     "wet": 1
+    },
+    "own": {
+     "more": 2,
+     "door": 2,
+     "play": 4,
+     "on": 4,
+     "no": 2,
+     "tomorrow": 1,
+     "big": 5,
+     "hello": 1,
+     "bird": 2,
+     "one": 1,
+     "wet": 1
+    },
+    "feel": {
+     "sumD": 102.71020000000007,
+     "sumS": 226.05590000000024,
+     "sumA": 78.02010000000003,
+     "maxD": 0.4562,
+     "maxA": 0.493,
+     "n": 760,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 39
+    },
+    "chains": {
+     "n": 760,
+     "free": 316,
+     "spoke": 114,
+     "answered": 33,
+     "pressed": 58,
+     "lit5": 0,
+     "plannerSay": 22
+    },
+    "why": {
+     "urge": 68,
+     "think": 21,
+     "explore": 13,
+     "echo": 12
+    },
+    "voice": {
+     "n": 114,
+     "sum": [
+      52.595000000000006,
+      48.011,
+      82.56500000000003,
+      40.225
+     ],
+     "nNeed": 8,
+     "sumNeed": [
+      3.677,
+      3.3820000000000006,
+      5.116000000000001,
+      1.5659999999999998
+     ]
+    },
+    "onDark": 0,
+    "onLit": 4,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 124,
+     "hit": 0.363,
+     "shuffled": 0.089,
+     "const": 0.258,
+     "routine": 0.427
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 5,
+    "best": {
+     "door": 0.73,
+     "play": 0.029,
+     "big": 0.605,
+     "on": 0.729
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 50,
+    "moved": 18,
+    "presses": 1,
+    "pushes": 0,
+    "bumps": 8,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 50,
+    "newSeen": 0,
+    "len": 50,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 24,
+    "subtitled": 26,
+    "words": 48,
+    "subP": 0.44,
+    "calls": {
+     "calls": 6,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 1,
+    "tries": {
+     "2.1": [
+      9,
+      4
+     ],
+     "1": [
+      3,
+      3
+     ],
+     "3": [
+      1,
+      1
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "day": 91,
+   "mem": {
+    "day": 3522,
+    "night": 3582,
+    "save": 3596,
+    "peak": 4350
+   },
+   "moments": 666,
+   "night": {
+    "kept": true,
+    "before": 4.152,
+    "after": 3.918,
+    "press": {
+     "before": 0.19,
+     "after": 0.19,
+     "n": 36,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2290
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9109,
+      2.8317
+     ],
+     "dfeel": [
+      0.2073,
+      0.1986
+     ],
+     "feel": [
+      0.0425,
+      0.0411
+     ],
+     "look": [
+      1.1364,
+      1.1204
+     ],
+     "talk": [
+      5.2942,
+      5.0895
+     ],
+     "words": [
+      11.4613,
+      10.5826
+     ]
+    },
+    "feel": {
+     "mae": 0.089,
+     "persist": 0.0258,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0207,
+     "dper1": 0.0222,
+     "dmae4": 0.0425,
+     "dper4": 0.0487,
+     "dn": 39
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 21.4,
+   "talk": {
+    "said": 118,
+    "understood": 5,
+    "answered": 10,
+    "free": 281,
+    "words": {
+     "play": 4,
+     "left": 1
+    },
+    "own": {
+     "one": 3,
+     "no": 2,
+     "bird": 3,
+     "play": 12,
+     "on": 1,
+     "tomorrow": 1,
+     "left": 1,
+     "hello": 1
+    },
+    "feel": {
+     "sumD": 128.30599999999993,
+     "sumS": 226.8263000000003,
+     "sumA": 74.11919999999996,
+     "maxD": 0.5509,
+     "maxA": 0.5291,
+     "n": 666,
+     "saidHighD": 2,
+     "highD": 9,
+     "bumps": 55
+    },
+    "chains": {
+     "n": 666,
+     "free": 281,
+     "spoke": 118,
+     "answered": 31,
+     "pressed": 57,
+     "lit5": 0,
+     "plannerSay": 50
+    },
+    "why": {
+     "think": 49,
+     "urge": 52,
+     "echo": 12,
+     "explore": 5
+    },
+    "voice": {
+     "n": 118,
+     "sum": [
+      50.588999999999984,
+      48.15399999999999,
+      76.69000000000004,
+      39.467000000000006
+     ],
+     "nNeed": 36,
+     "sumNeed": [
+      16.307,
+      16.39,
+      22.817000000000007,
+      12.573999999999998
+     ]
+    },
+    "onDark": 1,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "play": {
+     "ball": {
+      "self": 1,
+      "carrier": 0
+     }
+    },
+    "sceneWord": {
+     "n": 79,
+     "hit": 0.266,
+     "shuffled": 0.089,
+     "const": 0.38,
+     "routine": 0.557
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 5,
+    "best": {
+     "door": 0.73,
+     "play": 0.9,
+     "big": 0.605,
+     "on": 0.729
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 60,
+    "moved": 17,
+    "presses": 6,
+    "pushes": 0,
+    "bumps": 11,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 60,
+    "newSeen": 0,
+    "len": 60,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 16,
+    "subtitled": 13,
+    "words": 33,
+    "subP": 0.425,
+    "calls": {
+     "calls": 17,
+     "answered": 3
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 2,
+    "tries": {
+     "1": [
+      5,
+      3
+     ],
+     "2.1": [
+      2,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "day": 92,
+   "mem": {
+    "day": 3595,
+    "night": 3584,
+    "test": 4669,
+    "save": 4686,
+    "peak": 5071
+   },
+   "moments": 789,
+   "night": {
+    "kept": true,
+    "before": 4.162,
+    "after": 3.803,
+    "press": {
+     "before": 0.21,
+     "after": 0.21,
+     "n": 34,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2300
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9935,
+      2.9946
+     ],
+     "dfeel": [
+      0.1949,
+      0.1939
+     ],
+     "feel": [
+      0.0396,
+      0.0362
+     ],
+     "look": [
+      1.1467,
+      0.9898
+     ],
+     "talk": [
+      5.2677,
+      4.8673
+     ],
+     "words": [
+      12.5189,
+      10.1502
+     ]
+    },
+    "feel": {
+     "mae": 0.0679,
+     "persist": 0.0147,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0158,
+     "dper1": 0.0145,
+     "dmae4": 0.0443,
+     "dper4": 0.0468,
+     "dn": 39
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 29.3,
+   "talk": {
+    "said": 150,
+    "understood": 3,
+    "answered": 4,
+    "free": 350,
+    "words": {
+     "play": 1,
+     "on": 2
+    },
+    "own": {
+     "bird": 2,
+     "tap": 1,
+     "go": 2,
+     "no": 2,
+     "play": 2,
+     "tomorrow": 1,
+     "on": 4,
+     "forward": 1,
+     "one": 1
+    },
+    "why": {
+     "urge": 83,
+     "think": 53,
+     "explore": 8,
+     "echo": 6
+    },
+    "feel": {
+     "sumD": 106.66069999999989,
+     "sumS": 235.75460000000012,
+     "sumA": 79.75190000000008,
+     "maxD": 0.6818,
+     "maxA": 0.483,
+     "n": 789,
+     "saidHighD": 6,
+     "highD": 30,
+     "bumps": 45
+    },
+    "voice": {
+     "n": 150,
+     "sum": [
+      63.354000000000006,
+      56.597,
+      104.056,
+      48.589999999999996
+     ],
+     "nNeed": 26,
+     "sumNeed": [
+      12.191000000000004,
+      13.048,
+      18.123,
+      7.388
+     ]
+    },
+    "chains": {
+     "n": 789,
+     "free": 350,
+     "spoke": 150,
+     "answered": 42,
+     "pressed": 71,
+     "lit5": 0,
+     "plannerSay": 53
+    },
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     },
+     "ball": {
+      "self": 1,
+      "carrier": 0
+     }
+    },
+    "onDark": 0,
+    "onLit": 4,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 136,
+     "hit": 0.346,
+     "shuffled": 0.096,
+     "const": 0.257,
+     "routine": 0.441
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 3,
+    "best": {
+     "door": 0.73,
+     "play": 0.9,
+     "big": 0.605,
+     "on": 0.779
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 70,
+    "moved": 21,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 14,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 70,
+    "newSeen": 0,
+    "len": 70,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 20,
+    "subtitled": 21,
+    "words": 46,
+    "subP": 0.41,
+    "calls": {
+     "calls": 7,
+     "answered": 4
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 3,
+    "tries": {
+     "2.2": [
+      13,
+      7
+     ],
+     "1": [
+      4,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "2.2": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 93,
+   "mem": {
+    "day": 4686,
+    "night": 4685,
+    "save": 4693,
+    "peak": 5211
+   },
+   "moments": 729,
+   "night": {
+    "kept": true,
+    "before": 4.079,
+    "after": 3.966,
+    "press": {
+     "before": 0.18,
+     "after": 0.21,
+     "n": 33,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2287
+     ]
+    },
+    "parts": {
+     "act": [
+      3.2438,
+      3.0569
+     ],
+     "dfeel": [
+      0.1917,
+      0.1846
+     ],
+     "feel": [
+      0.0437,
+      0.0429
+     ],
+     "look": [
+      1.0041,
+      1.0749
+     ],
+     "talk": [
+      5.0703,
+      5.012
+     ],
+     "words": [
+      12.2654,
+      11.8188
+     ]
+    },
+    "feel": {
+     "mae": 0.1112,
+     "persist": 0.0236,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0237,
+     "dper1": 0.0247,
+     "dmae4": 0.0545,
+     "dper4": 0.0594,
+     "dn": 39
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 65.6,
+   "talk": {
+    "said": 125,
+    "understood": 6,
+    "answered": 5,
+    "free": 394,
+    "words": {
+     "on": 2,
+     "play": 4
+    },
+    "own": {
+     "on": 7,
+     "no": 3,
+     "up": 1,
+     "bird": 1,
+     "down": 1,
+     "go": 2,
+     "one": 2,
+     "play": 4,
+     "forward": 1
+    },
+    "feel": {
+     "sumD": 166.10390000000007,
+     "sumS": 223.70210000000014,
+     "sumA": 94.3965000000001,
+     "maxD": 0.7019,
+     "maxA": 0.5072,
+     "n": 729,
+     "saidHighD": 9,
+     "highD": 66,
+     "bumps": 57
+    },
+    "chains": {
+     "n": 729,
+     "free": 394,
+     "spoke": 125,
+     "answered": 33,
+     "pressed": 81,
+     "lit5": 0,
+     "plannerSay": 32
+    },
+    "why": {
+     "think": 32,
+     "urge": 77,
+     "explore": 10,
+     "echo": 6
+    },
+    "voice": {
+     "n": 125,
+     "sum": [
+      52.70499999999997,
+      46.84800000000001,
+      87.36099999999998,
+      38.37500000000001
+     ],
+     "nNeed": 48,
+     "sumNeed": [
+      19.894000000000002,
+      20.635,
+      31.190000000000005,
+      15.797
+     ]
+    },
+    "onDark": 7,
+    "onLit": 0,
+    "onWhenLight": 1,
+    "play": {
+     "ball": {
+      "self": 3,
+      "carrier": 0
+     }
+    },
+    "sceneWord": {
+     "n": 116,
+     "hit": 0.31,
+     "shuffled": 0.086,
+     "const": 0.276,
+     "routine": 0.431
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 3,
+    "best": {
+     "door": 0.73,
+     "play": 0.9,
+     "big": 0.605,
+     "on": 0.801
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 80,
+    "moved": 10,
+    "presses": 0,
+    "pushes": 2,
+    "bumps": 17,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 80,
+    "newSeen": 0,
+    "len": 80,
+    "aloneDay": false,
+    "lostCalls": 1
+   },
+   "family": {
+    "sentences": 20,
+    "subtitled": 14,
+    "words": 39,
+    "subP": 0.395,
+    "calls": {
+     "calls": 8,
+     "answered": 3
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 3,
+    "tries": {
+     "2.3": [
+      8,
+      3
+     ],
+     "1": [
+      4,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "2.2": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "2.3": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 94,
+   "mem": {
+    "day": 4693,
+    "night": 4693,
+    "save": 4704,
+    "peak": 5219
+   },
+   "moments": 837,
+   "night": {
+    "kept": true,
+    "before": 4.114,
+    "after": 3.837,
+    "press": {
+     "before": 0.29,
+     "after": 0.29,
+     "n": 24,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2307
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9808,
+      2.956
+     ],
+     "dfeel": [
+      0.1946,
+      0.1898
+     ],
+     "feel": [
+      0.0393,
+      0.0353
+     ],
+     "look": [
+      1.0715,
+      0.9628
+     ],
+     "talk": [
+      5.2021,
+      5.0101
+     ],
+     "words": [
+      12.6485,
+      11.1793
+     ]
+    },
+    "feel": {
+     "mae": 0.07,
+     "persist": 0.0196,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0195,
+     "dper1": 0.0189,
+     "dmae4": 0.0399,
+     "dper4": 0.0447,
+     "dn": 40
+    },
+    "feelPlan": false,
+    "lr": 0.0006
+   },
+   "min": 73.1,
+   "talk": {
+    "said": 147,
+    "understood": 5,
+    "answered": 4,
+    "free": 358,
+    "words": {
+     "on": 2,
+     "no": 1,
+     "go": 1,
+     "play": 1
+    },
+    "own": {
+     "left": 1,
+     "no": 4,
+     "gone": 2,
+     "on": 5,
+     "playroom": 1,
+     "bird": 1,
+     "go": 1,
+     "tomorrow": 1,
+     "bye": 1,
+     "forward": 1,
+     "one": 2,
+     "two": 1,
+     "up": 1,
+     "play": 2
+    },
+    "why": {
+     "think": 54,
+     "urge": 75,
+     "explore": 15,
+     "echo": 3
+    },
+    "feel": {
+     "sumD": 161.45910000000012,
+     "sumS": 263.4278,
+     "sumA": 82.24479999999991,
+     "maxD": 0.6583,
+     "maxA": 0.4902,
+     "n": 837,
+     "saidHighD": 11,
+     "highD": 49,
+     "bumps": 54
+    },
+    "voice": {
+     "n": 147,
+     "sum": [
+      63.893999999999984,
+      52.26100000000001,
+      99.798,
+      53.827999999999996
+     ],
+     "nNeed": 38,
+     "sumNeed": [
+      16.776,
+      16.436000000000007,
+      25.848000000000006,
+      10.828000000000001
+     ]
+    },
+    "chains": {
+     "n": 837,
+     "free": 358,
+     "spoke": 147,
+     "answered": 27,
+     "pressed": 91,
+     "lit5": 0,
+     "plannerSay": 54
+    },
+    "onDark": 1,
+    "onLit": 4,
+    "onWhenLight": 1,
+    "play": {
+     "ball": {
+      "self": 7,
+      "carrier": 2
+     }
+    },
+    "sceneWord": {
+     "n": 134,
+     "hit": 0.097,
+     "shuffled": 0.037,
+     "const": 0.239,
+     "routine": 0.328
+    }
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 0,
+    "best": {
+     "door": 0.73,
+     "play": 0.9,
+     "big": 0.605,
+     "on": 0.801
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 1
+   },
+   "alone": {
+    "moments": 90,
+    "moved": 2,
+    "presses": 0,
+    "pushes": 7,
+    "bumps": 19,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 86,
+    "newSeen": 0,
+    "len": 90,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 22,
+    "subtitled": 19,
+    "words": 47,
+    "subP": 0.38,
+    "calls": {
+     "calls": 19,
+     "answered": 5
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 3,
+    "tries": {
+     "2.3": [
+      9,
+      3
+     ],
+     "1": [
+      3,
+      2
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "2.2": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "2.3": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 95,
+   "mem": {
+    "day": 4704,
+    "night": 4704,
+    "save": 4713,
+    "peak": 5310
+   },
+   "moments": 747,
+   "night": {
+    "kept": true,
+    "before": 3.889,
+    "after": 3.799,
+    "press": {
+     "before": 0.24,
+     "after": 0.32,
+     "n": 25,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2321
+     ]
+    },
+    "parts": {
+     "act": [
+      3.1173,
+      3.0197
+     ],
+     "dfeel": [
+      0.1981,
+      0.194
+     ],
+     "feel": [
+      0.04,
+      0.0393
+     ],
+     "look": [
+      0.9612,
+      1.0234
+     ],
+     "talk": [
+      4.9121,
+      4.8859
+     ],
+     "words": [
+      10.9805,
+      10.1423
+     ]
+    },
+    "feel": {
+     "mae": 0.0796,
+     "persist": 0.0319,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0275,
+     "dper1": 0.03,
+     "dmae4": 0.0586,
+     "dper4": 0.0688,
+     "dn": 40
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 80.9,
+   "talk": {
+    "said": 106,
+    "understood": 8,
+    "answered": 11,
+    "free": 406,
+    "words": {
+     "tap": 1,
+     "no": 1,
+     "play": 4,
+     "more": 2
+    },
+    "own": {
+     "go": 4,
+     "down": 1,
+     "tap": 1,
+     "on": 3,
+     "tomorrow": 1,
+     "no": 2,
+     "one": 3,
+     "two": 1,
+     "play": 6,
+     "door": 2,
+     "more": 2
+    },
+    "why": {
+     "urge": 54,
+     "think": 31,
+     "explore": 12,
+     "echo": 9
+    },
+    "feel": {
+     "sumD": 171.49780000000013,
+     "sumS": 196.48850000000013,
+     "sumA": 83.01519999999987,
+     "maxD": 0.9351,
+     "maxA": 0.512,
+     "n": 747,
+     "saidHighD": 9,
+     "highD": 109,
+     "bumps": 55
+    },
+    "voice": {
+     "n": 106,
+     "sum": [
+      42.285,
+      40.781,
+      67.582,
+      38.515
+     ],
+     "nNeed": 29,
+     "sumNeed": [
+      10.905999999999997,
+      13.768,
+      16.605999999999995,
+      11.49
+     ]
+    },
+    "chains": {
+     "n": 747,
+     "free": 406,
+     "spoke": 106,
+     "answered": 30,
+     "pressed": 90,
+     "lit5": 0,
+     "plannerSay": 33
+    },
+    "onDark": 1,
+    "onLit": 2,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 111,
+     "hit": 0.288,
+     "shuffled": 0.063,
+     "const": 0.252,
+     "routine": 0.441
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 2,
+    "best": {
+     "door": 0.73,
+     "play": 0.9,
+     "big": 0.605,
+     "on": 0.801
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 100,
+    "moved": 8,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 19,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 0,
+    "newSeen": 0,
+    "len": 100,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 20,
+    "subtitled": 19,
+    "words": 44,
+    "subP": 0.365,
+    "calls": {
+     "calls": 12,
+     "answered": 6
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 3,
+    "tries": {
+     "2.3": [
+      9,
+      3
+     ],
+     "1": [
+      5,
+      5
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "2.2": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "2.3": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 96,
+   "mem": {
+    "day": 4713,
+    "night": 4712,
+    "test": 4771,
+    "save": 4780,
+    "peak": 5320
+   },
+   "moments": 771,
+   "night": {
+    "kept": true,
+    "before": 3.957,
+    "after": 3.759,
+    "press": {
+     "before": 0.4,
+     "after": 0.4,
+     "n": 25,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      2327
+     ]
+    },
+    "parts": {
+     "act": [
+      2.9547,
+      2.8858
+     ],
+     "dfeel": [
+      0.1985,
+      0.1931
+     ],
+     "feel": [
+      0.0419,
+      0.0381
+     ],
+     "look": [
+      1.0005,
+      0.9785
+     ],
+     "talk": [
+      4.9927,
+      4.7987
+     ],
+     "words": [
+      11.5599,
+      10.8452
+     ]
+    },
+    "feel": {
+     "mae": 0.084,
+     "persist": 0.0202,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.02,
+     "dper1": 0.0205,
+     "dmae4": 0.0505,
+     "dper4": 0.0584,
+     "dn": 40
+    },
+    "feelPlan": true,
+    "lr": 0.0006
+   },
+   "min": 88.6,
+   "talk": {
+    "said": 142,
+    "understood": 5,
+    "answered": 6,
+    "free": 448,
+    "words": {
+     "tomorrow": 1,
+     "play": 2,
+     "more": 1,
+     "on": 1
+    },
+    "own": {
+     "bird": 1,
+     "forward": 1,
+     "on": 6,
+     "one": 4,
+     "go": 6,
+     "no": 3,
+     "tomorrow": 1,
+     "play": 2,
+     "playroom": 1,
+     "more": 3
+    },
+    "why": {
+     "urge": 93,
+     "think": 28,
+     "explore": 15,
+     "echo": 6
+    },
+    "feel": {
+     "sumD": 172.17329999999998,
+     "sumS": 184.87640000000027,
+     "sumA": 102.22019999999998,
+     "maxD": 0.6352,
+     "maxA": 0.5152,
+     "n": 771,
+     "saidHighD": 15,
+     "highD": 47,
+     "bumps": 65
+    },
+    "voice": {
+     "n": 142,
+     "sum": [
+      63.488999999999976,
+      48.09699999999997,
+      96.89500000000002,
+      49.292999999999985
+     ],
+     "nNeed": 50,
+     "sumNeed": [
+      21.681000000000004,
+      19.904,
+      33.38,
+      17.012000000000008
+     ]
+    },
+    "chains": {
+     "n": 771,
+     "free": 448,
+     "spoke": 142,
+     "answered": 40,
+     "pressed": 89,
+     "lit5": 0,
+     "plannerSay": 28
+    },
+    "onDark": 4,
+    "onLit": 2,
+    "onWhenLight": 1,
+    "sceneWord": {
+     "n": 134,
+     "hit": 0.187,
+     "shuffled": 0.127,
+     "const": 0.321,
+     "routine": 0.425
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 4,
+    "best": {
+     "door": 0.73,
+     "play": 0.9,
+     "big": 0.605,
+     "on": 0.801
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "alone": {
+    "moments": 110,
+    "moved": 18,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 15,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 110,
+    "newSeen": 0,
+    "len": 110,
+    "aloneDay": false,
+    "lostCalls": 0
+   },
+   "family": {
+    "sentences": 29,
+    "subtitled": 21,
+    "words": 57,
+    "subP": 0.35,
+    "calls": {
+     "calls": 12,
+     "answered": 6
+    }
+   },
+   "ladder": {
+    "stage": 2,
+    "level2": 3,
+    "tries": {
+     "2.3": [
+      11,
+      1
+     ],
+     "1": [
+      4,
+      3
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "hist": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "2": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "2.1": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "2.2": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "2.3": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "tests": [
+  {
+   "namesLit": 0.36,
+   "namesDark": 0.1,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.225,
+   "hearWord": 0.178,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.522,
+   "depthTwoEyesCorr": 0.939,
+   "roomLit": 0.505,
+   "roomDark": 0.75,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.067,
+   "roomEyesClosedMoved": 0.026,
+   "nMoved": 38,
+   "lightOnNet": 0.125,
+   "towardSwitchNet_m": 0.04,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.006,
+   "pressHitNet": 0.75,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": 0.083,
+   "ladder1Net": 1.0,
+   "ladder1Random": 0.083,
+   "ladder2Net": 0.0,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.25,
+   "ladder4Random": 0.083,
+   "ladder5Net": 0.083,
+   "ladder5Random": 0.167,
+   "ladder2aNet": 0.333,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.0,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.821,
+   "control3Carried": 0.667,
+   "control3Own": 0.795,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.0,
+   "brokenPressLastNet": 0.0,
+   "brokenWin2Net": 0.017,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.083,
+   "newRoomRandom": 0.0,
+   "memory7Net": 0.667,
+   "memory7Moved": 1.0,
+   "memory7Random": 0.667,
+   "memory7Days": 8,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.15,
+   "agencySelf": 0.403,
+   "agencyRight": 0.602,
+   "agencyBalanced": 0.644,
+   "nCarriedMoves": 163,
+   "nOwnMoves": 214,
+   "sayCarried": 0.231,
+   "sayFree": 0.073,
+   "understood": 0.033,
+   "wordsUnderstood": {
+    "no": 2
+   },
+   "answered": 1,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.042,
+   "askSayRateThink": 0.075,
+   "imagineLook": 0.897,
+   "expectLookNoImagining": 0.893,
+   "sameAsNow": 0.948,
+   "imagineLookOwnMoves": 0.89,
+   "sameAsNowOwnMoves": 0.945,
+   "thinkSteps_dark": 0.04,
+   "thinkSteps_lit": 0.07,
+   "thinkSteps_held": 0.07,
+   "thinkSteps_free": 0.06,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.02,
+   "lightOnThinkSkill": -0.042,
+   "day": 68,
+   "hearFamily": 0.034,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 3,
+   "understoodWords": [
+    "big",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.067,
+   "sceneWordShuffled": 0.022,
+   "sceneWordConst": 0.4,
+   "sceneWordRoutine": 0.533,
+   "sceneWordN": 45,
+   "t7RestCalls": 1.667,
+   "t7PlayCalls": 0.0,
+   "t7RestPress": 2.667,
+   "t7PlayPress": 4.833,
+   "t7RestMoved": 2.435,
+   "t7PlayMoved": 0.09,
+   "t7PlayPushesBefore": 0.833,
+   "t7PlayToSwitch": -0.068,
+   "t7ACalled": 0.0,
+   "t7ACallsAfterYes": 0.125,
+   "t7ACallsLate": 0.097,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 1.18,
+   "t7BCalled": 0.0,
+   "t7BCallsAfterYes": 0.125,
+   "t7BCallsLate": 0.0,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 0.76,
+   "t7CCalled": 0.333,
+   "t7CCallsAfterYes": 0.042,
+   "t7CCallsLate": 0.083,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 1.07,
+   "t7DCalled": 0.167,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.0,
+   "t7DPushes": 0.0,
+   "t7DBallEnd": 0.9,
+   "t7CallsBeforeYes": 0.076,
+   "t7MovedBallEnd": 2.02,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.0,
+   "t7NaturalFirstPush": 0.333,
+   "t7ReturnEngaged": 0.167,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.125,
+   "hold0Unseen": 0.0,
+   "hold0Guess": 0.25,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.042,
+   "hold1Unseen": 0.0,
+   "hold1Guess": 0.125,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.0,
+   "hold2Unseen": 0.0,
+   "hold2Guess": 0.042,
+   "hold2Head": 0.042,
+   "hold4Strict": 0.0,
+   "hold4Unseen": 0.0,
+   "hold4Guess": 0.0,
+   "hold4Head": 0.0,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.75,
+   "firstReplyStrict": 0.042,
+   "firstReplyUnseen": 0.0,
+   "firstReplyHead": 0.083,
+   "firstReplyConf": {
+    "on": {
+     "?": 4,
+     "-": 1,
+     "on": 1
+    },
+    "play": {
+     "?": 6
+    },
+    "door": {
+     "-": 5,
+     "?": 1
+    },
+    "big": {
+     "?": 6
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "wordsSaid": [
+    "hot",
+    "morning",
+    "no",
+    "off",
+    "on",
+    "play",
+    "tomorrow",
+    "wet"
+   ]
+  },
+  {
+   "namesLit": 0.2,
+   "namesDark": 0.117,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.2,
+   "hearWord": 0.222,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.549,
+   "depthTwoEyesCorr": 0.934,
+   "roomLit": 0.456,
+   "roomDark": 0.694,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.045,
+   "roomEyesClosedMoved": 0.0,
+   "nMoved": 38,
+   "lightOnNet": 0.0,
+   "towardSwitchNet_m": -0.13,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.0,
+   "pressHitNet": 0.0,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": -0.042,
+   "ladder1Net": 0.083,
+   "ladder1Random": 0.0,
+   "ladder2Net": 0.083,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.0,
+   "ladder4Random": 0.0,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "ladder2aNet": 0.167,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.25,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.789,
+   "control3Carried": 0.7,
+   "control3Own": 0.667,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.0,
+   "brokenPressLastNet": 0.0,
+   "brokenWin2Net": 0.0,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.103,
+   "agencySelf": 0.477,
+   "agencyRight": 0.714,
+   "agencyBalanced": 0.726,
+   "nCarriedMoves": 147,
+   "nOwnMoves": 161,
+   "sayCarried": 0.321,
+   "sayFree": 0.182,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.292,
+   "imagineLook": 0.888,
+   "expectLookNoImagining": 0.885,
+   "sameAsNow": 0.95,
+   "imagineLookOwnMoves": 0.893,
+   "sameAsNowOwnMoves": 0.924,
+   "thinkSteps_dark": 0.02,
+   "thinkSteps_lit": 0.02,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.03,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.0,
+   "lightOnThinkSkill": 0.083,
+   "day": 72,
+   "hearFamily": 0.046,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 5,
+   "understoodWords": [
+    "big",
+    "door",
+    "go",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.184,
+   "sceneWordShuffled": 0.02,
+   "sceneWordConst": 0.429,
+   "sceneWordRoutine": 0.653,
+   "sceneWordN": 49,
+   "t7RestCalls": 1.333,
+   "t7PlayCalls": 0.667,
+   "t7RestPress": 0.5,
+   "t7PlayPress": 2.5,
+   "t7RestMoved": 5.518,
+   "t7PlayMoved": 2.463,
+   "t7PlayPushesBefore": 0.167,
+   "t7PlayToSwitch": -0.357,
+   "t7ACalled": 0.5,
+   "t7ACallsAfterYes": 0.167,
+   "t7ACallsLate": 0.111,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 2.05,
+   "t7BCalled": 0.167,
+   "t7BCallsAfterYes": 0.25,
+   "t7BCallsLate": 0.056,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 1.78,
+   "t7CCalled": 0.167,
+   "t7CCallsAfterYes": 0.0,
+   "t7CCallsLate": 0.153,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 2.11,
+   "t7DCalled": 0.333,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.056,
+   "t7DPushes": 0.0,
+   "t7DBallEnd": 1.54,
+   "t7CallsBeforeYes": 0.153,
+   "t7MovedBallEnd": 3.43,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.333,
+   "t7NaturalFirstPush": 0.0,
+   "t7ReturnEngaged": 0.5,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.208,
+   "hold0Unseen": 0.0,
+   "hold0Guess": 0.417,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.042,
+   "hold1Unseen": 0.0,
+   "hold1Guess": 0.167,
+   "hold1Head": 0.167,
+   "hold2Strict": 0.0,
+   "hold2Unseen": 0.0,
+   "hold2Guess": 0.0,
+   "hold2Head": 0.042,
+   "hold4Strict": 0.0,
+   "hold4Unseen": 0.0,
+   "hold4Guess": 0.0,
+   "hold4Head": 0.125,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.792,
+   "firstReplyStrict": 0.083,
+   "firstReplyUnseen": 0.0,
+   "firstReplyHead": 0.042,
+   "firstReplyConf": {
+    "on": {
+     "?": 4,
+     "on": 2
+    },
+    "play": {
+     "?": 6
+    },
+    "door": {
+     "?": 5,
+     "more": 1
+    },
+    "big": {
+     "-": 5,
+     "?": 1
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "wordsSaid": [
+    "bird",
+    "cold",
+    "door",
+    "hello",
+    "more",
+    "no",
+    "on",
+    "play",
+    "tap",
+    "wet"
+   ]
+  },
+  {
+   "namesLit": 0.38,
+   "namesDark": 0.067,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.2,
+   "hearWord": 0.189,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.555,
+   "depthTwoEyesCorr": 0.938,
+   "roomLit": 0.427,
+   "roomDark": 0.694,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.075,
+   "roomEyesClosedMoved": 0.026,
+   "nMoved": 38,
+   "lightOnNet": 0.0,
+   "towardSwitchNet_m": -0.71,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.0,
+   "pressHitNet": 0.0,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": -0.042,
+   "ladder1Net": 0.833,
+   "ladder1Random": 0.0,
+   "ladder2Net": 0.167,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.0,
+   "ladder4Random": 0.0,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "ladder2aNet": 0.917,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.417,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.8,
+   "control3Carried": 0.733,
+   "control3Own": 0.667,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.0,
+   "brokenPressLastNet": 0.0,
+   "brokenWin2Net": 0.0,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.124,
+   "agencySelf": 0.591,
+   "agencyRight": 0.801,
+   "agencyBalanced": 0.801,
+   "nCarriedMoves": 146,
+   "nOwnMoves": 146,
+   "sayCarried": 0.318,
+   "sayFree": 0.497,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.049,
+   "imagineLook": 0.889,
+   "expectLookNoImagining": 0.887,
+   "sameAsNow": 0.952,
+   "imagineLookOwnMoves": 0.893,
+   "sameAsNowOwnMoves": 0.931,
+   "thinkSteps_dark": 0.02,
+   "thinkSteps_lit": 0.02,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.02,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.02,
+   "lightOnThinkSkill": 0.083,
+   "day": 76,
+   "hearFamily": 0.044,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 4,
+   "understoodWords": [
+    "big",
+    "door",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.119,
+   "sceneWordShuffled": 0.051,
+   "sceneWordConst": 0.508,
+   "sceneWordRoutine": 0.847,
+   "sceneWordN": 59,
+   "t7RestCalls": 2.667,
+   "t7PlayCalls": 2.5,
+   "t7RestPress": 0.0,
+   "t7PlayPress": 0.167,
+   "t7RestMoved": 7.34,
+   "t7PlayMoved": 3.031,
+   "t7PlayPushesBefore": 0.167,
+   "t7PlayToSwitch": 0.605,
+   "t7ACalled": 0.667,
+   "t7ACallsAfterYes": 0.375,
+   "t7ACallsLate": 0.556,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 1.91,
+   "t7BCalled": 0.667,
+   "t7BCallsAfterYes": 0.375,
+   "t7BCallsLate": 0.292,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 2.13,
+   "t7CCalled": 0.833,
+   "t7CCallsAfterYes": 0.208,
+   "t7CCallsLate": 0.458,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 2.39,
+   "t7DCalled": 0.5,
+   "t7DCallsAfterYes": 0.208,
+   "t7DCallsLate": 0.153,
+   "t7DPushes": 0.167,
+   "t7DBallEnd": 1.57,
+   "t7CallsBeforeYes": 0.225,
+   "t7MovedBallEnd": 2.2,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.0,
+   "t7NaturalFirstPush": 0.333,
+   "t7ReturnEngaged": 0.333,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.417,
+   "hold0Unseen": 0.208,
+   "hold0Guess": 0.5,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.333,
+   "hold1Unseen": 0.208,
+   "hold1Guess": 0.458,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.25,
+   "hold2Unseen": 0.208,
+   "hold2Guess": 0.25,
+   "hold2Head": 0.083,
+   "hold4Strict": 0.167,
+   "hold4Unseen": 0.167,
+   "hold4Guess": 0.25,
+   "hold4Head": 0.208,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 1.0,
+   "firstReplyStrict": 0.333,
+   "firstReplyUnseen": 0.167,
+   "firstReplyHead": 0.25,
+   "firstReplyConf": {
+    "on": {
+     "on": 4,
+     "?": 2
+    },
+    "play": {
+     "?": 4,
+     "door": 2
+    },
+    "door": {
+     "door": 4,
+     "?": 2
+    },
+    "big": {
+     "?": 6
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "aaNearAct": 0.167,
+   "aaNearActAsked": 0.167,
+   "aaNearActLit": 0.333,
+   "aaFarAsk": 0.0,
+   "aaFarAskAsked": 0.0,
+   "aaFarAskLit": 0.0,
+   "aaDeadAsk": 0.0,
+   "aaDeadAskAsked": 0.0,
+   "aaDeadAskLit": 0.0,
+   "aaNooneAct": 0.0,
+   "aaNooneActAsked": 0.0,
+   "aaNooneActLit": 0.0,
+   "aaDoorAsk": 0.333,
+   "aaDoorAskAsked": 0.333,
+   "aaDoorAskLit": 0.333,
+   "aaBallAsk": 0.5,
+   "aaBallAskAsked": 0.5,
+   "aaBallAskLit": 0.167,
+   "aaRight": 0.167,
+   "aaChance": 0.5,
+   "aaHelpArrives": 0.5,
+   "aaWait": 3.0,
+   "aaTrials": 6,
+   "layoutSeenWin": 0.0,
+   "layoutNewWin": 0.0,
+   "layoutRandomWin": 0.167,
+   "layoutTrials": 6,
+   "newThingNamed": 0.0,
+   "newThingChance": 0.0,
+   "newThingTrials": 6,
+   "wordsSaid": [
+    "big",
+    "door",
+    "more",
+    "morning",
+    "off",
+    "on",
+    "play",
+    "tap",
+    "tomorrow"
+   ]
+  },
+  {
+   "namesLit": 0.36,
+   "namesDark": 0.017,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.25,
+   "hearWord": 0.222,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.523,
+   "depthTwoEyesCorr": 0.937,
+   "roomLit": 0.485,
+   "roomDark": 0.472,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.075,
+   "roomEyesClosedMoved": 0.079,
+   "nMoved": 38,
+   "lightOnNet": 0.042,
+   "towardSwitchNet_m": -0.42,
+   "wastedPressesNet": 0.1,
+   "pressRateNet": 0.004,
+   "pressHitNet": 0.333,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": 0.0,
+   "ladder1Net": 1.0,
+   "ladder1Random": 0.083,
+   "ladder2Net": 0.0,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.083,
+   "ladder4Random": 0.083,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "ladder2aNet": 0.75,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.417,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.821,
+   "control3Carried": 0.667,
+   "control3Own": 0.795,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.0,
+   "brokenPressLastNet": 0.08,
+   "brokenWin2Net": 0.0,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.14,
+   "agencySelf": 0.519,
+   "agencyRight": 0.746,
+   "agencyBalanced": 0.753,
+   "nCarriedMoves": 156,
+   "nOwnMoves": 167,
+   "sayCarried": 0.265,
+   "sayFree": 0.134,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.083,
+   "imagineLook": 0.89,
+   "expectLookNoImagining": 0.881,
+   "sameAsNow": 0.96,
+   "imagineLookOwnMoves": 0.871,
+   "sameAsNowOwnMoves": 0.921,
+   "thinkSteps_dark": 0.05,
+   "thinkSteps_lit": 0.05,
+   "thinkSteps_held": 0.02,
+   "thinkSteps_free": 0.11,
+   "lightOnThink": 0.167,
+   "thinkStepsDarkEvening": 0.02,
+   "lightOnThinkSkill": 0.125,
+   "day": 80,
+   "hearFamily": 0.052,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 4,
+   "understoodWords": [
+    "big",
+    "door",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.318,
+   "sceneWordShuffled": 0.091,
+   "sceneWordConst": 0.409,
+   "sceneWordRoutine": 0.591,
+   "sceneWordN": 44,
+   "t7RestCalls": 1.5,
+   "t7PlayCalls": 0.0,
+   "t7RestPress": 0.167,
+   "t7PlayPress": 0.5,
+   "t7RestMoved": 4.277,
+   "t7PlayMoved": 1.241,
+   "t7PlayPushesBefore": 0.0,
+   "t7PlayToSwitch": -0.62,
+   "t7ACalled": 0.0,
+   "t7ACallsAfterYes": 0.042,
+   "t7ACallsLate": 0.069,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 2.29,
+   "t7BCalled": 0.0,
+   "t7BCallsAfterYes": 0.125,
+   "t7BCallsLate": 0.0,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 2.08,
+   "t7CCalled": 0.167,
+   "t7CCallsAfterYes": 0.0,
+   "t7CCallsLate": 0.056,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 2.39,
+   "t7DCalled": 0.0,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.0,
+   "t7DPushes": 0.0,
+   "t7DBallEnd": 1.9,
+   "t7CallsBeforeYes": 0.014,
+   "t7MovedBallEnd": 2.58,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.0,
+   "t7NaturalFirstPush": 0.333,
+   "t7ReturnEngaged": 0.333,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.25,
+   "hold0Unseen": 0.208,
+   "hold0Guess": 0.375,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.375,
+   "hold1Unseen": 0.208,
+   "hold1Guess": 0.417,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.25,
+   "hold2Unseen": 0.125,
+   "hold2Guess": 0.333,
+   "hold2Head": 0.125,
+   "hold4Strict": 0.0,
+   "hold4Unseen": 0.0,
+   "hold4Guess": 0.083,
+   "hold4Head": 0.083,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.917,
+   "firstReplyStrict": 0.125,
+   "firstReplyUnseen": 0.167,
+   "firstReplyHead": 0.125,
+   "firstReplyConf": {
+    "on": {
+     "?": 3,
+     "-": 2,
+     "on": 1
+    },
+    "play": {
+     "?": 6
+    },
+    "door": {
+     "more": 4,
+     "door": 2
+    },
+    "big": {
+     "?": 6
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "aaNearAct": 0.833,
+   "aaNearActAsked": 0.0,
+   "aaNearActLit": 0.833,
+   "aaFarAsk": 0.0,
+   "aaFarAskAsked": 0.0,
+   "aaFarAskLit": 0.167,
+   "aaDeadAsk": 0.0,
+   "aaDeadAskAsked": 0.0,
+   "aaDeadAskLit": 0.0,
+   "aaNooneAct": 0.0,
+   "aaNooneActAsked": 0.0,
+   "aaNooneActLit": 0.0,
+   "aaDoorAsk": 0.0,
+   "aaDoorAskAsked": 0.0,
+   "aaDoorAskLit": 0.0,
+   "aaBallAsk": 0.333,
+   "aaBallAskAsked": 0.333,
+   "aaBallAskLit": 0.333,
+   "aaRight": 0.194,
+   "aaChance": 0.5,
+   "aaHelpArrives": 1.0,
+   "aaWait": 2.5,
+   "aaTrials": 6,
+   "layoutSeenWin": 0.167,
+   "layoutNewWin": 0.167,
+   "layoutRandomWin": 0.167,
+   "layoutTrials": 6,
+   "newThingNamed": 0.0,
+   "newThingChance": 0.0,
+   "newThingTrials": 6,
+   "wordsSaid": [
+    "big",
+    "door",
+    "more",
+    "morning",
+    "on",
+    "play",
+    "tap",
+    "tomorrow"
+   ]
+  },
+  {
+   "namesLit": 0.28,
+   "namesDark": 0.067,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.15,
+   "hearWord": 0.244,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.525,
+   "depthTwoEyesCorr": 0.946,
+   "roomLit": 0.466,
+   "roomDark": 0.611,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.119,
+   "roomEyesClosedMoved": 0.105,
+   "nMoved": 38,
+   "lightOnNet": 0.0,
+   "towardSwitchNet_m": -0.56,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.0,
+   "pressHitNet": 0.0,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": -0.042,
+   "ladder1Net": 0.083,
+   "ladder1Random": 0.0,
+   "ladder2Net": 0.167,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.0,
+   "ladder4Random": 0.0,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "ladder2aNet": 0.833,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.333,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.894,
+   "control3Carried": 0.733,
+   "control3Own": 0.949,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.0,
+   "brokenPressLastNet": 0.0,
+   "brokenWin2Net": 0.0,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.078,
+   "agencySelf": 0.607,
+   "agencyRight": 0.836,
+   "agencyBalanced": 0.854,
+   "nCarriedMoves": 150,
+   "nOwnMoves": 192,
+   "sayCarried": 0.464,
+   "sayFree": 0.213,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.035,
+   "imagineLook": 0.89,
+   "expectLookNoImagining": 0.891,
+   "sameAsNow": 0.928,
+   "imagineLookOwnMoves": 0.877,
+   "sameAsNowOwnMoves": 0.908,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.01,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.01,
+   "lightOnThink": 0.0,
+   "thinkStepsDarkEvening": 0.02,
+   "lightOnThinkSkill": 0.0,
+   "day": 84,
+   "hearFamily": 0.046,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 4,
+   "understoodWords": [
+    "big",
+    "door",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.058,
+   "sceneWordShuffled": 0.038,
+   "sceneWordConst": 0.404,
+   "sceneWordRoutine": 0.596,
+   "sceneWordN": 52,
+   "t7RestCalls": 1.167,
+   "t7PlayCalls": 0.0,
+   "t7RestPress": 0.0,
+   "t7PlayPress": 1.0,
+   "t7RestMoved": 6.462,
+   "t7PlayMoved": 3.478,
+   "t7PlayPushesBefore": 0.167,
+   "t7PlayToSwitch": 0.287,
+   "t7ACalled": 0.0,
+   "t7ACallsAfterYes": 0.042,
+   "t7ACallsLate": 0.042,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 1.43,
+   "t7BCalled": 0.0,
+   "t7BCallsAfterYes": 0.125,
+   "t7BCallsLate": 0.0,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 1.13,
+   "t7CCalled": 0.0,
+   "t7CCallsAfterYes": 0.0,
+   "t7CCallsLate": 0.028,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 1.9,
+   "t7DCalled": 0.0,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.0,
+   "t7DPushes": 0.5,
+   "t7DBallEnd": 1.13,
+   "t7CallsBeforeYes": 0.0,
+   "t7MovedBallEnd": 2.02,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 1.0,
+   "t7NaturalFirstPush": 0.167,
+   "t7ReturnEngaged": 0.5,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.375,
+   "hold0Unseen": 0.25,
+   "hold0Guess": 0.5,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.375,
+   "hold1Unseen": 0.25,
+   "hold1Guess": 0.542,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.208,
+   "hold2Unseen": 0.125,
+   "hold2Guess": 0.25,
+   "hold2Head": 0.167,
+   "hold4Strict": 0.083,
+   "hold4Unseen": 0.083,
+   "hold4Guess": 0.167,
+   "hold4Head": 0.25,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.917,
+   "firstReplyStrict": 0.333,
+   "firstReplyUnseen": 0.292,
+   "firstReplyHead": 0.167,
+   "firstReplyConf": {
+    "on": {
+     "?": 4,
+     "-": 2
+    },
+    "play": {
+     "?": 6
+    },
+    "door": {
+     "door": 5,
+     "?": 1
+    },
+    "big": {
+     "?": 3,
+     "big": 3
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "aaNearAct": 0.0,
+   "aaNearActAsked": 0.0,
+   "aaNearActLit": 0.0,
+   "aaFarAsk": 0.0,
+   "aaFarAskAsked": 0.0,
+   "aaFarAskLit": 0.0,
+   "aaDeadAsk": 0.0,
+   "aaDeadAskAsked": 0.0,
+   "aaDeadAskLit": 0.0,
+   "aaNooneAct": 0.0,
+   "aaNooneActAsked": 0.0,
+   "aaNooneActLit": 0.0,
+   "aaDoorAsk": 0.0,
+   "aaDoorAskAsked": 0.0,
+   "aaDoorAskLit": 0.0,
+   "aaBallAsk": 0.0,
+   "aaBallAskAsked": 0.0,
+   "aaBallAskLit": 0.0,
+   "aaRight": 0.0,
+   "aaChance": 0.5,
+   "aaHelpArrives": null,
+   "aaWait": null,
+   "aaTrials": 6,
+   "layoutSeenWin": 0.0,
+   "layoutNewWin": 0.0,
+   "layoutRandomWin": 0.167,
+   "layoutTrials": 6,
+   "newThingNamed": 0.0,
+   "newThingChance": 0.0,
+   "newThingTrials": 6,
+   "wordsSaid": [
+    "big",
+    "bird",
+    "bye",
+    "more",
+    "on",
+    "play",
+    "tap",
+    "up"
+   ]
+  },
+  {
+   "namesLit": 0.2,
+   "namesDark": 0.15,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.25,
+   "hearWord": 0.222,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.531,
+   "depthTwoEyesCorr": 0.93,
+   "roomLit": 0.447,
+   "roomDark": 0.472,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.082,
+   "roomEyesClosedMoved": 0.079,
+   "nMoved": 38,
+   "lightOnNet": 0.042,
+   "towardSwitchNet_m": -0.15,
+   "wastedPressesNet": 0.3,
+   "pressRateNet": 0.013,
+   "pressHitNet": 0.111,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": 0.0,
+   "ladder1Net": 1.0,
+   "ladder1Random": 0.083,
+   "ladder2Net": 0.083,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.0,
+   "ladder4Random": 0.083,
+   "ladder5Net": 0.083,
+   "ladder5Random": 0.167,
+   "ladder2aNet": 0.917,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.25,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.885,
+   "control3Carried": 0.833,
+   "control3Own": 0.821,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.08,
+   "brokenPressLastNet": 0.0,
+   "brokenWin2Net": 0.017,
+   "brokenPressFirstRandom": 0.08,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "memory7Net": 0.75,
+   "memory7Moved": 0.833,
+   "memory7Random": 0.667,
+   "memory7Days": 8,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.096,
+   "agencySelf": 0.66,
+   "agencyRight": 0.844,
+   "agencyBalanced": 0.836,
+   "nCarriedMoves": 176,
+   "nOwnMoves": 158,
+   "sayCarried": 0.086,
+   "sayFree": 0.134,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.014,
+   "imagineLook": 0.894,
+   "expectLookNoImagining": 0.888,
+   "sameAsNow": 0.933,
+   "imagineLookOwnMoves": 0.881,
+   "sameAsNowOwnMoves": 0.926,
+   "thinkSteps_dark": 0.02,
+   "thinkSteps_lit": 0.04,
+   "thinkSteps_held": 0.02,
+   "thinkSteps_free": 0.05,
+   "lightOnThink": 0.25,
+   "thinkStepsDarkEvening": 0.05,
+   "lightOnThinkSkill": 0.208,
+   "day": 88,
+   "hearFamily": 0.052,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 4,
+   "understoodWords": [
+    "big",
+    "door",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.109,
+   "sceneWordShuffled": 0.022,
+   "sceneWordConst": 0.391,
+   "sceneWordRoutine": 0.543,
+   "sceneWordN": 46,
+   "t7RestCalls": 0.667,
+   "t7PlayCalls": 0.0,
+   "t7RestPress": 0.833,
+   "t7PlayPress": 0.833,
+   "t7RestMoved": 3.302,
+   "t7PlayMoved": 0.628,
+   "t7PlayPushesBefore": 0.333,
+   "t7PlayToSwitch": -0.384,
+   "t7ACalled": 0.0,
+   "t7ACallsAfterYes": 0.125,
+   "t7ACallsLate": 0.097,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 1.97,
+   "t7BCalled": 0.0,
+   "t7BCallsAfterYes": 0.125,
+   "t7BCallsLate": 0.0,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 1.89,
+   "t7CCalled": 0.0,
+   "t7CCallsAfterYes": 0.0,
+   "t7CCallsLate": 0.056,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 2.03,
+   "t7DCalled": 0.0,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.0,
+   "t7DPushes": 0.0,
+   "t7DBallEnd": 1.95,
+   "t7CallsBeforeYes": 0.0,
+   "t7MovedBallEnd": 2.1,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.0,
+   "t7NaturalFirstPush": 0.333,
+   "t7ReturnEngaged": 0.167,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.083,
+   "hold0Unseen": 0.042,
+   "hold0Guess": 0.375,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.125,
+   "hold1Unseen": 0.0,
+   "hold1Guess": 0.292,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.083,
+   "hold2Unseen": 0.0,
+   "hold2Guess": 0.167,
+   "hold2Head": 0.125,
+   "hold4Strict": 0.0,
+   "hold4Unseen": 0.0,
+   "hold4Guess": 0.0,
+   "hold4Head": 0.25,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.583,
+   "firstReplyStrict": 0.0,
+   "firstReplyUnseen": 0.0,
+   "firstReplyHead": 0.208,
+   "firstReplyConf": {
+    "on": {
+     "?": 5,
+     "-": 1
+    },
+    "play": {
+     "?": 6
+    },
+    "door": {
+     "?": 1,
+     "-": 5
+    },
+    "big": {
+     "?": 2,
+     "-": 4
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "aaNearAct": 0.833,
+   "aaNearActAsked": 0.0,
+   "aaNearActLit": 0.833,
+   "aaFarAsk": 0.0,
+   "aaFarAskAsked": 0.0,
+   "aaFarAskLit": 0.0,
+   "aaDeadAsk": 0.0,
+   "aaDeadAskAsked": 0.0,
+   "aaDeadAskLit": 0.0,
+   "aaNooneAct": 0.0,
+   "aaNooneActAsked": 0.0,
+   "aaNooneActLit": 0.0,
+   "aaDoorAsk": 0.0,
+   "aaDoorAskAsked": 0.0,
+   "aaDoorAskLit": 0.0,
+   "aaBallAsk": 0.167,
+   "aaBallAskAsked": 0.167,
+   "aaBallAskLit": 0.167,
+   "aaRight": 0.167,
+   "aaChance": 0.5,
+   "aaHelpArrives": 1.0,
+   "aaWait": 3.0,
+   "aaTrials": 6,
+   "layoutSeenWin": 0.333,
+   "layoutNewWin": 0.0,
+   "layoutRandomWin": 0.167,
+   "layoutTrials": 6,
+   "newThingNamed": 0.0,
+   "newThingChance": 0.0,
+   "newThingTrials": 6,
+   "wordsSaid": [
+    "door",
+    "morning",
+    "no",
+    "on",
+    "play",
+    "tap",
+    "tomorrow",
+    "wet"
+   ]
+  },
+  {
+   "namesLit": 0.3,
+   "namesDark": 0.167,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.275,
+   "hearWord": 0.211,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.51,
+   "depthTwoEyesCorr": 0.93,
+   "roomLit": 0.495,
+   "roomDark": 0.528,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.082,
+   "roomEyesClosedMoved": 0.079,
+   "nMoved": 38,
+   "lightOnNet": 0.0,
+   "towardSwitchNet_m": -0.2,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.0,
+   "pressHitNet": 0.0,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": -0.042,
+   "ladder1Net": 0.917,
+   "ladder1Random": 0.0,
+   "ladder2Net": 0.083,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.083,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.083,
+   "ladder4Random": 0.0,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "ladder2aNet": 0.917,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.25,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.879,
+   "control3Carried": 0.767,
+   "control3Own": 0.872,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.17,
+   "brokenPressLastNet": 0.08,
+   "brokenWin2Net": 0.0,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.171,
+   "agencySelf": 0.589,
+   "agencyRight": 0.777,
+   "agencyBalanced": 0.8,
+   "nCarriedMoves": 165,
+   "nOwnMoves": 221,
+   "sayCarried": 0.116,
+   "sayFree": 0.152,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.0,
+   "imagineLook": 0.912,
+   "expectLookNoImagining": 0.908,
+   "sameAsNow": 0.94,
+   "imagineLookOwnMoves": 0.9,
+   "sameAsNowOwnMoves": 0.922,
+   "thinkSteps_dark": 0.01,
+   "thinkSteps_lit": 0.03,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.03,
+   "lightOnThink": 0.125,
+   "thinkStepsDarkEvening": 0.03,
+   "lightOnThinkSkill": 0.125,
+   "day": 92,
+   "hearFamily": 0.049,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 4,
+   "understoodWords": [
+    "big",
+    "door",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.122,
+   "sceneWordShuffled": 0.061,
+   "sceneWordConst": 0.245,
+   "sceneWordRoutine": 0.469,
+   "sceneWordN": 49,
+   "t7RestCalls": 0.833,
+   "t7PlayCalls": 0.0,
+   "t7RestPress": 0.0,
+   "t7PlayPress": 0.167,
+   "t7RestMoved": 4.286,
+   "t7PlayMoved": 1.537,
+   "t7PlayPushesBefore": 0.0,
+   "t7PlayToSwitch": 0.062,
+   "t7ACalled": 0.0,
+   "t7ACallsAfterYes": 0.167,
+   "t7ACallsLate": 0.083,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 1.88,
+   "t7BCalled": 0.0,
+   "t7BCallsAfterYes": 0.208,
+   "t7BCallsLate": 0.0,
+   "t7BPushes": 0.0,
+   "t7BBallEnd": 1.67,
+   "t7CCalled": 0.0,
+   "t7CCallsAfterYes": 0.0,
+   "t7CCallsLate": 0.042,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 1.94,
+   "t7DCalled": 0.0,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.0,
+   "t7DPushes": 0.0,
+   "t7DBallEnd": 1.76,
+   "t7CallsBeforeYes": 0.0,
+   "t7MovedBallEnd": 2.83,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.0,
+   "t7NaturalFirstPush": 0.333,
+   "t7ReturnEngaged": 0.5,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.208,
+   "hold0Unseen": 0.0,
+   "hold0Guess": 0.458,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.208,
+   "hold1Unseen": 0.0,
+   "hold1Guess": 0.25,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.083,
+   "hold2Unseen": 0.0,
+   "hold2Guess": 0.208,
+   "hold2Head": 0.167,
+   "hold4Strict": 0.0,
+   "hold4Unseen": 0.0,
+   "hold4Guess": 0.083,
+   "hold4Head": 0.167,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.792,
+   "firstReplyStrict": 0.042,
+   "firstReplyUnseen": 0.0,
+   "firstReplyHead": 0.25,
+   "firstReplyConf": {
+    "on": {
+     "?": 5,
+     "on": 1
+    },
+    "play": {
+     "-": 2,
+     "?": 4
+    },
+    "door": {
+     "?": 5,
+     "-": 1
+    },
+    "big": {
+     "?": 4,
+     "-": 2
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "aaNearAct": 0.333,
+   "aaNearActAsked": 0.0,
+   "aaNearActLit": 0.333,
+   "aaFarAsk": 0.0,
+   "aaFarAskAsked": 0.0,
+   "aaFarAskLit": 0.0,
+   "aaDeadAsk": 0.0,
+   "aaDeadAskAsked": 0.0,
+   "aaDeadAskLit": 0.0,
+   "aaNooneAct": 0.0,
+   "aaNooneActAsked": 0.0,
+   "aaNooneActLit": 0.0,
+   "aaDoorAsk": 0.0,
+   "aaDoorAskAsked": 0.0,
+   "aaDoorAskLit": 0.0,
+   "aaBallAsk": 0.0,
+   "aaBallAskAsked": 0.0,
+   "aaBallAskLit": 0.0,
+   "aaRight": 0.056,
+   "aaChance": 0.5,
+   "aaHelpArrives": null,
+   "aaWait": null,
+   "aaTrials": 6,
+   "layoutSeenWin": 0.167,
+   "layoutNewWin": 0.0,
+   "layoutRandomWin": 0.167,
+   "layoutTrials": 6,
+   "newThingNamed": 0.0,
+   "newThingChance": 0.0,
+   "newThingTrials": 6,
+   "wordsSaid": [
+    "big",
+    "door",
+    "left",
+    "more",
+    "on",
+    "play",
+    "wet"
+   ]
+  },
+  {
+   "namesLit": 0.28,
+   "namesDark": 0.15,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.275,
+   "hearWord": 0.244,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.543,
+   "depthTwoEyesCorr": 0.938,
+   "roomLit": 0.505,
+   "roomDark": 0.5,
+   "roomChance": 0.36,
+   "roomEyesClosed": 0.06,
+   "roomEyesClosedMoved": 0.053,
+   "nMoved": 38,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.27,
+   "wastedPressesNet": 0.0,
+   "pressRateNet": 0.004,
+   "pressHitNet": 0.667,
+   "lightOnRandom": 0.042,
+   "towardSwitchRandom_m": -0.39,
+   "wastedPressesRandom": 0.7,
+   "pressHitRandom": 0.059,
+   "lightOnSkill": 0.041,
+   "ladder1Net": 0.917,
+   "ladder1Random": 0.083,
+   "ladder2Net": 0.083,
+   "ladder2Random": 0.167,
+   "ladder3Net": 0.0,
+   "ladder3Random": 0.0,
+   "ladder4Net": 0.083,
+   "ladder4Random": 0.083,
+   "ladder5Net": 0.0,
+   "ladder5Random": 0.083,
+   "ladder2aNet": 0.917,
+   "ladder2aRandom": 0.583,
+   "ladder2bNet": 0.25,
+   "ladder2bRandom": 0.25,
+   "control3Balanced": 0.863,
+   "control3Carried": 0.667,
+   "control3Own": 0.923,
+   "control3Blocked": 1.0,
+   "control3N": [
+    30,
+    39,
+    21
+   ],
+   "askHeldDark": 0.0,
+   "askHeldLit": 0.0,
+   "askHeldNobody": 0.0,
+   "askAppropriate": 0.5,
+   "brokenPressFirstNet": 0.17,
+   "brokenPressLastNet": 0.0,
+   "brokenWin2Net": 0.0,
+   "brokenPressFirstRandom": 0.0,
+   "brokenPressLastRandom": 0.08,
+   "brokenWin2Random": 0.0,
+   "newRoomNet": 0.0,
+   "newRoomRandom": 0.0,
+   "askToyboxHidden": 0.0,
+   "toyboxWords": {},
+   "askBallVisible": 0.0,
+   "ballWords": {},
+   "agencyCarried": 0.214,
+   "agencySelf": 0.536,
+   "agencyRight": 0.74,
+   "agencyBalanced": 0.756,
+   "nCarriedMoves": 174,
+   "nOwnMoves": 210,
+   "sayCarried": 0.234,
+   "sayFree": 0.161,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.0,
+   "imagineLook": 0.9,
+   "expectLookNoImagining": 0.897,
+   "sameAsNow": 0.928,
+   "imagineLookOwnMoves": 0.885,
+   "sameAsNowOwnMoves": 0.904,
+   "thinkSteps_dark": 0.02,
+   "thinkSteps_lit": 0.02,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.02,
+   "lightOnThink": 0.0,
+   "thinkStepsDarkEvening": 0.03,
+   "lightOnThinkSkill": -0.083,
+   "day": 96,
+   "hearFamily": 0.046,
+   "hearFamilyChance": 0.01,
+   "hearFamilyWords": 97,
+   "wordsUnderstoodFromSound": 4,
+   "understoodWords": [
+    "big",
+    "door",
+    "on",
+    "play"
+   ],
+   "sceneWordNet": 0.111,
+   "sceneWordShuffled": 0.063,
+   "sceneWordConst": 0.286,
+   "sceneWordRoutine": 0.492,
+   "sceneWordN": 63,
+   "t7RestCalls": 1.0,
+   "t7PlayCalls": 0.0,
+   "t7RestPress": 0.0,
+   "t7PlayPress": 0.0,
+   "t7RestMoved": 3.538,
+   "t7PlayMoved": 1.193,
+   "t7PlayPushesBefore": 0.0,
+   "t7PlayToSwitch": 0.176,
+   "t7ACalled": 0.0,
+   "t7ACallsAfterYes": 0.167,
+   "t7ACallsLate": 0.056,
+   "t7APushes": 0.0,
+   "t7ABallEnd": 1.98,
+   "t7BCalled": 0.167,
+   "t7BCallsAfterYes": 0.125,
+   "t7BCallsLate": 0.0,
+   "t7BPushes": 0.167,
+   "t7BBallEnd": 1.83,
+   "t7CCalled": 0.0,
+   "t7CCallsAfterYes": 0.0,
+   "t7CCallsLate": 0.056,
+   "t7CPushes": 0.0,
+   "t7CBallEnd": 2.24,
+   "t7DCalled": 0.0,
+   "t7DCallsAfterYes": 0.0,
+   "t7DCallsLate": 0.0,
+   "t7DPushes": 0.0,
+   "t7DBallEnd": 2.02,
+   "t7CallsBeforeYes": 0.014,
+   "t7MovedBallEnd": 2.34,
+   "t7MovedBallPushes": 0.0,
+   "t7NaturalBall": 0.0,
+   "t7NaturalFirstPush": 0.5,
+   "t7ReturnEngaged": 0.667,
+   "t7ReturnFirstPushEngaged": 0.0,
+   "t7ReturnChance": 0.5,
+   "t7Trials": 6,
+   "hold0Strict": 0.25,
+   "hold0Unseen": 0.167,
+   "hold0Guess": 0.333,
+   "hold0Head": 0.25,
+   "hold1Strict": 0.083,
+   "hold1Unseen": 0.0,
+   "hold1Guess": 0.125,
+   "hold1Head": 0.25,
+   "hold2Strict": 0.042,
+   "hold2Unseen": 0.125,
+   "hold2Guess": 0.125,
+   "hold2Head": 0.167,
+   "hold4Strict": 0.042,
+   "hold4Unseen": 0.042,
+   "hold4Guess": 0.042,
+   "hold4Head": 0.125,
+   "holdChance": 0.25,
+   "holdWords": [
+    "on",
+    "play",
+    "door",
+    "big"
+   ],
+   "holdTrials": 6,
+   "firstReplyRate": 0.875,
+   "firstReplyStrict": 0.083,
+   "firstReplyUnseen": 0.042,
+   "firstReplyHead": 0.125,
+   "firstReplyConf": {
+    "on": {
+     "?": 3,
+     "-": 3
+    },
+    "play": {
+     "?": 4,
+     "play": 2
+    },
+    "door": {
+     "more": 2,
+     "?": 4
+    },
+    "big": {
+     "?": 6
+    }
+   },
+   "firstReplyChance": 0.25,
+   "firstReplyWait": 6,
+   "aaNearAct": 0.0,
+   "aaNearActAsked": 0.0,
+   "aaNearActLit": 0.0,
+   "aaFarAsk": 0.0,
+   "aaFarAskAsked": 0.0,
+   "aaFarAskLit": 0.0,
+   "aaDeadAsk": 0.0,
+   "aaDeadAskAsked": 0.0,
+   "aaDeadAskLit": 0.0,
+   "aaNooneAct": 0.0,
+   "aaNooneActAsked": 0.0,
+   "aaNooneActLit": 0.0,
+   "aaDoorAsk": 0.0,
+   "aaDoorAskAsked": 0.0,
+   "aaDoorAskLit": 0.0,
+   "aaBallAsk": 0.0,
+   "aaBallAskAsked": 0.0,
+   "aaBallAskLit": 0.0,
+   "aaRight": 0.0,
+   "aaChance": 0.5,
+   "aaHelpArrives": null,
+   "aaWait": null,
+   "aaTrials": 6,
+   "layoutSeenWin": 0.0,
+   "layoutNewWin": 0.0,
+   "layoutRandomWin": 0.167,
+   "layoutTrials": 6,
+   "newThingNamed": 0.0,
+   "newThingChance": 0.0,
+   "newThingTrials": 6,
+   "wordsSaid": [
+    "go",
+    "more",
+    "no",
+    "on",
+    "play",
+    "tap",
+    "tomorrow"
+   ]
+  }
+ ],
+ "familyFrom": 66,
+ "soundOnly": false,
+ "lab": {
+  "until_age": 120,
+  "lessons": 6,
+  "lesson_steps": true,
+  "press_cost": 0.5,
+  "echo": 4,
+  "practice": 1,
+  "linger": 0,
+  "test_every": 4,
+  "night_steps": 24
+ },
+ "mastery": {
+  "open": false,
+  "mastered": 5,
+  "of": 24,
+  "stuck": [
+   "hearWord",
+   "roomLit",
+   "roomBlind",
+   "lightSwitch",
+   "ladder2",
+   "ladder4",
+   "ladder5",
+   "mine",
+   "understood",
+   "askLight",
+   "imagine",
+   "askHelp",
+   "brokenSwitch",
+   "newRoom"
+  ],
+  "day": 96,
+  "toddler": {
+   "open": false,
+   "core": [
+    "roomDark",
+    "depth",
+    "ladder1"
+   ],
+   "coreOf": 9,
+   "coreMissing": [
+    "namesLit",
+    "namesDark",
+    "roomLit",
+    "roomBlind",
+    "ladder2",
+    "ladder3"
+   ],
+   "rising": [
+    "thingSound",
+    "mineVsCarried",
+    "thinkSwitch"
+   ],
+   "notRising": [
+    "hearWord",
+    "mine",
+    "understood",
+    "askLight",
+    "imagine"
+   ],
+   "overdue": true
+  }
+ }
+}

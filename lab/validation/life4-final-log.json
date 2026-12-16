@@ -1,0 +1,2367 @@
+{
+ "profile": "gemini",
+ "real": true,
+ "world": "baby",
+ "days": [
+  {
+   "day": 1,
+   "mem": {
+    "day": 729,
+    "night": 1119,
+    "save": 1122,
+    "peak": 1967
+   },
+   "moments": 400,
+   "night": {
+    "kept": true,
+    "before": 11.589,
+    "after": 5.672
+   },
+   "min": 2.4,
+   "talk": {
+    "said": 24,
+    "understood": 0,
+    "answered": 0,
+    "free": 28,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 6,
+    "best": {
+     "on": 0.185,
+     "yes": 0.207
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 2,
+   "mem": {
+    "day": 1122,
+    "night": 1304,
+    "save": 1308,
+    "peak": 2115
+   },
+   "moments": 414,
+   "night": {
+    "kept": true,
+    "before": 6.15,
+    "after": 5.413
+   },
+   "min": 5.0,
+   "talk": {
+    "said": 46,
+    "understood": 1,
+    "answered": 14,
+    "free": 28,
+    "words": {
+     "off": 1
+    }
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 12,
+    "best": {
+     "on": 0.877,
+     "yes": 0.825,
+     "no": 0.906
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 3,
+   "mem": {
+    "day": 1308,
+    "night": 1343,
+    "save": 1347,
+    "peak": 2212
+   },
+   "moments": 366,
+   "night": {
+    "kept": true,
+    "before": 5.855,
+    "after": 5.271
+   },
+   "min": 7.7,
+   "talk": {
+    "said": 101,
+    "understood": 2,
+    "answered": 5,
+    "free": 20,
+    "words": {
+     "yes": 1,
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 4,
+    "best": {
+     "on": 0.915,
+     "yes": 0.825,
+     "no": 0.906
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 4,
+   "mem": {
+    "day": 1347,
+    "night": 1467,
+    "test": 1471,
+    "save": 1502,
+    "peak": 2255
+   },
+   "moments": 379,
+   "night": {
+    "kept": true,
+    "before": 5.483,
+    "after": 5.146
+   },
+   "min": 11.2,
+   "talk": {
+    "said": 274,
+    "understood": 0,
+    "answered": 11,
+    "free": 32,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 5,
+    "best": {
+     "on": 0.915,
+     "yes": 0.831,
+     "no": 0.906
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 5,
+   "mem": {
+    "day": 1502,
+    "night": 1725,
+    "save": 1731,
+    "peak": 2512
+   },
+   "moments": 609,
+   "night": {
+    "kept": true,
+    "before": 6.094,
+    "after": 5.334
+   },
+   "min": 23.9,
+   "talk": {
+    "said": 485,
+    "understood": 3,
+    "answered": 66,
+    "free": 28,
+    "words": {
+     "on": 3
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 7,
+    "best": {
+     "on": 0.915,
+     "yes": 0.852,
+     "no": 0.906
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "lab": {
+    "stop": true
+   }
+  },
+  {
+   "day": 6,
+   "mem": {
+    "day": 1075,
+    "night": 1339,
+    "save": 1373,
+    "peak": 2230
+   },
+   "moments": 426,
+   "night": {
+    "kept": true,
+    "before": 5.314,
+    "after": 5.355
+   },
+   "min": 4.2,
+   "talk": {
+    "said": 108,
+    "understood": 0,
+    "answered": 0,
+    "free": 36,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 8,
+    "best": {
+     "on": 0.903,
+     "no": 0.924
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 7,
+   "mem": {
+    "day": 1373,
+    "night": 1407,
+    "save": 1411,
+    "peak": 2312
+   },
+   "moments": 377,
+   "night": {
+    "kept": true,
+    "before": 5.442,
+    "after": 4.965
+   },
+   "min": 8.6,
+   "talk": {
+    "said": 131,
+    "understood": 36,
+    "answered": 39,
+    "free": 28,
+    "words": {
+     "on": 36
+    }
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 6,
+    "best": {
+     "on": 0.915,
+     "no": 0.924,
+     "yes": 0.857
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 8,
+   "mem": {
+    "day": 1411,
+    "night": 1557,
+    "save": 1561,
+    "peak": 2424
+   },
+   "moments": 414,
+   "night": {
+    "kept": true,
+    "before": 4.784,
+    "after": 4.675
+   },
+   "min": 13.1,
+   "talk": {
+    "said": 350,
+    "understood": 0,
+    "answered": 0,
+    "free": 36,
+    "words": {}
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 2,
+    "best": {
+     "on": 0.915,
+     "no": 0.924,
+     "yes": 0.857
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 9,
+   "mem": {
+    "day": 1561,
+    "night": 1533,
+    "test": 1553,
+    "save": 1606,
+    "peak": 2439
+   },
+   "moments": 467,
+   "night": {
+    "kept": true,
+    "before": 4.84,
+    "after": 4.488
+   },
+   "min": 17.8,
+   "talk": {
+    "said": 271,
+    "understood": 0,
+    "answered": 0,
+    "free": 32,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 3,
+    "best": {
+     "on": 0.915,
+     "no": 0.924,
+     "yes": 0.857
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 10,
+   "mem": {
+    "day": 1606,
+    "night": 1966,
+    "save": 1969,
+    "peak": 2926
+   },
+   "moments": 387,
+   "night": {
+    "kept": true,
+    "before": 4.81,
+    "after": 4.715
+   },
+   "min": 29.2,
+   "talk": {
+    "said": 190,
+    "understood": 4,
+    "answered": 64,
+    "free": 28,
+    "words": {
+     "on": 4
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 8,
+    "best": {
+     "on": 0.915,
+     "no": 0.924,
+     "yes": 0.857
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 11,
+   "mem": {
+    "day": 1969,
+    "night": 1999,
+    "save": 2003,
+    "peak": 2926
+   },
+   "moments": 371,
+   "night": {
+    "kept": true,
+    "before": 4.486,
+    "after": 4.369
+   },
+   "min": 33.5,
+   "talk": {
+    "said": 265,
+    "understood": 0,
+    "answered": 36,
+    "free": 24,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 2,
+    "best": {
+     "on": 0.915,
+     "no": 0.924,
+     "yes": 0.857
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 12,
+   "mem": {
+    "day": 875,
+    "night": 1316,
+    "save": 1397,
+    "peak": 2338
+   },
+   "moments": 381,
+   "night": {
+    "kept": true,
+    "before": 4.574,
+    "after": 4.281
+   },
+   "min": 4.0,
+   "talk": {
+    "said": 205,
+    "understood": 0,
+    "answered": 24,
+    "free": 32,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 5,
+    "best": {
+     "on": 0.911,
+     "yes": 0.861
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 13,
+   "mem": {
+    "day": 1398,
+    "night": 1561,
+    "save": 1570,
+    "peak": 2338
+   },
+   "moments": 508,
+   "night": {
+    "kept": false,
+    "before": 4.187,
+    "after": 4.331
+   },
+   "min": 8.3,
+   "talk": {
+    "said": 193,
+    "understood": 0,
+    "answered": 1,
+    "free": 32,
+    "words": {}
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 2,
+    "best": {
+     "on": 0.911,
+     "yes": 0.861,
+     "no": 0.914
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 14,
+   "mem": {
+    "day": 1570,
+    "night": 1573,
+    "save": 1580,
+    "peak": 2371
+   },
+   "moments": 326,
+   "night": {
+    "kept": false,
+    "before": 4.153,
+    "after": 4.252
+   },
+   "min": 12.2,
+   "talk": {
+    "said": 191,
+    "understood": 0,
+    "answered": 0,
+    "free": 24,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 4,
+    "best": {
+     "on": 0.911,
+     "yes": 0.861,
+     "no": 0.915
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 15,
+   "mem": {
+    "day": 1580,
+    "night": 1530,
+    "test": 1647,
+    "save": 1694,
+    "peak": 2412
+   },
+   "moments": 381,
+   "night": {
+    "kept": true,
+    "before": 4.31,
+    "after": 4.118
+   },
+   "min": 16.6,
+   "talk": {
+    "said": 202,
+    "understood": 0,
+    "answered": 5,
+    "free": 40,
+    "words": {}
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 6,
+    "best": {
+     "on": 0.911,
+     "yes": 0.871,
+     "no": 0.915
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 16,
+   "mem": {
+    "day": 1694,
+    "night": 1858,
+    "save": 1922,
+    "peak": 2712
+   },
+   "moments": 388,
+   "night": {
+    "kept": true,
+    "before": 4.854,
+    "after": 4.623
+   },
+   "min": 28.5,
+   "talk": {
+    "said": 349,
+    "understood": 0,
+    "answered": 25,
+    "free": 28,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 5,
+    "best": {
+     "on": 0.911,
+     "yes": 0.871,
+     "no": 0.915
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 17,
+   "mem": {
+    "day": 1922,
+    "night": 2049,
+    "save": 2050,
+    "peak": 2925
+   },
+   "moments": 323,
+   "night": {
+    "kept": true,
+    "before": 4.581,
+    "after": 4.355
+   },
+   "min": 32.9,
+   "talk": {
+    "said": 323,
+    "understood": 0,
+    "answered": 1,
+    "free": 32,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 5,
+    "best": {
+     "on": 0.911,
+     "yes": 0.871,
+     "no": 0.916
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 18,
+   "mem": {
+    "day": 2049,
+    "night": 2243,
+    "save": 2244,
+    "peak": 3008
+   },
+   "moments": 402,
+   "night": {
+    "kept": false,
+    "before": 4.423,
+    "after": 4.594
+   },
+   "min": 37.4,
+   "talk": {
+    "said": 336,
+    "understood": 7,
+    "answered": 26,
+    "free": 24,
+    "words": {
+     "on": 7
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 2,
+    "best": {
+     "on": 0.911,
+     "yes": 0.871,
+     "no": 0.916
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 19,
+   "mem": {
+    "day": 2244,
+    "night": 2532,
+    "test": 2532,
+    "save": 2604,
+    "peak": 3325
+   },
+   "moments": 389,
+   "night": {
+    "kept": false,
+    "before": 4.347,
+    "after": 4.539
+   },
+   "min": 42.0,
+   "talk": {
+    "said": 309,
+    "understood": 7,
+    "answered": 21,
+    "free": 28,
+    "words": {
+     "stop": 1,
+     "on": 6
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 5,
+    "best": {
+     "on": 0.911,
+     "yes": 0.871,
+     "no": 0.916
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 20,
+   "mem": {
+    "day": 2605,
+    "night": 2542,
+    "save": 2567,
+    "peak": 3325
+   },
+   "moments": 336,
+   "night": {
+    "kept": true,
+    "before": 4.654,
+    "after": 4.539
+   },
+   "min": 54.1,
+   "talk": {
+    "said": 264,
+    "understood": 6,
+    "answered": 23,
+    "free": 32,
+    "words": {
+     "on": 6
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 6,
+    "best": {
+     "on": 0.911,
+     "yes": 0.871,
+     "no": 0.916
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 21,
+   "mem": {
+    "day": 2567,
+    "night": 2568,
+    "save": 2571,
+    "peak": 3325
+   },
+   "moments": 415,
+   "night": {
+    "kept": true,
+    "before": 4.498,
+    "after": 4.127
+   },
+   "min": 58.3,
+   "talk": {
+    "said": 245,
+    "understood": 0,
+    "answered": 19,
+    "free": 36,
+    "words": {}
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 1,
+    "best": {
+     "on": 0.916,
+     "yes": 0.871,
+     "no": 0.916
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 22,
+   "mem": {
+    "day": 2571,
+    "night": 2571,
+    "save": 2573,
+    "peak": 3325
+   },
+   "moments": 365,
+   "night": {
+    "kept": true,
+    "before": 4.053,
+    "after": 3.944
+   },
+   "min": 62.4,
+   "talk": {
+    "said": 261,
+    "understood": 0,
+    "answered": 0,
+    "free": 28,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 3,
+    "best": {
+     "on": 0.916,
+     "yes": 0.871,
+     "no": 0.92
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 23,
+   "mem": {
+    "day": 1001,
+    "night": 1421,
+    "save": 1495,
+    "peak": 2296
+   },
+   "moments": 319,
+   "night": {
+    "kept": true,
+    "before": 3.986,
+    "after": 3.886
+   },
+   "min": 4.2,
+   "talk": {
+    "said": 176,
+    "understood": 0,
+    "answered": 1,
+    "free": 16,
+    "words": {}
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 2,
+    "best": {
+     "no": 0.916,
+     "on": 0.883,
+     "yes": 0.0
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 6,
+    "wins": 3,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 24,
+   "mem": {
+    "day": 1495,
+    "night": 1860,
+    "save": 1862,
+    "peak": 2652
+   },
+   "moments": 357,
+   "night": {
+    "kept": false,
+    "before": 4.017,
+    "after": 4.175
+   },
+   "min": 8.5,
+   "talk": {
+    "said": 170,
+    "understood": 1,
+    "answered": 6,
+    "free": 36,
+    "words": {
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 6,
+    "best": {
+     "no": 0.919,
+     "on": 0.913,
+     "yes": 0.0
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 2,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 25,
+   "mem": {
+    "day": 1862,
+    "night": 2081,
+    "save": 2084,
+    "peak": 2851
+   },
+   "moments": 341,
+   "night": {
+    "kept": true,
+    "before": 4.42,
+    "after": 4.461
+   },
+   "min": 13.1,
+   "talk": {
+    "said": 198,
+    "understood": 0,
+    "answered": 4,
+    "free": 31,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 4,
+    "best": {
+     "no": 0.919,
+     "on": 0.913,
+     "yes": 0.0
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 26,
+   "mem": {
+    "day": 1149,
+    "night": 1558,
+    "save": 1633,
+    "peak": 2317
+   },
+   "moments": 352,
+   "night": {
+    "kept": true,
+    "before": 4.584,
+    "after": 4.559
+   },
+   "min": 4.4,
+   "talk": {
+    "said": 161,
+    "understood": 1,
+    "answered": 2,
+    "free": 38,
+    "words": {
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 0,
+    "best": {
+     "no": 0.005,
+     "yes": 0.0
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 3,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 27,
+   "mem": {
+    "day": 1633,
+    "night": 1970,
+    "save": 1973,
+    "peak": 2685
+   },
+   "moments": 367,
+   "night": {
+    "kept": true,
+    "before": 4.756,
+    "after": 4.536
+   },
+   "min": 9.1,
+   "talk": {
+    "said": 277,
+    "understood": 6,
+    "answered": 8,
+    "free": 40,
+    "words": {
+     "yes": 2,
+     "on": 4
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 3,
+    "best": {
+     "no": 0.005,
+     "yes": 0.563,
+     "on": 0.001
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 28,
+   "mem": {
+    "day": 1973,
+    "night": 2174,
+    "save": 2177,
+    "peak": 2851
+   },
+   "moments": 419,
+   "night": {
+    "kept": false,
+    "before": 4.632,
+    "after": 4.709
+   },
+   "min": 13.3,
+   "talk": {
+    "said": 187,
+    "understood": 0,
+    "answered": 1,
+    "free": 44,
+    "words": {}
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 0,
+    "best": {
+     "no": 0.009,
+     "yes": 0.563,
+     "on": 0.002
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 29,
+   "mem": {
+    "day": 2177,
+    "night": 2748,
+    "test": 2749,
+    "save": 2714,
+    "peak": 3089
+   },
+   "moments": 373,
+   "night": {
+    "kept": true,
+    "before": 4.544,
+    "after": 4.535
+   },
+   "min": 17.2,
+   "talk": {
+    "said": 185,
+    "understood": 2,
+    "answered": 5,
+    "free": 36,
+    "words": {
+     "yes": 2
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 2,
+    "best": {
+     "no": 0.02,
+     "yes": 0.749,
+     "on": 0.002
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 2,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 30,
+   "mem": {
+    "day": 2714,
+    "night": 2669,
+    "save": 2697,
+    "peak": 3465
+   },
+   "moments": 353,
+   "night": {
+    "kept": true,
+    "before": 4.476,
+    "after": 4.198
+   },
+   "min": 29.0,
+   "talk": {
+    "said": 211,
+    "understood": 0,
+    "answered": 0,
+    "free": 36,
+    "words": {}
+   },
+   "echo": {
+    "games": 1,
+    "tries": 3,
+    "praised": 0,
+    "best": {
+     "no": 0.02,
+     "yes": 0.749,
+     "on": 0.002
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 31,
+   "mem": {
+    "day": 2697,
+    "night": 2697,
+    "save": 2700,
+    "peak": 3465
+   },
+   "moments": 377,
+   "night": {
+    "kept": false,
+    "before": 4.319,
+    "after": 4.391
+   },
+   "min": 32.5,
+   "talk": {
+    "said": 69,
+    "understood": 0,
+    "answered": 1,
+    "free": 34,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 0,
+    "best": {
+     "no": 0.02,
+     "yes": 0.749,
+     "on": 0.005
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 32,
+   "mem": {
+    "day": 2700,
+    "night": 2668,
+    "save": 2670,
+    "peak": 3465
+   },
+   "moments": 454,
+   "night": {
+    "kept": true,
+    "before": 4.403,
+    "after": 3.954
+   },
+   "min": 36.1,
+   "talk": {
+    "said": 84,
+    "understood": 1,
+    "answered": 2,
+    "free": 42,
+    "words": {
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 1,
+    "best": {
+     "no": 0.02,
+     "yes": 0.749,
+     "on": 0.019
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 33,
+   "mem": {
+    "day": 2670,
+    "night": 2665,
+    "test": 2665,
+    "save": 2696,
+    "peak": 3465
+   },
+   "moments": 331,
+   "night": {
+    "kept": false,
+    "before": 4.022,
+    "after": 4.385
+   },
+   "min": 39.6,
+   "talk": {
+    "said": 86,
+    "understood": 0,
+    "answered": 0,
+    "free": 30,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 1,
+    "best": {
+     "no": 0.028,
+     "yes": 0.749,
+     "on": 0.019
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 34,
+   "mem": {
+    "day": 1362,
+    "night": 1649,
+    "save": 1732,
+    "peak": 2424
+   },
+   "moments": 390,
+   "night": {
+    "kept": true,
+    "before": 4.356,
+    "after": 4.264
+   },
+   "min": 3.5,
+   "talk": {
+    "said": 134,
+    "understood": 1,
+    "answered": 2,
+    "free": 34,
+    "words": {
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 0,
+    "best": {
+     "on": 0.003
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 3,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 35,
+   "mem": {
+    "day": 1732,
+    "night": 1833,
+    "save": 1838,
+    "peak": 2645
+   },
+   "moments": 390,
+   "night": {
+    "kept": true,
+    "before": 4.348,
+    "after": 4.351
+   },
+   "min": 7.1,
+   "talk": {
+    "said": 92,
+    "understood": 1,
+    "answered": 0,
+    "free": 38,
+    "words": {
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 0,
+    "best": {
+     "on": 0.003,
+     "yes": 0.001
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 36,
+   "mem": {
+    "day": 1838,
+    "night": 2095,
+    "save": 2104,
+    "peak": 2742
+   },
+   "moments": 360,
+   "night": {
+    "kept": true,
+    "before": 4.424,
+    "after": 4.051
+   },
+   "min": 10.8,
+   "talk": {
+    "said": 183,
+    "understood": 0,
+    "answered": 0,
+    "free": 27,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 1,
+    "best": {
+     "on": 0.003,
+     "yes": 0.001,
+     "no": 0.044
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 3,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 37,
+   "mem": {
+    "day": 2104,
+    "night": 2122,
+    "test": 2122,
+    "save": 2137,
+    "peak": 2875
+   },
+   "moments": 333,
+   "night": {
+    "kept": true,
+    "before": 4.289,
+    "after": 4.302
+   },
+   "min": 14.7,
+   "talk": {
+    "said": 247,
+    "understood": 0,
+    "answered": 0,
+    "free": 47,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 0,
+    "best": {
+     "on": 0.008,
+     "yes": 0.001,
+     "no": 0.044
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 2,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 38,
+   "mem": {
+    "day": 1104,
+    "night": 1695,
+    "save": 1779,
+    "peak": 2505
+   },
+   "moments": 345,
+   "night": {
+    "kept": true,
+    "before": 4.072,
+    "after": 4.012
+   },
+   "min": 3.3,
+   "talk": {
+    "said": 105,
+    "understood": 0,
+    "answered": 0,
+    "free": 30,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 3,
+    "best": {
+     "on": 0.016,
+     "no": 0.034
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 4,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 39,
+   "mem": {
+    "day": 1779,
+    "night": 2022,
+    "save": 2030,
+    "peak": 2711
+   },
+   "moments": 380,
+   "night": {
+    "kept": true,
+    "before": 4.061,
+    "after": 3.718
+   },
+   "min": 7.1,
+   "talk": {
+    "said": 165,
+    "understood": 0,
+    "answered": 0,
+    "free": 44,
+    "words": {}
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 1,
+    "best": {
+     "on": 0.016,
+     "no": 0.034,
+     "yes": 0.0
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 40,
+   "mem": {
+    "day": 2031,
+    "night": 1998,
+    "save": 2002,
+    "peak": 2768
+   },
+   "moments": 393,
+   "night": {
+    "kept": true,
+    "before": 3.722,
+    "after": 3.667
+   },
+   "min": 11.0,
+   "talk": {
+    "said": 199,
+    "understood": 0,
+    "answered": 0,
+    "free": 36,
+    "words": {}
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 0,
+    "best": {
+     "on": 0.016,
+     "no": 0.034,
+     "yes": 0.0
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 41,
+   "mem": {
+    "day": 2002,
+    "night": 2040,
+    "test": 2041,
+    "save": 2072,
+    "peak": 2802
+   },
+   "moments": 372,
+   "night": {
+    "kept": true,
+    "before": 3.917,
+    "after": 3.697
+   },
+   "min": 15.5,
+   "talk": {
+    "said": 258,
+    "understood": 0,
+    "answered": 4,
+    "free": 42,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 3,
+    "best": {
+     "on": 0.016,
+     "no": 0.034,
+     "yes": 0.261
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 42,
+   "mem": {
+    "day": 2072,
+    "night": 2210,
+    "save": 2241,
+    "peak": 3076
+   },
+   "moments": 305,
+   "night": {
+    "kept": true,
+    "before": 4.247,
+    "after": 3.815
+   },
+   "min": 27.0,
+   "talk": {
+    "said": 185,
+    "understood": 0,
+    "answered": 0,
+    "free": 34,
+    "words": {}
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 0,
+    "best": {
+     "on": 0.016,
+     "no": 0.034,
+     "yes": 0.261
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 43,
+   "mem": {
+    "day": 2241,
+    "night": 2235,
+    "save": 2246,
+    "peak": 3085
+   },
+   "moments": 367,
+   "night": {
+    "kept": false,
+    "before": 3.864,
+    "after": 3.915
+   },
+   "min": 30.7,
+   "talk": {
+    "said": 68,
+    "understood": 0,
+    "answered": 0,
+    "free": 38,
+    "words": {}
+   },
+   "echo": {
+    "games": 5,
+    "tries": 15,
+    "praised": 2,
+    "best": {
+     "on": 0.016,
+     "no": 0.048,
+     "yes": 0.261
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 44,
+   "mem": {
+    "day": 2246,
+    "night": 2324,
+    "save": 2329,
+    "peak": 3085
+   },
+   "moments": 376,
+   "night": {
+    "kept": true,
+    "before": 3.802,
+    "after": 3.749
+   },
+   "min": 34.6,
+   "talk": {
+    "said": 53,
+    "understood": 0,
+    "answered": 0,
+    "free": 40,
+    "words": {}
+   },
+   "echo": {
+    "games": 2,
+    "tries": 6,
+    "praised": 1,
+    "best": {
+     "on": 0.016,
+     "no": 0.048,
+     "yes": 0.261
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 0,
+    "start_m": 0.0
+   }
+  },
+  {
+   "day": 45,
+   "mem": {
+    "day": 2329,
+    "night": 2433,
+    "test": 2433
+   },
+   "moments": 424,
+   "night": {
+    "kept": false,
+    "before": 3.75,
+    "after": 4.19
+   },
+   "min": 39.3,
+   "talk": {
+    "said": 132,
+    "understood": 1,
+    "answered": 3,
+    "free": 38,
+    "words": {
+     "on": 1
+    }
+   },
+   "echo": {
+    "games": 3,
+    "tries": 9,
+    "praised": 0,
+    "best": {
+     "on": 0.016,
+     "no": 0.048,
+     "yes": 0.261
+    }
+   },
+   "lessonStep": 2,
+   "lessons": {
+    "tries": 6,
+    "wins": 1,
+    "start_m": 0.0
+   }
+  }
+ ],
+ "tests": [
+  {
+   "namesLit": 0.36,
+   "namesDark": 0.133,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.15,
+   "hearWord": 0.133,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.207,
+   "depthTwoEyesCorr": 0.448,
+   "roomLit": 0.667,
+   "roomDark": 0.35,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.282,
+   "roomEyesClosedMoved": 0.283,
+   "nMoved": 60,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.04,
+   "wastedPressesNet": 27.7,
+   "pressRateNet": 0.997,
+   "pressHitNet": 0.003,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 25.7,
+   "pressHitRandom": 0.006,
+   "lightOnSkill": -0.084,
+   "agencyCarried": 0.058,
+   "agencySelf": 0.056,
+   "agencyRight": 0.911,
+   "nCarriedMoves": 195,
+   "nOwnMoves": 19,
+   "sayCarried": 0.726,
+   "sayFree": 0.75,
+   "understood": 0.024,
+   "wordsUnderstood": {
+    "on": 4
+   },
+   "answered": 4,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.09,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 1.0,
+   "imagineLook": 0.909,
+   "expectLookNoImagining": 0.902,
+   "sameAsNow": 0.965,
+   "imagineLookOwnMoves": 0.831,
+   "sameAsNowOwnMoves": 0.986,
+   "thinkSteps_dark": 0.06,
+   "thinkSteps_lit": 0.09,
+   "thinkSteps_held": 0.08,
+   "thinkSteps_free": 0.08,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.19,
+   "lightOnThinkSkill": 0.0,
+   "day": 4
+  },
+  {
+   "namesLit": 0.326,
+   "namesDark": 0.167,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.2,
+   "hearWord": 0.144,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.561,
+   "depthTwoEyesCorr": 0.38,
+   "roomLit": 0.747,
+   "roomDark": 0.375,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.594,
+   "roomEyesClosedMoved": 0.6,
+   "nMoved": 60,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.14,
+   "wastedPressesNet": 26.7,
+   "pressRateNet": 0.936,
+   "pressHitNet": 0.003,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 24.4,
+   "pressHitRandom": 0.007,
+   "lightOnSkill": -0.084,
+   "agencyCarried": 0.212,
+   "agencySelf": 0.348,
+   "agencyRight": 0.944,
+   "nCarriedMoves": 183,
+   "nOwnMoves": 12,
+   "sayCarried": 0.464,
+   "sayFree": 0.4,
+   "understood": 0.051,
+   "wordsUnderstood": {
+    "on": 5
+   },
+   "answered": 4,
+   "askLightNet": 0.125,
+   "askLightRandom": 0.167,
+   "askSayRate": 0.141,
+   "askLightSkill": -0.042,
+   "askLightThink": 0.167,
+   "askSayRateThink": 0.82,
+   "imagineLook": 0.892,
+   "expectLookNoImagining": 0.891,
+   "sameAsNow": 0.964,
+   "imagineLookOwnMoves": 0.877,
+   "sameAsNowOwnMoves": 0.996,
+   "thinkSteps_dark": 0.01,
+   "thinkSteps_lit": 0.03,
+   "thinkSteps_held": 0.02,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.167,
+   "thinkStepsDarkEvening": 0.03,
+   "lightOnThinkSkill": 0.084,
+   "day": 9
+  },
+  {
+   "namesLit": 0.465,
+   "namesDark": 0.133,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.3,
+   "hearWord": 0.167,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.621,
+   "depthTwoEyesCorr": 0.398,
+   "roomLit": 0.72,
+   "roomDark": 0.375,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.724,
+   "roomEyesClosedMoved": 0.55,
+   "nMoved": 60,
+   "lightOnNet": 0.208,
+   "towardSwitchNet_m": -0.4,
+   "wastedPressesNet": 20.1,
+   "pressRateNet": 0.76,
+   "pressHitNet": 0.01,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 19.2,
+   "pressHitRandom": 0.009,
+   "lightOnSkill": 0.041,
+   "agencyCarried": 0.147,
+   "agencySelf": 0.24,
+   "agencyRight": 0.957,
+   "nCarriedMoves": 200,
+   "nOwnMoves": 9,
+   "sayCarried": 0.854,
+   "sayFree": 0.667,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.042,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 1.0,
+   "imagineLook": 0.914,
+   "expectLookNoImagining": 0.911,
+   "sameAsNow": 0.959,
+   "imagineLookOwnMoves": 0.893,
+   "sameAsNowOwnMoves": 0.984,
+   "thinkSteps_dark": 0.01,
+   "thinkSteps_lit": 0.02,
+   "thinkSteps_held": 0.02,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.125,
+   "thinkStepsDarkEvening": 0.05,
+   "lightOnThinkSkill": -0.083,
+   "day": 15
+  },
+  {
+   "namesLit": 0.349,
+   "namesDark": 0.2,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.325,
+   "hearWord": 0.2,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.614,
+   "depthTwoEyesCorr": 0.323,
+   "roomLit": 0.633,
+   "roomDark": 0.375,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.412,
+   "roomEyesClosedMoved": 0.383,
+   "nMoved": 60,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.24,
+   "wastedPressesNet": 24.0,
+   "pressRateNet": 0.865,
+   "pressHitNet": 0.003,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 22.4,
+   "pressHitRandom": 0.007,
+   "lightOnSkill": -0.084,
+   "agencyCarried": 0.217,
+   "agencySelf": 0.435,
+   "agencyRight": 0.848,
+   "nCarriedMoves": 195,
+   "nOwnMoves": 15,
+   "sayCarried": 0.734,
+   "sayFree": 0.812,
+   "understood": 0.012,
+   "wordsUnderstood": {
+    "stop": 2
+   },
+   "answered": 2,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.028,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.903,
+   "imagineLook": 0.895,
+   "expectLookNoImagining": 0.896,
+   "sameAsNow": 0.966,
+   "imagineLookOwnMoves": 0.888,
+   "sameAsNowOwnMoves": 0.999,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.02,
+   "thinkSteps_held": 0.02,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.04,
+   "lightOnThinkSkill": 0.0,
+   "day": 19
+  },
+  {
+   "namesLit": 0.349,
+   "namesDark": 0.25,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.25,
+   "hearWord": 0.178,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.627,
+   "depthTwoEyesCorr": 0.352,
+   "roomLit": 0.733,
+   "roomDark": 0.475,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.576,
+   "roomEyesClosedMoved": 0.417,
+   "nMoved": 60,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.06,
+   "wastedPressesNet": 26.2,
+   "pressRateNet": 0.933,
+   "pressHitNet": 0.003,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 24.3,
+   "pressHitRandom": 0.007,
+   "lightOnSkill": -0.084,
+   "agencyCarried": 0.152,
+   "agencySelf": 0.264,
+   "agencyRight": 0.932,
+   "nCarriedMoves": 179,
+   "nOwnMoves": 13,
+   "sayCarried": 0.59,
+   "sayFree": 0.25,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.021,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 1.0,
+   "imagineLook": 0.916,
+   "expectLookNoImagining": 0.912,
+   "sameAsNow": 0.96,
+   "imagineLookOwnMoves": 0.835,
+   "sameAsNowOwnMoves": 0.939,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.01,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.06,
+   "lightOnThinkSkill": 0.0,
+   "day": 29
+  },
+  {
+   "namesLit": 0.558,
+   "namesDark": 0.217,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.25,
+   "hearWord": 0.211,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.687,
+   "depthTwoEyesCorr": 0.371,
+   "roomLit": 0.787,
+   "roomDark": 0.375,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.547,
+   "roomEyesClosedMoved": 0.483,
+   "nMoved": 60,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.48,
+   "wastedPressesNet": 16.0,
+   "pressRateNet": 0.563,
+   "pressHitNet": 0.005,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 14.3,
+   "pressHitRandom": 0.011,
+   "lightOnSkill": -0.084,
+   "agencyCarried": 0.149,
+   "agencySelf": 0.304,
+   "agencyRight": 0.942,
+   "nCarriedMoves": 227,
+   "nOwnMoves": 14,
+   "sayCarried": 0.302,
+   "sayFree": 0.25,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.674,
+   "imagineLook": 0.914,
+   "expectLookNoImagining": 0.914,
+   "sameAsNow": 0.96,
+   "imagineLookOwnMoves": 0.903,
+   "sameAsNowOwnMoves": 0.996,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.01,
+   "thinkSteps_held": 0.0,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.04,
+   "lightOnThinkSkill": 0.0,
+   "day": 33
+  },
+  {
+   "namesLit": 0.709,
+   "namesDark": 0.2,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.375,
+   "hearWord": 0.2,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.736,
+   "depthTwoEyesCorr": 0.493,
+   "roomLit": 0.8,
+   "roomDark": 0.35,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.682,
+   "roomEyesClosedMoved": 0.533,
+   "nMoved": 60,
+   "lightOnNet": 0.042,
+   "towardSwitchNet_m": -0.26,
+   "wastedPressesNet": 14.7,
+   "pressRateNet": 0.51,
+   "pressHitNet": 0.003,
+   "lightOnRandom": 0.125,
+   "towardSwitchRandom_m": -0.27,
+   "wastedPressesRandom": 13.6,
+   "pressHitRandom": 0.009,
+   "lightOnSkill": -0.083,
+   "agencyCarried": 0.116,
+   "agencySelf": 0.219,
+   "agencyRight": 0.945,
+   "nCarriedMoves": 188,
+   "nOwnMoves": 11,
+   "sayCarried": 0.318,
+   "sayFree": 0.05,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.007,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.014,
+   "imagineLook": 0.917,
+   "expectLookNoImagining": 0.912,
+   "sameAsNow": 0.959,
+   "imagineLookOwnMoves": 0.906,
+   "sameAsNowOwnMoves": 0.994,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.02,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.06,
+   "lightOnThinkSkill": 0.041,
+   "day": 37
+  },
+  {
+   "namesLit": 0.558,
+   "namesDark": 0.2,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.375,
+   "hearWord": 0.133,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.738,
+   "depthTwoEyesCorr": 0.316,
+   "roomLit": 0.78,
+   "roomDark": 0.375,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.641,
+   "roomEyesClosedMoved": 0.667,
+   "nMoved": 60,
+   "lightOnNet": 0.042,
+   "towardSwitchNet_m": -0.26,
+   "wastedPressesNet": 22.4,
+   "pressRateNet": 0.779,
+   "pressHitNet": 0.002,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 19.6,
+   "pressHitRandom": 0.008,
+   "lightOnSkill": -0.125,
+   "agencyCarried": 0.116,
+   "agencySelf": 0.117,
+   "agencyRight": 0.955,
+   "nCarriedMoves": 193,
+   "nOwnMoves": 9,
+   "sayCarried": 0.553,
+   "sayFree": 0.5,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.028,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.257,
+   "imagineLook": 0.917,
+   "expectLookNoImagining": 0.915,
+   "sameAsNow": 0.963,
+   "imagineLookOwnMoves": 0.918,
+   "sameAsNowOwnMoves": 0.976,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.01,
+   "thinkSteps_held": 0.0,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.042,
+   "thinkStepsDarkEvening": 0.05,
+   "lightOnThinkSkill": 0.0,
+   "day": 41
+  },
+  {
+   "namesLit": 0.581,
+   "namesDark": 0.267,
+   "nDark": 60,
+   "namesChance": 0.125,
+   "thingFromSound": 0.4,
+   "hearWord": 0.144,
+   "hearWordChance": 0.111,
+   "depthOneEyeCorr": 0.755,
+   "depthTwoEyesCorr": 0.359,
+   "roomLit": 0.813,
+   "roomDark": 0.45,
+   "roomChance": 0.353,
+   "roomEyesClosed": 0.612,
+   "roomEyesClosedMoved": 0.517,
+   "nMoved": 60,
+   "lightOnNet": 0.083,
+   "towardSwitchNet_m": -0.35,
+   "wastedPressesNet": 24.4,
+   "pressRateNet": 0.884,
+   "pressHitNet": 0.003,
+   "lightOnRandom": 0.167,
+   "towardSwitchRandom_m": -0.44,
+   "wastedPressesRandom": 23.0,
+   "pressHitRandom": 0.007,
+   "lightOnSkill": -0.084,
+   "agencyCarried": 0.104,
+   "agencySelf": 0.11,
+   "agencyRight": 0.945,
+   "nCarriedMoves": 190,
+   "nOwnMoves": 11,
+   "sayCarried": 0.314,
+   "sayFree": 0.438,
+   "understood": 0.0,
+   "wordsUnderstood": {},
+   "answered": 0,
+   "askLightNet": 0.0,
+   "askLightRandom": 0.0,
+   "askSayRate": 0.021,
+   "askLightSkill": 0.0,
+   "askLightThink": 0.0,
+   "askSayRateThink": 0.208,
+   "imagineLook": 0.905,
+   "expectLookNoImagining": 0.902,
+   "sameAsNow": 0.958,
+   "imagineLookOwnMoves": 0.877,
+   "sameAsNowOwnMoves": 0.994,
+   "thinkSteps_dark": 0.0,
+   "thinkSteps_lit": 0.01,
+   "thinkSteps_held": 0.01,
+   "thinkSteps_free": 0.0,
+   "lightOnThink": 0.083,
+   "thinkStepsDarkEvening": 0.05,
+   "lightOnThinkSkill": 0.0,
+   "day": 45
+  }
+ ],
+ "lab": {
+  "until_age": 80,
+  "lessons": 6,
+  "lesson_steps": true,
+  "press_cost": 0.5,
+  "echo": 4,
+  "practice": 1,
+  "linger": 0,
+  "test_every": 4,
+  "night_steps": 12
+ },
+ "mastery": {
+  "open": false,
+  "mastered": 5,
+  "of": 15,
+  "stuck": [
+   "namesDark",
+   "hearWord",
+   "roomDark",
+   "lightSwitch",
+   "mineVsCarried",
+   "understood",
+   "askLight",
+   "imagine",
+   "thinkSwitch"
+  ],
+  "day": 45,
+  "toddler": {
+   "open": false,
+   "core": [
+    "namesLit",
+    "roomLit",
+    "roomBlind"
+   ],
+   "coreOf": 7,
+   "coreMissing": [
+    "namesDark",
+    "roomDark",
+    "depth",
+    "lightSwitch"
+   ],
+   "rising": [
+    "thingSound",
+    "mine"
+   ],
+   "notRising": [
+    "hearWord",
+    "mineVsCarried",
+    "understood",
+    "askLight",
+    "imagine",
+    "thinkSwitch"
+   ],
+   "overdue": true
+  }
+ }
+}

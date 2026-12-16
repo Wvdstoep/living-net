@@ -1,0 +1,41 @@
+{
+ "kitchen_train": [
+  "blinds",
+  "glasshouse_interior"
+ ],
+ "kitchen_test": [
+  "kiara_interior"
+ ],
+ "living_train": [
+  "lythwood_lounge",
+  "wooden_lounge",
+  "anniversary_lounge",
+  "old_room",
+  "fireplace"
+ ],
+ "living_test": [
+  "reading_room",
+  "combination_room"
+ ],
+ "bedroom_train": [
+  "hotel_room",
+  "lythwood_room",
+  "cabin"
+ ],
+ "bedroom_test": [
+  "relax_inn_seaview_suite"
+ ],
+ "bathroom_train": [
+  "bathroom",
+  "en_suite"
+ ],
+ "bathroom_test": [
+  "modern_bathroom"
+ ],
+ "playroom_train": [
+  "empty_play_room"
+ ],
+ "playroom_test": [
+  "empty_play_room"
+ ]
+}
