@@ -1,6 +1,6 @@
 # One network that lives: ten lives of a sound-only agent raised by a simulated family
 
-Technical report, draft 1 (16 December 2026). Working name of the project: living-net. Author: the project owner (lab notes and code written with Claude, Anthropic's model, as the engineer; every design decision and every life's start and stop were the owner's).
+Technical report, draft 1 (16 December 2026). Working name of the project: living-net. Author: Wesley van der Stoep. Lab notes and code were written with Claude, Anthropic's model, as the engineer; every design decision and every life's start and stop were the author's.
 
 ## Abstract
 

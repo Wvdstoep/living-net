@@ -82,7 +82,23 @@ One birth per life (n = 1); lives differ in more than one thing; batteries of 6 
 
 ## Licence and citation
 
-Code: MIT. Notes, report, tables and run data: CC BY 4.0. Seed assets: built from public datasets under their own licences (`datasets/fetch.py`). See `LICENSE` and `CITATION.cff`.
+Author: Wesley van der Stoep. Code: MIT. Notes, report, tables and run data: CC BY 4.0, which means any reuse must credit the author. Seed assets: built from public datasets under their own licences (`datasets/fetch.py`). See `LICENSE` and `CITATION.cff`.
+
+Please cite:
+
+> Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. https://github.com/Wvdstoep/living-net
+
+```bibtex
+@techreport{vanderstoep2026livingnet,
+  author      = {van der Stoep, Wesley},
+  title       = {One network that lives: ten lives of a sound-only agent raised by a simulated family},
+  institution = {living-net},
+  type        = {Technical report, draft 1},
+  year        = {2026},
+  month       = dec,
+  url         = {https://github.com/Wvdstoep/living-net}
+}
+```
 
 ## Rules the project keeps
 

@@ -1,10 +1,10 @@
 # arXiv submission package (prepared 16 Dec 2026)
 
-Fill the author line from PUBLISH.md step 1 before submitting. Everything else is ready to paste.
+Fill the affiliation and ORCID before submitting. Everything else is ready to paste.
 
 **Title:** One network that lives: ten lives of a sound-only agent raised by a simulated family
 
-**Authors:** <name> (<affiliation or "independent researcher">), ORCID <id>
+**Authors:** Wesley van der Stoep (<affiliation or "independent researcher">), ORCID <id once registered>
 
 **Primary category:** cs.AI (Artificial Intelligence). **Cross-lists:** cs.RO (Robotics), cs.NE (Neural and Evolutionary Computing).
 

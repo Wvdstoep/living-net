@@ -1,9 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this code, data or notebook, please cite it."
+message: "If you use this code, data or notebook, please cite it as below."
 title: "living-net: one network that lives, ten lives of a sound-only agent raised by a simulated family"
 version: "2026-12-16"
 date-released: "2026-12-16"
 authors:
-  - name: "the living-net project owner (see the repository)"
+  - given-names: "Wesley"
+    name-particle: "van der"
+    family-names: "Stoep"
 repository-code: "https://github.com/Wvdstoep/living-net"
 license: MIT
+preferred-citation:
+  type: report
+  title: "One network that lives: ten lives of a sound-only agent raised by a simulated family"
+  authors:
+    - given-names: "Wesley"
+      name-particle: "van der"
+      family-names: "Stoep"
+  year: 2026
+  month: 12
+  notes: "Technical report, draft 1"
+  url: "https://github.com/Wvdstoep/living-net"
