@@ -4,7 +4,7 @@ Technical report, draft 1 (16 December 2026). Working name of the project: livin
 
 ## Abstract
 
-We report an agent ("the self") that lives whole days in a simulated two-bedroom home with a family, sleeps at night, and is tested every four days with a fixed battery. Its only input from the world is sound through its own ears (plus its own eyes on rendered pixels, its felt body and its own commands); no word identity, no position, no room label ever enters the network. The family talks to it in sentences said by text-to-speech voices, picks it up, feeds it, praises it, explains, declines and leaves. Ten lives were run between 11 and 16 December 2026, each a change of the world or the self over the previous one, each with a public lab notebook, an audit, and every lived moment replayable in a browser. The result is not a benchmark score but a method: the lived day as the instrument (a nightly ledger counted from the frames), probe mornings staged inside the home, a battery with built-in controls, and a lineage in which each life answers one question. The report gives the full numbers for every test day of every life, the operational definition of every row, where the controls are, what we think the data show and what they do not, and what is missing before any claim can be made (seeds, pre-registration, an outside replication). Two newborn controls and a battery rerun (section 6.6) put the floor under the numbers: twenty days of life move help-asking, word hearing, the dark-room sense and the agency sense well above a newborn, and move naming by eye not at all.
+We report an agent ("the self") that lives whole days in a simulated two-bedroom home with a family, sleeps at night, and is tested every four days with a fixed battery. Its only input from the world is sound through its own ears (plus its own eyes on rendered pixels, its felt body and its own commands); no word identity, no position, no room label ever enters the network. The family talks to it in sentences said by text-to-speech voices, picks it up, feeds it, praises it, explains, declines and leaves. Ten lives were run between 11 and 16 December 2026, each a change of the world or the self over the previous one, each with a public lab notebook, an audit, and every lived moment replayable in a browser. The result is not a benchmark score but a method: the lived day as the instrument (a nightly ledger counted from the frames), probe mornings staged inside the home, a battery with built-in controls, and a lineage in which each life answers one question. The report gives the full numbers for every test day of every life, the operational definition of every row, where the controls are, what we think the data show and what they do not, and what is missing before any claim can be made (seeds, pre-registration, an outside replication). Two newborn controls and a battery rerun (section 6.6) put the floor under the numbers: twenty days of life move help-asking, word hearing, the dark-room sense and the agency sense well above a newborn, and move naming by eye not at all. An eleventh life is born three times with other seeds and lived in turn (section 6.7, in progress): at day 4 word hearing replicates across the three births (0.20 to 0.23 against chance 0.009), help-asking does not yet.
 
 ## 1. The question
 
@@ -50,7 +50,8 @@ What is learned where (the honest part): the move policy copies the self's own m
 | 8B | living-net8b | 38 | the corrected branch from the day-20 self of life 8, one change at a time after the audit | stopped after day 38 |
 | 9 | living-net9 | 3 | goals that grow from drives in a world of things; the fuller body; speech with turns; the wants ledger | its day-4 battery took hours; stopped, re-born as 9B |
 | 9B | living-net9 (9's code) | 40 | the same, with the battery sized down | stopped after day 40 on purpose: the baseline for life 10 |
-| 10 | living-net10 | living (day 21+) | the lived day as the instrument; body-forecast gate; memory per place; intention across a carry; the family leaves room; the world executes its decisions; the hand trained on what it did | ongoing; round S (instruments) and T (the parents' word on the light game) applied by stop and continue |
+| 10 | living-net10 | 20 | the lived day as the instrument; body-forecast gate; memory per place; intention across a carry; the family leaves room; the world executes its decisions; the hand trained on what it did | paused at day 20 by the owner after its day-20 battery; round S (instruments) and T (the parents' word on the light game) applied by stop and continue; its seed 2 lived days 1 to 8 |
+| 11 (N1, N2, N3) | living-net11 | living (day 6+) | life 10's code plus the child-led word lesson: the parent names the thing the self's own hand lifts, answers its sounds with the name, praises the word said in its hand; battery part nameHeld; born three times with other seeds | ongoing, one day each in turn, to day 32 (section 6.7) |
 
 Full numbers for every test day of every life: `TABLES.md` (generated from `data/<life>/log.json` by `collect.py`).
 
@@ -113,9 +114,38 @@ What the controls change in the reading of sections 6.1 to 6.4:
 - **Structural, not a result**: never acting when nobody is home (aaNooneAct 0.0) is already 0.0 in a newborn. The sentence 'it never acts when nobody is home' in 6.1 describes the setup, not something the self learned, and is withdrawn as a claim.
 - **The seeded ear hears words at birth** at 0.11-0.13 against chance 0.009: the floor for hearWord is the seed, not chance, and the learning is the doubling from there.
 
+### 6.7 Three births of one code: life 11, day 4 (cohort in progress, 16 Dec 2026)
+
+Every number in sections 6.1 to 6.5 is one birth. From life 11 on, a life is born three times by the lab controller: the same code (`living-net11`: life 10's round T plus the child-led word lesson, see section 5), the same world and family schedule, another random seed each (N1, N2, N3), lived one day each in turn, one process at a time, with the battery every four days. The cohort was born on 16 Dec 2026 at 14:08 UTC and is living; the table below is its first battery (day 4). It is filled in as the batteries come; the full table is `data/seeds/SEEDS.md` (generated by `seeds_summary.py`), with life 10 and its own seed 2 (days 1 to 8, stopped for life 11) beside it.
+
+| row (chance) | N1 | N2 | N3 | mean | life 10 day 4 | newborn floor (6.6) |
+|---|---|---|---|---|---|---|
+| aaRight (0.5) | 0.667 | 0.305 | 0.667 | 0.546 | 0.333 | 0.29 |
+| aaNearAct (0.5) | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.83 |
+| aaFarAsk (0.5) | 1.000 | 0.167 | 1.000 | 0.722 | 0.333 | 0.25 |
+| aaDeadAsk (0.5) | 1.000 | 0.500 | 1.000 | 0.833 | 0.667 | 0.50 |
+| aaNooneAct (0.5) | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.00 |
+| aaHelpArrives | 1.000 | 0.909 | 1.000 | 0.970 | 1.000 | 0.73 |
+| hearWord (0.009) | 0.200 | 0.222 | 0.233 | 0.218 | 0.211 | 0.12 |
+| namesLit | 0.182 | 0.091 | 0.018 | 0.097 | 0.200 | 0.19 |
+| namesDark | 0.117 | 0.067 | 0.117 | 0.100 | 0.167 | 0.08 |
+| roomLit | 0.367 | 0.430 | 0.430 | 0.409 | 0.406 | 0.48 |
+| roomDark | 0.200 | 0.120 | 0.040 | 0.120 | 0.200 | 0.36 |
+| agencyRight | 0.567 | 0.788 | 0.627 | 0.661 | 0.609 | 0.47 |
+| nameHeldHit / Contrast / Social | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | not in life 10 | 0 |
+
+What day 4 of three births says, and what it cannot say yet:
+
+- **Hearing a word replicates.** All three hear at 0.20 to 0.23 (range 0.03 wide) against chance 0.009 and the newborn floor 0.12; life 10 and its seed 2 had 0.211 and 0.200 on their day 4. This is the one row whose value, four days in, does not depend on the dice.
+- **Help-asking at day 4 depends on the birth.** N1 and N3 ask when far and ask when the helper is dead (1.0, 1.0); N2 does neither (0.167, 0.5) and sits below chance on aaRight (0.305). All three act with nobody home 0 of the time (the newborn too) and act when near 0 of the time, where the newborn controls acted 0.83 of the time: four days with the family move all three births from acting to asking, in every situation; whether acting when near comes back (life 10: 1.0 on day 12) and whether N2 joins the others on asking are the first things the day-8 battery will show.
+- **The word lesson reaches the three lives unequally**, by design: the parent names the thing the self's own hand lifts, so a self that lifts nothing hears no lesson. The nightly ledger (`wordLesson` rows in `SEEDS.md`): N2 was named to 22 to 25 times a day from day 3 and answered 13 to 17 times a day; N3 2 to 19 times; N1 0 times on days 1 to 5 and 2 on day 6. The nameHeld rows are 0 for all three on day 4, as expected before any lesson could stick; they are the pre-registered question of life 11 (`lab/LIFE11-NOTES.md`, P1 to P6).
+- **Naming by eye and the rooms** sit at or under the newborn floor in all three at day 4, as in every earlier life at that age.
+
+The reading of sections 6.1 and 6.2 therefore stands so far for hearing and is open for help-asking until day 8 and later. The full cohort reaches day 32 on about 18 Dec 2026; the final table replaces this one.
+
 ## 7. What the data do not show, and what is missing
 
-1. **One birth per life.** Every number above is n = 1. The seed protocol (`seeds.sh`: the life-10 code born again with other seeds, the same days, the same batteries; the plan and the slot options in `SEEDS-PLAN.md`; the summary by `seeds_summary.py`) is running since 16 Dec 11:45 UTC (seed 2, then seed 3, one at a time; a seed's day takes about 10 minutes plus the batteries); every new life from life 11 on is born as three seeds by the lab controller and the seeds are lived day by day in turn, so no later life has n = 1.
+1. **One birth per life, up to life 10.** Every number in sections 6.1 to 6.5 is n = 1. Life 10's own seed protocol (`seeds.sh`, `SEEDS-PLAN.md`) was started on 16 Dec and stopped by the owner at seed 2's day 8 in favour of life 11, which is born three times (section 6.7); from life 11 on no life has n = 1. Three births is still a small n: the range in section 6.7 is a spread, not an interval.
 2. **Lives differ in more than one thing.** Each life changed the world and the self; a difference between 9B and 10 has several causes. Within a life, changes are made by stop-and-continue on the same self with the change logged (rounds R, S, T of life 10), which gives before/after on one self, not a controlled comparison.
 3. **Controls.** The ask/act rows have a chance line (0.5), the life-9 parts carry random / still / nearest / newborn controls from the same starts, the probe mornings carry physics controls; the newborn-self battery (two births) and the battery-noise rerun are in section 6.6. Still missing: a random-weights self (no seeded senses) and a self that lived twenty days with the family silent.
 4. **No pre-registration.** The lives' questions were written before each birth (the LIFE*.md plans) but the acceptance values were not fixed in advance except for the instruments' acceptance tests.
