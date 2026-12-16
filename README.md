@@ -42,16 +42,21 @@ controller (`lab/controller.py`); the viewer's Seeds page shows them side by sid
 
 ## Life 12: a naked birth that learns to speak from its parents (prepared, not born)
 
-Life 12 is life 11's code plus four patches (`lab/patches/w2_organ_patch.py`, `w3_mouth_patch.py`, `w4_parent_patch.py`, `s1_words_patch.py`):
+Life 12 is life 11's code plus four patches (`lab/patches/w2_organ_patch.py`, `w3_mouth_patch.py`, `w4_parent_patch.py`, `s2_openvocab_patch.py`):
 a **language organ** inside the self (`living-net12/livingnet/language12.py`: a small causal transformer on the words it hears and says, trained
 at night from its own diary only; heads for the next word a person will say and for what to say now), a **mouth that says a chosen word**
-(`livingnet/mouth.py`: a word embedding into the voice; at night it learns every word with recordings), a **speaking parent**
+(`livingnet/mouth.py`: a word embedding into the voice; at night it learns every word it has recordings of), a **speaking parent**
 (`school/parent12.py`: names what it looks at or holds, explains, asks "where is the X?" and answers, answers the baby's sounds, reads tiny
 stories; `--parent template` builds the sentences from the scene, `--parent llm` lets a language model outside the self write them from the
-same scene, with its key in a file outside the repository), **404 words** (`school/words12.py`, recordings by many voices from
-`lab/build_words12.py`) and a battery part `organ` (`school/tests12.py`). Nothing is pre-trained on text: a naked birth, every word enters through
-the parents' speech and its body. `living-net12/` holds only the files that differ from `living-net11/`. Decisions: `lab/LIFE12-PLAN.md`;
-pre-registration: `lab/LIFE12-NOTES.md`. Tests: `living-net12/tests/test_organ12.py`, `test_mouth12.py`, `test_parent12.py`, `test_tests12.py`.
+same scene, with its key in a file outside the repository), an **open vocabulary** (`school/vocab12.py`, flag `--open_vocab`: the word table
+grows with every new word a parent says, up to 4096 slots; the self keeps a bank of one-second clips of the words it heard, the ear is retrained
+on those clips at night, so any word the parent uses can be heard and said later; no fixed word list) and a battery part `organ`
+(`school/tests12.py`). Nothing is pre-trained on text: a naked birth, every word enters through the parents' speech and its body. `living-net12/`
+holds only the files that differ from `living-net11/`. Decisions: `lab/LIFE12-PLAN.md`; pre-registration: `lab/LIFE12-NOTES.md`.
+Tests: `living-net12/tests/test_organ12.py`, `test_mouth12.py`, `test_parent12.py`, `test_vocab12.py`, `test_tests12.py`.
+
+Weights of the selves (too large for GitHub) are published on Hugging Face as `Pietje/living-net`; `lab/hf/` holds the model card and loader,
+`lab/hf_upload.py` the uploader (plain HTTP, no git-lfs needed).
 
 ## How a life is run
 

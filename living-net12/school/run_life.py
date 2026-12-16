@@ -23,7 +23,7 @@ def body_of(m):
 
 def feed(net, m, gemini, eyes_closed=False, sound=None, **kw):
     """one moment into the network; sound: what its ears got if not the home's mix (its own voice heard back); kw: own=, speech="""
-    vs = [voice([WID[w]], who=who, loud=1.0 if who == 0 else 0.3) for w, who in m['words']]
+    vs = [voice([i], who=who, loud=1.0 if who == 0 else 0.3) for w, who in m['words'] for i in [WID.id(w) if hasattr(WID, 'id') else WID[w]] if i is not None]   # (life 12 S2) a new word gets its id here, the first time
     sound = m['ears'] if sound is None else sound
     ck_ = m.get('check') or {}
     if 'x' in ck_ and 'y' in ck_: kw.setdefault('pos_label', (float(ck_['x']), float(ck_['y'])))   # (life 10 R2) the true place as the night's teacher for its own place guess (never an input)
@@ -453,6 +453,8 @@ def listener(real='train', world='baby', family=False):
     """the person's ears (built once per world): real spoken words of the training speakers (with the family: every word it may hear)"""
     if (real, world, family) not in LISTENER:
         from school.listener import Listener
+        import school.homelife as HL
+        if getattr(HL, 'OPEN_VOCAB', False): from school.vocab12 import Listener12 as Listener   # (life 12 S2) the ear that grows with the parents' clips
         L = life_class(world)(0, 'phone', real=real, family=family); LISTENER[(real, world, family)] = Listener(L.spoken)
     return LISTENER[(real, world, family)]
 
@@ -491,7 +493,6 @@ def world_words(world, family=False):
         if world == 'baby9':
             from school.things9 import NEW_WORDS; base += [w for w in NEW_WORDS if w not in base]   # (life 9 step 2)
             from school.speech9 import NEW_WORDS as S9; base += [w for w in S9 if w not in base]   # (life 9 step 3)
-            from school.words12 import words12; base += words12(base)                              # (life 12 S1) the first two years' words
         return base
     from school.world import WORLDS; return WORLDS.get(world, BABY).WORDS
 
@@ -612,6 +613,7 @@ def think_tests(net, gemini, profile, seed):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--days', type=int, default=30); ap.add_argument('--profile', default='gemini'); ap.add_argument('--out', required=True)
+    ap.add_argument('--open_vocab', action='store_true', help='(life 12 S2) no fixed word list: every word a parent says gets an id the first time, up to 4096 slots the self is born with; clips of the parents\' words teach the family ear and its mouth')
     ap.add_argument('--parent', default='off', choices=['off', 'template', 'llm'], help='(life 12 W4) the speaking parent: sentences from the scene (template) or from a language model outside the self (llm; key at /app/local/secrets/anthropic.key)')
     ap.add_argument('--seed', type=int, default=1); ap.add_argument('--steps', type=int, default=25); ap.add_argument('--test_every', type=int, default=10); ap.add_argument('--real', action='store_true'); ap.add_argument('--ir_width', type=int, default=192)
     ap.add_argument('--init_self', help='go on living as this self (one file); never start over'); ap.add_argument('--init_eye', help='seeded eye.pt'); ap.add_argument('--init_ear', help='seeded ear.pt')
@@ -627,12 +629,14 @@ if __name__ == '__main__':
     ap.add_argument('--lean_battery', type=int, default=1, help='(life 10 step C) 1: no free hour, choice hour or interruption in the battery (the ledger and the probes measure those in the lived days)')
     ap.add_argument('--probes', type=int, default=1, help='(life 10 step B) 1: the probe mornings in the home (school/probes10), 0: off')
     ap.add_argument('--lr', type=float, default=2e-3, help='night learning rate (2026-12-12: a big self, H 512, wants ~6e-4: at 2e-3 its nights overshoot once near the floor)'); ap.add_argument('--window', type=int, default=3); ap.add_argument('--burn', type=int, default=0); ap.add_argument('--blind', type=float, default=0.0, help='eyes-closed stretches at night (path integration)'); ap.add_argument('--save_every', type=int, default=0, help='save the self every N days too (a crash loses less)'); ap.add_argument('--think', action='store_true', help='imagination, worth, pondering, planning, inner speech (livingnet/think.py)'); ap.add_argument('--think_seed', type=int, default=0, help='extra practice steps on its own diary when thinking is new'); ap.add_argument('--voice2', action='store_true', help='the finer mouth with its own learned decoder'); ap.add_argument('--voice_seed', help='seeded decoder (seed_voice.py)'); ap.add_argument('--talk', action='store_true', help='efference copy, whose movement, say gate, listener'); ap.add_argument('--mouth', action='store_true', help='its own sound output'); ap.add_argument('--lessons', type=int, default=0, help='switch lessons each evening (homelife.switch_lesson)'); ap.add_argument('--until_age', type=int, default=0, help='live until this age in days (instead of --days more): a stage that picks up again after a restart'); ap.add_argument('--until_mastered', action='store_true', help='end this stage early once the mastery gate opens (school/mastery.py); --days is then the most'); ap.add_argument('--until_toddler', action='store_true', help='end the baby stage once the two-part toddler rule opens (mastery.py --toddler)'); ap.add_argument('--press_cost', type=float, default=0.0, help='(C) its own press that brought no light is learned as do-not-press-here'); ap.add_argument('--t7_trials', type=int, default=6, help='(life 7A step 6) trials per locked test in world baby7'); ap.add_argument('--bump_cost', type=float, default=0.3, help='(7C.2: was 0.5) (life 7A) its own forward move into a wall is learned as not-forward-here'); ap.add_argument('--echo', type=int, default=0, help='(D-F) echo games a day with its first words (on, yes, no), the kind listener, and nightly practice on real recordings'); ap.add_argument('--lesson_steps', action='store_true', help='(A) switch lessons in steps: press at the switch, turn then press, then further away'); ap.add_argument('--lenient', type=float, default=0.15, help='with --echo: an almost-word this much MORE like the word than any other (listener.closeness) counts as the word (first words only)'); ap.add_argument('--world', default='baby', choices=['baby', 'toddler', 'baby7', 'baby9'], help='which home it lives in (school/world.py); a bigger world adds words, the old ones keep their ids'); ap.add_argument('--no_live', action='store_true', help='do not show its days live in the viewer (school/liveview.py)'); ap.add_argument('--control', default=None, help='the lab panel file (school/labcontrol.py); default: the viewer lab settings'); ap.add_argument('--family', action='store_true', help='the talking family (school/family.py): sentences in many voices, subtitles that fade'); ap.add_argument('--big', action='store_true', help='(2026-12-12) a new self born at the grown size (core 512, wide ear)'); ap.add_argument('--ladder', action='store_true', help='(2026-12-12) the switch in 5 stages, the way a child develops it (homelife.ladder_lesson)'); a = ap.parse_args()
+    if a.open_vocab: import school.homelife as HL; HL.OPEN_VOCAB = True; WID.open = True   # (life 12 S2) before any home or ear is built
     os.makedirs(a.out, exist_ok=True); IRW = a.ir_width; torch.manual_seed(a.seed); torch.set_num_threads(int(os.environ.get('THREADS', '1'))); gemini = a.profile == 'gemini'
     acu = None
     if a.init_self:                                                     # the same self goes on: no restart from zero
-        net = LivingNet5.load_self(a.init_self, steps=a.steps, batch=16, seed=a.seed, lr=a.lr, V=len(world_words(a.world, a.family)), **({'mouth': 2} if a.voice2 else {}), **({'think': True} if a.think else {}))
+        net = LivingNet5.load_self(a.init_self, steps=a.steps, batch=16, seed=a.seed, lr=a.lr, V=(WID.V_MAX if a.open_vocab else len(world_words(a.world, a.family))), **({'mouth': 2} if a.voice2 else {}), **({'think': True} if a.think else {}))
         for g in net.opt.param_groups: g['lr'] = a.lr                         # (2026-12-12) the saved optimizer remembers the old rate; the asked one wins
-        assert net.V == len(world_words(a.world, a.family)), f'self knows {net.V} words, the {a.world} home has {len(world_words(a.world, a.family))}'
+        if a.open_vocab and getattr(net, 'words', None): WID.restore(net.words)   # (life 12 S2) the words it had heard, their ids
+        assert net.V >= len(WID) and (a.open_vocab or net.V == len(world_words(a.world, a.family))), f'self knows {net.V} words, the {a.world} home has {len(world_words(a.world, a.family))}'
         if getattr(net, 'words_grown', (0, 0))[0] != net.V: print('words grown', net.words_grown, flush=True)
     else:
         eye = Eye(); ear = Ear()
@@ -643,11 +647,14 @@ if __name__ == '__main__':
         if a.init_ear: ear.load_state_dict(torch.load(a.init_ear, weights_only=False))
         if a.big:                                                       # (2026-12-12) born at the grown size: core 512, a second wider ear beside the seeded one
             from livingnet.ear import WideEar; ear = WideEar(ear, Ear(d=128, w=96, ch=256))
-        net = LivingNet5(len(world_words(a.world, a.family)), eyes=eye, ears=ear, stereo=StereoDepth(max_disp=24, step=1) if gemini else None, steps=a.steps, batch=16, window=a.window, burn=a.burn, blind=a.blind, mouth=2 if a.voice2 else (a.mouth or a.talk), talk=a.talk, think=a.think, seed=a.seed, lr=a.lr, **({'H': 512, 'ear_dim': 128} if a.big else {}))
+        net = LivingNet5(WID.V_MAX if a.open_vocab else len(world_words(a.world, a.family)), eyes=eye, ears=ear, stereo=StereoDepth(max_disp=24, step=1) if gemini else None, steps=a.steps, batch=16, window=a.window, burn=a.burn, blind=a.blind, mouth=2 if a.voice2 else (a.mouth or a.talk), talk=a.talk, think=a.think, seed=a.seed, lr=a.lr, **({'H': 512, 'ear_dim': 128} if a.big else {}))
+    if a.open_vocab:
+        from school.vocab12 import Clips; net.clips = Clips.load(os.path.join(a.out, 'clips.npz')); net.words = WID.words
+        print(f'OPEN VOCABULARY: {len(WID)} words known ({WID.added} heard in its life), {net.V} slots; clips {net.clips.stats()} (life 12 S2)', flush=True)
     if a.sound_only: net.word_in = False; print('SOUND ONLY: the family words reach it as sound through its ears only (no word id, no speaker tag, no held word id at the input); word ids are night targets only', flush=True)
     elif not getattr(net, 'word_in', True): print('SOUND ONLY (kept from the self it goes on from)', flush=True)
     if a.world == 'baby9':
-        from livingnet.language12 import organ_on; org = organ_on(net, {w: i for i, w in enumerate(world_words(a.world, a.family))}); print(f'LANGUAGE ORGAN: {org.n_params():,} parameters on its own ears (life 12 W2)', flush=True)
+        from livingnet.language12 import organ_on; org = organ_on(net, WID); print(f'LANGUAGE ORGAN: {org.n_params():,} parameters on its own ears (life 12 W2)', flush=True)
     if a.world == 'baby9' and not getattr(net, 'lang_on', False): net.lang_on = True; print('LANGUAGE READOUT: a detached next-word readout on the frozen state learns at night and is scored against baselines (livingnet/language9.py); nothing enters the self', flush=True)   # (life 9 step 8)
     d = net.diary                                                       # older diary pages: whose movement was it? (as its agency sense judges: command ~ felt)
     if d.get('own') and not any(x is not None for x in d.get('selfdrive', [])):
@@ -665,6 +672,7 @@ if __name__ == '__main__':
     if a.acuity and net.acuity is None: net.acuity = acu or Acuity(level=Acuity.LEVELS.index(net.eyes.size) if net.eyes.size in Acuity.LEVELS else 0, window=150, min_steps=300, top=64)
     import school.homelife as HL; HL.PHOTOS = a.photos                     # (life 8) every home of this run, the tests' too, dresses its rooms the same way
     home = life_class(a.world)(a.seed + net.age_days, a.profile, real='train' if a.real else None, ir_width=a.ir_width, practice=a.practice, talk=net.talk, lessons=a.lessons, family=a.family)
+    if a.open_vocab: home.clips = net.clips                                   # (life 12 S2) the day's words go into the self's own bank
     if a.parent != 'off' and getattr(home, 'sp9', None) is not None:          # (life 12 W4) the speaking parent
         from school.parent12 import Parent12; home.p12 = Parent12(home, mode=a.parent, seed=a.seed + net.age_days); print(f'PARENT: {home.p12.mode} ({home.p12.st["lastErr"] or "ok"}), {len(home.p12.vocab)} words', flush=True)
     from school.probes10 import Probes, summary as probes_summary; home.pb = Probes(a.seed, on=bool(a.probes))   # (life 10 step B)
@@ -764,7 +772,11 @@ if __name__ == '__main__':
         else:
             for m in home.live_day(): tk1 = feed(net, m, gemini); live('frame', m, tk1, act=None, L=home); n += 1
         from livingnet.diskdiary import rss_mb; mem = {'day': rss_mb()[0]}          # its memory (MB) after each part of the day: the growth is measured
-        live('sleeping'); json.dump({'stage': 'night', 'day': day, 'at': time.time()}, open(os.path.join(a.out, 'stage.json'), 'w')); nb = net.bank_today() if hasattr(net, 'bank_today') else 0; torch.save(net.word_bank, os.path.join(a.out, 'wordbank.pt')); st = net.sleep(); st['bankNew'] = nb
+        live('sleeping'); json.dump({'stage': 'night', 'day': day, 'at': time.time()}, open(os.path.join(a.out, 'stage.json'), 'w')); nb = net.bank_today() if hasattr(net, 'bank_today') else 0; torch.save(net.word_bank, os.path.join(a.out, 'wordbank.pt')); (setattr(net, 'say_bank', net.clips.by_id(WID)) if a.open_vocab else None); st = net.sleep(); st['bankNew'] = nb
+        if a.open_vocab:                                                                           # (life 12 S2) the clips to disk, the family's ear grows with them
+            net.clips.save(os.path.join(a.out, 'clips.npz')); vs = {'words': len(WID), 'added': WID.added, **net.clips.stats(), 'ear': listener('train', a.world, a.family).extend(net.clips)}
+            if isinstance(st.get('night'), dict): st['night']['vocab'] = vs
+            print(f'VOCAB: {vs}', flush=True)
         if isinstance(st.get('night'), dict): st['night']['bank'] = len(net.word_bank); st['night']['bankNew'] = nb   # (life 8) the word bank in the day's log (took effect at the first restart after 13 Dec 19:45)
         L10 = None                                                                                   # (life 10 step A) the day's ledger from the frames: what it did with each thing, before the night
         try:

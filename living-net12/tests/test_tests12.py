@@ -9,7 +9,7 @@ from livingnet.language12 import organ_on
 from school.tests12 import organ_tests
 WORDS = world_words('baby9', True); WID = {w: i for i, w in enumerate(WORDS)}
 net = _fresh(type('N', (), {'V': len(WORDS), 'yes_word': None, 'no_word': None})(), 'baby9'); net.diary = {k: [] for k in net.diary}; net.mem._new = []
-assert net.V == 404, net.V
+assert net.V == 117, net.V
 R0 = organ_tests(net, None, 'gemini', trials=1, n=3); assert R0.get('organ') is False, R0   # no organ: the part says so
 organ_on(net, WID)
 R = organ_tests(net, None, 'gemini', trials=1, n=6)

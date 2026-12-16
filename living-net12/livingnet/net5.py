@@ -1238,7 +1238,7 @@ class LivingNet5(nn.Module):
         from .diskdiary import to_disk; to_disk(self.diary, path)          # raw senses onto disk first: the save itself is then small (no second copy in memory)
         from .language9 import lang_state                                  # (life 9 step 8) the next-word readout goes in apart from the self's weights
         from .language12 import organ_state                                 # (life 12 W2) the organ too, apart from the weights
-        torch.save({'weights': {k: v for k, v in self.state_dict().items() if not k.startswith(('lang.', 'organ.'))}, 'lang': lang_state(self), 'organ': organ_state(self), 'V': self.V, 'd_eye': self.d_eye, 'H': self.H, 'alpha': self.alpha, 'age_days': self.age_days, 'nights': self.nights,
+        torch.save({'weights': {k: v for k, v in self.state_dict().items() if not k.startswith(('lang.', 'organ.'))}, 'lang': lang_state(self), 'organ': organ_state(self), 'V': self.V, 'words': list(getattr(self, 'words', None) or []), 'd_eye': self.d_eye, 'H': self.H, 'alpha': self.alpha, 'age_days': self.age_days, 'nights': self.nights,
                     'trained': self.trained, 'h': self.h, 'opt': self.opt.state_dict(), 'shape': {'window': self.window, 'burn': self.burn, 'carry': self.carry, 'blind': self.blind, 'ear_dim': self.ear_dim, 'word_in': getattr(self, 'word_in', True)},
                     'home': (self.home.x0, self.home.y0, self.home.x0 + self.home.nx * CELL, self.home.y0 + self.home.ny * CELL), 'diary': self.diary,
                     'memory': {k: v for k, v in vars(m).items() if not k.startswith('_new')},
@@ -1346,6 +1346,7 @@ class LivingNet5(nn.Module):
         net._settled_from = s.get('settled_from')                           # (8B step 1) the first day lived with settled press records
         net._beh = s.get('beh') or {'hits': [], 'rest': [], 'upto': 0}      # (8B step 2) the fixed behaviour set
         from .language9 import lang_restore; lang_restore(net, s.get('lang')); net.lang_on = bool(s.get('lang_on', False))
+        net.words = s.get('words') or None                                   # (life 12 S2) the words it had heard, by id
         from .language12 import organ_restore; organ_restore(net, s.get('organ'))   # (life 12 W2) the language organ goes on   # (life 9 step 8) the detached next-word readout goes on
         from .diskdiary import attach; attach(net.diary, path)
         if s.get('opt') is not None and not new and V == V0:              # its optimizer's memory goes on too (else the next nights start from nothing)

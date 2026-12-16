@@ -16,8 +16,12 @@ outside the self is acceptable; goal: speak, ask, answer). This is stage 1: the 
   it, answers the baby's sounds (praise when the word fits what it holds or sees, else words), reads tiny stories; template mode here
   (sentences from the scene) or llm mode (a language model outside the self writes the utterances from the same scene; key at
   /app/local/secrets/anthropic.key, never in the workspace). --parent off|template|llm.
-- S1 vocabulary (school/words12.py): 287 new words (body, people, food, home things, outside, doing, how things are, little words, time):
-  404 in all; recordings by many voices in /app/local/data/speech/words-12.npz (lab/build_words12.py). The family's ear knows them all.
+- S2 the open vocabulary (school/vocab12.py; replaces the fixed 287-word list of S1, 16 Dec, the owner's point: a parent who speaks
+  freely must not meet an ear that knows a fixed list): no word is fixed in advance. Every word a parent says is a label for the
+  moment it is said in (piper gives each word's start and end) and gets an id the first time it is heard, up to 4096 slots the self
+  is born with (--open_vocab). The one-second clip of each word, as said, goes into a bank (<out>/clips.npz, a few sayings a word);
+  the family's ear grows from those clips every night (base words from recordings, which adults know), the mouth's night lesson
+  copies them (say_bank), the self's own ear learns them from its diary (word_bank). The word list is saved in self.pt.
 - W5 battery part 'organ' (school/tests12.py): organHeldContrast, organSaidHit, organWhereContrast, organRate.
 
 ## Predictions (written before birth)

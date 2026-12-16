@@ -92,7 +92,7 @@ def organ_on(net, wid=None, lr=5e-4):
     """give the self its organ (once); wid: word -> id of the world's words (for the listener's string guesses)"""
     if getattr(net, 'organ', None) is None:
         torch.manual_seed(net.rng.randrange(1 << 30)); net.organ = LanguageOrgan(net.H, net.V); net.organ_opt = torch.optim.Adam(net.organ.parameters(), lr); net.organ_hist = []
-    if wid is not None: net.organ_wid = dict(wid)
+    if wid is not None: net.organ_wid = wid   # (S2) the growing table itself, not a copy
     return net.organ
 
 
@@ -155,7 +155,7 @@ def propose(net):
 def organ_state(net):
     org = getattr(net, 'organ', None)
     if org is None: return None
-    return {'sd': org.state_dict(), 'opt': net.organ_opt.state_dict(), 'hist': net.organ_hist, 'V': org.V, 'H': org.H, 'wid': getattr(net, 'organ_wid', None)}
+    return {'sd': org.state_dict(), 'opt': net.organ_opt.state_dict(), 'hist': net.organ_hist, 'V': org.V, 'H': org.H, 'wid': (dict(net.organ_wid) if getattr(net, 'organ_wid', None) is not None else None)}
 
 
 def organ_restore(net, s):

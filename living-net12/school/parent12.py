@@ -104,8 +104,8 @@ class Parent12:
             key = open(self.key_path).read().strip()
             sysmsg = ('You are the mother or father of a baby in a small home with a kitchen, a bedroom, a living room and a bathroom. The baby is a '
                       'learning robot that hears only sound; it knows nothing but what you say to it and what its body feels. Speak as a loving parent '
-                      'speaks to a baby of this age (day ' + str(s['day']) + '): short, warm, concrete sentences about what is here NOW. Use mostly these '
-                      'words (others are allowed when needed): ' + ', '.join(self.vocab) + '. Name what it looks at and holds, explain what happens, ask '
+                      'speaks to a baby of this age (day ' + str(s['day']) + '): short, warm, concrete sentences about what is here NOW, in natural parent '
+                      'language: every word you say is heard and can be learned. The things and rooms of its home are called: ' + ', '.join(self.vocab) + '. Name what it looks at and holds, explain what happens, ask '
                       '"where is the X?" for things that are near and answer it yourself, and read aloud a tiny story now and then. Never invent things '
                       'that are not in the scene. Answer ONLY with a JSON list of ' + str(self.pool_n) + ' objects {"kind": one of name/explain/question/answer/read, "text": the sentence}.')
             body = {'model': self.model, 'max_tokens': 600, 'system': sysmsg, 'messages': [{'role': 'user', 'content': 'The scene now: ' + json.dumps(s)}]}

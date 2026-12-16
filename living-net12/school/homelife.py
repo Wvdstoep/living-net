@@ -54,8 +54,8 @@ from school.world import TODDLER as _T; WID = dict(_T.WID)           # every wor
 from school.family import FAMILY_NEW as _FN; WID.update({w: len(WID) + i for i, w in enumerate([w for w in _FN if w not in WID])})
 from school.things9 import NEW_WORDS as _W9; WID.update({w: len(WID) + i for i, w in enumerate([w for w in _W9 if w not in WID])})   # (life 9 step 2) the words of the new things, after the family's
 from school.speech9 import NEW_WORDS as _S9; WID.update({w: len(WID) + i for i, w in enumerate([w for w in _S9 if w not in WID])})
-from school.words12 import words12 as _W12; WID.update({w: len(WID) + i for i, w in enumerate(_W12(list(WID)))})   # (life 12 S1) the first two years' words, after all the others   # (life 9 step 3) the words of the talk about them   # the talking family's words come after all of them
-ALL_WORDS = [w for w, _ in sorted(WID.items(), key=lambda kv: kv[1])]           # (2026-12-12) every word by its id: baby, toddler, family
+from school.vocab12 import GrowingWID; WID = GrowingWID(WID); OPEN_VOCAB = False   # (life 12 S2) the table grows by every new word a parent says (run_life --open_vocab opens it)   # (life 9 step 3) the words of the talk about them   # the talking family's words come after all of them
+ALL_WORDS = WID.words   # (life 12 S2) the same growing list           # (2026-12-12) every word by its id: baby, toddler, family
 
 def room_of(x, y): return (1 if x >= 4 else 0) + (2 if y >= 4 else 0)
 MOVING = ('phone',)   # (6A memory) things that move house during a life: the viewer follows them frame by frame
@@ -142,9 +142,7 @@ class HomeLife:
                 if os.path.exists(sp3): z = np.load(sp3); self.spoken.update({w: z[f'{w}_{real}'] for w in self.family_vocab if f'{w}_{real}' in z.files and w not in self.spoken})
                 sp4 = sp.replace('words.npz', 'words-9.npz')                   # (life 9 step 3) the new words, said by the TTS voices (lab/build_words9.py)
                 if os.path.exists(sp4): z = np.load(sp4); self.spoken.update({w: z[f'{w}_{real}'] for w in self.family_vocab if f'{w}_{real}' in z.files and w not in self.spoken})
-                from school.words12 import words12, W12_PATH                   # (life 12 S1) the first two years' words: voices from /app/local (lab/build_words12.py)
-                self.words12 = words12(self.family_vocab + list(self.w.WORDS)); self.family_vocab += self.words12
-                if os.path.exists(W12_PATH): z = np.load(W12_PATH); self.spoken.update({w: z[f'{w}_{real}'] for w in self.words12 if f'{w}_{real}' in z.files and w not in self.spoken})
+                self.open_vocab = OPEN_VOCAB; self.clips = None                  # (life 12 S2) every word said is labelled; its clip goes to the bank the run gives (home.clips)
                 if getattr(self.w, 'speech9', False): from school.speech9 import Speech9; self.sp9 = Speech9(self, seed)   # (life 9 step 3) one speaker at a time, with turns
                 if self.t9 is not None and self.sp9 is not None: from school.routines9 import Routines9; self.r9 = Routines9(self, seed)   # (life 9 step 5) the family that wants things
             for t in self.w.THINGS:
