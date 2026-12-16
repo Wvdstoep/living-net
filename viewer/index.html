@@ -150,7 +150,7 @@
       angle <select id="vidAngle" title="the viewer shows the chosen angle at once; drag the view to fine-tune it, 'as you see now' keeps that"><option value="now" selected>as you see now</option><option value="35,0">front, low (35°)</option><option value="50,0">front, the player's view (50°)</option><option value="35,-40">front-left, low</option><option value="35,40">front-right, low</option><option value="70,0">high (70°)</option><option value="89,0">straight from above</option><option value="20,0">very low (20°)</option></select>
       camera <select id="vidCam"><option value="follow" selected>follows the robot</option><option value="free">fixed: the whole home</option></select>
       zoom <select id="vidZoom"><option value="1">as now</option><option value="0.7" selected>closer (0.7)</option><option value="0.5">close (0.5)</option><option value="1.4">further (1.4)</option></select><br>
-      <label title="lab/highlights.py finds the special moments of a day (lifts, the box, returns from memory, words understood, feeding, crying, conflicts, thinking first, the light) and writes an explainer and a narration for each"><input type="checkbox" id="vidHl"> <b>highlights only</b>: the special moments of each day, each with an explainer card and the narrator (a day without highlights yet is skipped)</label><br>
+      <label title="lab/highlights.py finds the special moments of a day (lifts, the box, returns from memory, words understood, feeding, crying, conflicts, thinking first, the light) and writes an explainer and a narration for each"><b>highlights</b> <select id="vidHlMode"><option value="">none</option><option value="day">the whole day, with the explainer card and the narrator when a special moment happens</option><option value="only">only the special moments: a short video of them with explainer cards and the narrator</option></select> (from lab/highlights.py; a day without highlights yet: 'only' skips it, 'whole day' records it plain)</label><br>
       <label><input type="checkbox" id="vidText" checked> day, clock and words on the picture</label> <label><input type="checkbox" id="vidTele" checked> the network's telemetry beside it (eye, beliefs, feelings, decision, hand)</label><br>
       <button id="vidStart">● Record and download</button> <button id="vidStop" style="display:none">■ Stop (keeps what is recorded)</button>
       <div class="note" id="vidNote" style="margin:4px 0 0">The sounds are the same files the Sound menu plays; ticked ones are mixed. Its voice and its thinking sound only at the moments it spoke / thought, as in the player. At 2× the sound plays twice as fast.</div>
@@ -670,9 +670,12 @@ async function recFast(units, fname) {                            // WebCodecs: 
   try {
     for (let u = 0; u < units.length && !REC.stop; u++) {
       await recLoadUnit(units[u]); const ep = S.ep, n = ep.frames.length; S.playing = false; REC.imgs = {};
-      let plan = [{ i0: 0, i1: n - 1 }]; if (REC.hl) { plan = await hlPlan(units[u], n); if (!plan) { skipped.push(units[u].self); $('vidState').textContent = `no highlights made yet for ${units[u].self}: skipped`; continue; } }
+      let plan = [{ i0: 0, i1: n - 1 }], marks = null;
+      if (REC.hl === 'only') { plan = await hlPlan(units[u], n); if (!plan) { skipped.push(units[u].self); $('vidState').textContent = `no highlights made yet for ${units[u].self}: skipped`; continue; } }
+      else if (REC.hl === 'day') { marks = await hlPlan(units[u], n); if (!marks) { marks = []; skipped.push(units[u].self); } }
       const M = plan.reduce((a, sg) => a + sg.i1 - sg.i0 + 1, 0);
       if (aenc) { const len = Math.ceil(M * MOMENT / REC.speed * 48000) + 4800; const oc = new OfflineAudioContext(1, len, 48000); const g = oc.createGain(); g.gain.value = 0.9; g.connect(oc.destination); let base = 0;
+        if (marks) for (const mk of marks) if (mk.buf) { const src = oc.createBufferSource(); src.buffer = mk.buf; src.connect(g); src.start(mk.i0 * MOMENT / REC.speed); }   // the narration at the moment the highlight happens
         for (const sg of plan) { if (sg.buf) { const src = oc.createBufferSource(); src.buffer = sg.buf; src.connect(g); src.start(base * MOMENT / REC.speed); }
           for (let i = sg.i0; i <= sg.i1; i++, base++) { const f = ep.frames[i]; for (const c of REC.chans) { const buf = REC.bufs[c]; if (!buf) continue; if (c === 'voice' && !f.said) continue; if (c === 'thought' && !(f.think && f.think.heard)) continue; if (i * MOMENT >= buf.duration) continue;
             const src = oc.createBufferSource(); src.buffer = buf; src.playbackRate.value = REC.speed; src.connect(g); src.start(base * MOMENT / REC.speed, i * MOMENT, MOMENT); } } }
@@ -681,18 +684,18 @@ async function recFast(units, fname) {                            // WebCodecs: 
       let q = 0;
       for (const sg of plan) { REC.cap = sg.text ? sg : null;
         for (let i = sg.i0; i <= sg.i1 && !REC.stop; i++, q++) {
-          const f = ep.frames[i]; if (REC.lay.panels.length) await recPreload(i, f);
+          const f = ep.frames[i]; if (REC.lay.panels.length) await recPreload(i, f); if (marks) REC.cap = marks.find(mk => i >= mk.i0 && i <= mk.i1) || null;
           for (let k = 0; k < fpm; k++) { S.t = i + k / fpm; apply(S.t); recCamera(); renderer.render(scene, camera); recDraw();
             const vf = new VideoFrame(REC.cv, { timestamp: Math.round((t0 + (q * fpm + k) * dt) * 1e6), duration: Math.round(dt * 1e6) }); venc.encode(vf, { keyFrame: nf % (fps * 5) === 0 }); vf.close(); nf++;
             while (venc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4)); if (REC.err) throw REC.err; }
-          if (q % 4 === 0) { const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `encoding ${units.length > 1 ? `day ${u + 1} of ${units.length}: ` : ''}${REC.hl ? `highlight ${sg.k} of ${sg.of}, ` : ''}moment ${q + 1} of ${M} · ${nf} frames · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; await new Promise(r => setTimeout(r, 0)); }
+          if (q % 4 === 0) { const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `encoding ${units.length > 1 ? `day ${u + 1} of ${units.length}: ` : ''}${REC.hl === 'only' ? `highlight ${sg.k} of ${sg.of}, ` : REC.cap ? `${REC.cap.title}, ` : ''}moment ${q + 1} of ${M} · ${nf} frames · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; await new Promise(r => setTimeout(r, 0)); }
         } }
       REC.cap = null; t0 += M * MOMENT / REC.speed;
     }
     await venc.flush(); if (aenc) await aenc.flush(); mux.finalize();
   } finally { try { venc.close(); } catch (e) {} try { aenc && aenc.close(); } catch (e) {} }
   if (!nf) throw new Error(skipped.length ? 'no highlights made yet for these days (lab/highlights.py)' : 'nothing recorded');
-  const note = skipped.length ? ` · skipped ${skipped.length} day(s) without highlights` : '';
+  const note = skipped.length ? (REC.hl === 'day' ? ` · ${skipped.length} day(s) without highlights yet, recorded plain` : ` · skipped ${skipped.length} day(s) without highlights`) : '';
   if (writable) { await writable.close(); $('vidState').textContent = `saved ${fname} (${nf} frames, ${Math.round(t0)} s of video)${note}`; }
   else { recSave(new Blob([target.buffer], { type: 'video/webm' }), fname); if (note) $('vidState').innerHTML += esc(note); }
 }
@@ -797,11 +800,11 @@ async function recLoadUnit(u) {                                   // load the se
 $('vidStart').onclick = async () => {
   if (REC.on || REC.fast || !S.ep) return; unlockAudio(); AC = AC || new AudioContext();
   const units = recUnits(); if (!units.length) { $('vidState').textContent = 'no days chosen'; return; }
-  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.hl = $('vidHl').checked; REC.cap = null; REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value; REC.err = null; REC.handle = null; REC.rec = null;
+  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.hl = $('vidHlMode').value; REC.cap = null; REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value; REC.err = null; REC.handle = null; REC.rec = null;
   const fast = $('vidFast').checked && 'VideoEncoder' in window && 'VideoFrame' in window;
   const name0 = (units[0].self.startsWith('live/') ? units[0].self.split('/')[1] : units[0].self).replace(/[^\w.-]+/g, '_');
   const dayOf = u => u.self.endsWith('/now') && S.data ? 'day-' + String(S.data.age_days).padStart(3, '0') : (u.self.match(/day-\d+/) || ['ep' + u.ep])[0];
-  const fname = `${name0}-${units.length > 1 ? dayOf(units[0]) + '-to-' + dayOf(units[units.length - 1]) : dayOf(units[0])}-${REC.speed}x${REC.hl ? '-highlights' : ''}.webm`;
+  const fname = `${name0}-${units.length > 1 ? dayOf(units[0]) + '-to-' + dayOf(units[units.length - 1]) : dayOf(units[0])}-${REC.speed}x${REC.hl === 'only' ? '-highlights' : REC.hl === 'day' ? '-narrated' : ''}.webm`;
   if (fast && window.showSaveFilePicker && $('vidStream').checked) { try { REC.handle = await showSaveFilePicker({ suggestedName: fname, types: [{ description: 'WebM video', accept: { 'video/webm': ['.webm'] } }] }); } catch (e) { $('vidState').textContent = 'no file chosen'; return; } }
   const r = host.getBoundingClientRect(); REC.lay = recLayout($('vidShape').value, +$('vidSize').value, REC.tele, r.width / Math.max(1, r.height)); const W = REC.lay.w, H = REC.lay.h;
   REC.old = { sound: S.sound, speed: S.speed, pr: renderer.getPixelRatio(), w: r.width, h: r.height, playing: S.playing, live: S.liveName, self: $('selfSel').value, ep: +$('epSel').value };
@@ -823,11 +826,14 @@ $('vidStart').onclick = async () => {
       REC.rec.onstop = () => recSave(new Blob(REC.chunks, { type: 'video/webm' }), fname);
       REC.rec.start(1000); REC.on = true;
       for (let k = 0; k < units.length && !REC.stop; k++) {
-        REC.on = false; await recLoadUnit(units[k]); let plan = null; if (REC.hl) { plan = await hlPlan(units[k], S.ep.frames.length); if (!plan) { $('vidState').textContent = `no highlights made yet for ${units[k].self}: skipped`; continue; } }
+        REC.on = false; await recLoadUnit(units[k]); let plan = null, marks = null; if (REC.hl === 'only') { plan = await hlPlan(units[k], S.ep.frames.length); if (!plan) { $('vidState').textContent = `no highlights made yet for ${units[k].self}: skipped`; continue; } }
+        else if (REC.hl === 'day') marks = (await hlPlan(units[k], S.ep.frames.length)) || [];
         let si = 0; const seg = () => plan ? plan[si] : null, jump = i => { REC.p0 = performance.now() + 300 - i * MOMENT / REC.speed * 1000; REC.t0 = AC.currentTime + 0.3 - i * MOMENT / REC.speed; REC.sched = i; S.t = i; lastShown = -1; apply(i); REC.cap = seg();
           const sg = seg(); if (sg && sg.buf) { const src = AC.createBufferSource(); src.buffer = sg.buf; src.connect(REC.gain); src.start(AC.currentTime + 0.3); } };
         REC.sched = 0; jump(plan ? plan[0].i0 : 0); renderer.render(scene, camera); recDraw(); REC.on = true; S.playing = true;
+        if (marks) for (const mk of marks) if (mk.buf) { const src = AC.createBufferSource(); src.buffer = mk.buf; src.connect(REC.gain); src.start(REC.t0 + mk.i0 * MOMENT / REC.speed); }
         while (!REC.stop && S.playing) { await new Promise(r => setTimeout(r, 250));
+          if (marks) REC.cap = marks.find(mk => S.t >= mk.i0 && S.t <= mk.i1 + 1) || null;
           if (plan && S.t >= seg().i1 + 1) { si++; if (si >= plan.length) { S.playing = false; break; } REC.on = false; jump(seg().i0); REC.on = true; }
           const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `recording ${units.length > 1 ? `day ${k + 1} of ${units.length}: ` : ''}${plan ? `highlight ${seg().k} of ${seg().of}, ` : ''}moment ${Math.floor(S.t) + 1} of ${S.ep.frames.length} · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; }
         REC.cap = null; await new Promise(r => setTimeout(r, 400));
