@@ -688,7 +688,7 @@ async function hlPlan(u, n) {                                     // highlights 
   let at = 0; for (const part of (su && su.parts) || []) { await add(part, at, at, part.title, part.text, false); at = segs[segs.length - 1].i1 + 1; }
   await add(d.intro || {}, at, at, `day ${d.day} · ${d.life}`, (d.intro || {}).text || '', false);
   for (const h of d.highlights || []) await add(h, Math.min(n - 1, h.i0), Math.min(n - 1, h.i1), `${h.at} · ${h.title}`, h.text, false);
-  await add(d.outro || {}, n - 1, n - 1, 'the end of the day', (d.outro || {}).text || '', true);
+  { const q = await need(d.outro || {}); const len = Math.max(q.len, Math.ceil(3 * REC.speed / MOMENT)); segs.push({ i0: n, i1: n + len - 1, title: 'the end of the day', text: (d.outro || {}).text || '', buf: q.buf, hold: true, sum: d.summary || {}, day: d.day, life: d.life, today: d.today || '' }); }   // (patch 14) the outro holds the last picture after the day, as long as its narration
   const out = []; for (const sg of segs) { if (out.length && sg.i0 <= out[out.length - 1].i1) sg.i0 = out[out.length - 1].i1 + 1; if (sg.i0 <= sg.i1) out.push(sg); }
   out.forEach((sg, k) => { sg.k = k + 1; sg.of = out.length; }); return out;
 }
@@ -715,25 +715,25 @@ async function recFast(units, fname) {                            // WebCodecs: 
       await recLoadUnit(units[u]); const ep = S.ep, n = ep.frames.length; S.playing = false; REC.imgs = {};
       let plan = [{ i0: 0, i1: n - 1 }], marks = null;
       if (REC.hl === 'only') { plan = await hlPlan(units[u], n); if (!plan) { skipped.push(units[u].self); $('vidState').textContent = `no highlights made yet for ${units[u].self}: skipped`; continue; } }
-      else if (REC.hl === 'day') { marks = await hlPlan(units[u], n); if (!marks) { marks = []; skipped.push(units[u].self); } }
+      else if (REC.hl === 'day') { marks = await hlPlan(units[u], n); if (!marks) { marks = []; skipped.push(units[u].self); } const ho = marks.find(mk => mk.hold); if (ho) plan.push(ho); }   // (patch 14) the held end after the day
       const M = plan.reduce((a, sg) => a + sg.i1 - sg.i0 + 1, 0);
       if (aenc) { const len = Math.ceil(M * MOMENT / REC.speed * 48000) + 4800; const oc = new OfflineAudioContext(1, len, 48000); const g = oc.createGain(); g.gain.value = 0.9; g.connect(oc.destination); let base = 0;
-        if (marks) for (const mk of marks) if (mk.buf) { const src = oc.createBufferSource(); src.buffer = mk.buf; src.connect(g); src.start(mk.i0 * MOMENT / REC.speed); }   // the narration at the moment the highlight happens
+        if (marks) for (const mk of marks) if (mk.buf && !mk.hold) { const src = oc.createBufferSource(); src.buffer = mk.buf; src.connect(g); src.start(mk.i0 * MOMENT / REC.speed); }   // the narration at the moment the highlight happens
         for (const sg of plan) { if (sg.buf) { const src = oc.createBufferSource(); src.buffer = sg.buf; src.connect(g); src.start(base * MOMENT / REC.speed); }
-          for (let i = sg.i0; i <= sg.i1; i++, base++) { const f = ep.frames[i]; for (const c of REC.chans) { const buf = REC.bufs[c]; if (!buf) continue; if (c === 'voice' && !f.said) continue; if (c === 'thought' && !(f.think && f.think.heard)) continue; if (i * MOMENT >= buf.duration) continue;
+          for (let i = sg.i0; i <= sg.i1; i++, base++) { if (i >= n) continue; const f = ep.frames[i]; for (const c of REC.chans) { const buf = REC.bufs[c]; if (!buf) continue; if (c === 'voice' && !f.said) continue; if (c === 'thought' && !(f.think && f.think.heard)) continue; if (i * MOMENT >= buf.duration) continue;
             const src = oc.createBufferSource(); src.buffer = buf; src.playbackRate.value = REC.speed; src.connect(g); src.start(base * MOMENT / REC.speed, i * MOMENT, MOMENT); } } }
         const ab = await oc.startRendering(); const data = ab.getChannelData(0), total = Math.round(M * MOMENT / REC.speed * 48000);
         for (let q = 0; q < total; q += 48000) { const m = Math.min(48000, total - q); const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: m, numberOfChannels: 1, timestamp: Math.round((t0 + q / 48000) * 1e6), data: data.slice(q, q + m) }); aenc.encode(ad); ad.close(); } }
       let q = 0;
       for (const sg of plan) { REC.cap = sg.text ? sg : null;
         for (let i = sg.i0; i <= sg.i1 && !REC.stop; i++, q++) {
-          const f = ep.frames[i]; if (REC.lay.panels.length) await recPreload(i, f); if (marks) REC.cap = marks.find(mk => i >= mk.i0 && i <= mk.i1) || null;
-          for (let k = 0; k < fpm; k++) { S.t = i + k / fpm; apply(S.t); recCamera(); renderer.render(scene, camera); recDraw();
+          const f = ep.frames[Math.min(i, n - 1)]; if (REC.lay.panels.length) await recPreload(Math.min(i, n - 1), f); if (marks) REC.cap = marks.find(mk => i >= mk.i0 && i <= mk.i1) || null; REC.hold = sg.hold ? sg : null;
+          for (let k = 0; k < fpm; k++) { S.t = i < n ? i + k / fpm : n - 1; apply(S.t); recCamera(); renderer.render(scene, camera); recDraw();
             const vf = new VideoFrame(REC.cv, { timestamp: Math.round((t0 + (q * fpm + k) * dt) * 1e6), duration: Math.round(dt * 1e6) }); venc.encode(vf, { keyFrame: nf % (fps * 5) === 0 }); vf.close(); nf++;
             while (venc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4)); if (REC.err) throw REC.err; }
           if (q % 4 === 0) { const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `encoding ${units.length > 1 ? `day ${u + 1} of ${units.length}: ` : ''}${REC.hl === 'only' ? `highlight ${sg.k} of ${sg.of}, ` : REC.cap ? `${REC.cap.title}, ` : ''}moment ${q + 1} of ${M} · ${nf} frames · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; await new Promise(r => setTimeout(r, 0)); }
         } }
-      REC.cap = null; t0 += M * MOMENT / REC.speed;
+      REC.cap = null; REC.hold = null; t0 += M * MOMENT / REC.speed;
     }
     await venc.flush(); if (aenc) await aenc.flush(); mux.finalize();
   } finally { try { venc.close(); } catch (e) {} try { aenc && aenc.close(); } catch (e) {} }
@@ -816,11 +816,28 @@ function recPanel(f, R) {                                         // the network
       if (fm) txt(`the person: ${fm.routine || 'idle'}${fm.held ? ', holds ' + fm.held : ''}${fm.look ? ', looks at ' + fm.look : ''}`); }
   }
 }
+function recEndCard(V) {                                           // (patch 14) the summary of the day over the held last picture, while the outro is spoken
+  const h = REC.hold, s = h.sum || {}, sp = s.speech || {}, g = REC.g; const rows = [];
+  if (h.today) rows.push(['today', h.today]);
+  if (sp.sounds != null) rows.push(['sounds it made', sp.sounds + (sp.firstSoundOfItsLife ? ' (the first of its life)' : '')]);
+  if (sp.closestToWords && sp.closestToWords.length) rows.push(['came closest to', sp.closestToWords.slice(0, 6).join(', ')]);
+  rows.push(['understood as words', (sp.understoodWords && sp.understoodWords.length) ? sp.understoodWords.join(', ') : (s.understood ? String(s.understood) : 'none')]);
+  if (s.thingsHandled != null) rows.push(['things handled', `${s.thingsHandled} · lifts ${s.lifts || 0}`]);
+  if (s.lightsSelf != null) rows.push(['lights it put on itself', s.lightsSelf]);
+  if (s.carriedMoments != null) rows.push(['moments carried', s.carriedMoments]);
+  if (s.thoughtFirst != null) rows.push(['first thought at moment', s.thoughtFirst]);
+  if (s.bumps != null) rows.push(['bumps', s.bumps]);
+  const fs = Math.max(11, Math.round(Math.min(V.h / 22, V.w / 40))), lh = Math.round(fs * 1.45), pad = fs;
+  const cw = Math.min(V.w - 2 * pad, Math.round(fs * 30)), ch = pad * 2 + fs * 1.6 + lh * rows.length, x0 = V.x + Math.round((V.w - cw) / 2), y0 = V.y + Math.round((V.h - ch) / 2);
+  g.fillStyle = 'rgba(12,15,18,0.55)'; g.fillRect(V.x, V.y, V.w, V.h); g.fillStyle = 'rgba(22,27,33,0.96)'; g.fillRect(x0, y0, cw, ch); g.textBaseline = 'top';
+  g.fillStyle = '#f0b429'; g.font = `600 ${Math.round(fs * 1.15)}px system-ui, sans-serif`; g.fillText(`The end of day ${h.day}${h.life ? ' · ' + h.life : ''}`, x0 + pad, y0 + pad, cw - 2 * pad);
+  const lw = Math.round(cw * 0.42); rows.forEach(([k, v], j) => { const y = y0 + pad + fs * 1.6 + j * lh; g.fillStyle = '#9ab'; g.font = `400 ${fs}px system-ui, sans-serif`; g.fillText(k, x0 + pad, y, lw - pad); g.fillStyle = '#f2f2f2'; g.font = `500 ${fs}px system-ui, sans-serif`; g.fillText(String(v), x0 + lw, y, cw - lw - pad); });
+}
 function recDraw() {                                              // the 3D picture, the telemetry column and two lines of text on the export canvas
   const g = REC.g, cv = REC.cv, V0 = REC.lay.v, band = REC.hl ? Math.round(V0.h * 0.2) : 0, V = { x: V0.x, y: V0.y, w: V0.w, h: V0.h - band };   // (patch 11) a band under the room for the card
   g.fillStyle = '#0c0f12'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(renderer.domElement, V.x, V.y, V.w, V.h);
   if (S.ep && REC.lay.panels.length) { const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (f) for (const R of REC.lay.panels) try { recPanel(f, R); } catch (e) {} }
-  if (band) recCaption({ x: V0.x, y: V0.y + V.h, w: V0.w, h: band });
+  if (REC.hold) recEndCard(V); if (band) recCaption({ x: V0.x, y: V0.y + V.h, w: V0.w, h: band });
   if (!REC.text || !S.ep) return; const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (!f) return;
   const [a, b] = recTitle(f); const fs = Math.max(10, Math.round(Math.min(V.h / 30, V.w / 48))); g.font = `600 ${fs}px system-ui, sans-serif`; g.textBaseline = 'top';
   const pad = Math.round(fs * 0.5); const w = Math.min(V.w - 2 * pad, Math.max(g.measureText(a).width, b ? g.measureText(b).width : 0) + pad * 2);
@@ -877,12 +894,17 @@ $('vidStart').onclick = async () => {
         let si = 0; const seg = () => plan ? plan[si] : null, jump = i => { REC.p0 = performance.now() + 300 - i * MOMENT / REC.speed * 1000; REC.t0 = AC.currentTime + 0.3 - i * MOMENT / REC.speed; REC.sched = i; S.t = i; lastShown = -1; apply(i); REC.cap = seg();
           const sg = seg(); if (sg && sg.buf) { const src = AC.createBufferSource(); src.buffer = sg.buf; src.connect(REC.gain); src.start(AC.currentTime + 0.3); } };
         REC.sched = 0; jump(plan ? plan[0].i0 : 0); renderer.render(scene, camera); recDraw(); REC.on = true; S.playing = true;
-        if (marks) for (const mk of marks) if (mk.buf) { const src = AC.createBufferSource(); src.buffer = mk.buf; src.connect(REC.gain); src.start(REC.t0 + mk.i0 * MOMENT / REC.speed); }
+        if (marks) for (const mk of marks) if (mk.buf && !mk.hold) { const src = AC.createBufferSource(); src.buffer = mk.buf; src.connect(REC.gain); src.start(REC.t0 + mk.i0 * MOMENT / REC.speed); }
         while (!REC.stop && S.playing) { await new Promise(r => setTimeout(r, 250));
           if (marks) REC.cap = marks.find(mk => S.t >= mk.i0 && S.t <= mk.i1 + 1) || null;
-          if (plan && S.t >= seg().i1 + 1) { si++; if (si >= plan.length) { S.playing = false; break; } REC.on = false; jump(seg().i0); REC.on = true; }
+          if (plan && S.t >= seg().i1 + 1) { si++; if (si >= plan.length || seg().hold) { S.playing = false; break; } REC.on = false; jump(seg().i0); REC.on = true; }
           const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `recording ${units.length > 1 ? `day ${k + 1} of ${units.length}: ` : ''}${plan ? `highlight ${seg().k} of ${seg().of}, ` : ''}moment ${Math.floor(S.t) + 1} of ${S.ep.frames.length} · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; }
-        REC.cap = null; await new Promise(r => setTimeout(r, 400));
+        { const ho = (plan || marks || []).find(sg => sg.hold); if (ho && !REC.stop) {   // (patch 14) the end of the day: the last picture held with the summary card while the outro is spoken
+            const n = S.ep.frames.length; REC.p0 = performance.now() - (n - 1) * MOMENT / REC.speed * 1000; REC.sched = n; S.t = n - 1; S.playing = false; REC.cap = ho; REC.hold = ho;
+            if (ho.buf) { const src = AC.createBufferSource(); src.buffer = ho.buf; src.connect(REC.gain); src.start(AC.currentTime + 0.2); }
+            const tEnd = performance.now() + (ho.i1 - ho.i0 + 1) * MOMENT / REC.speed * 1000 + 300;
+            while (!REC.stop && performance.now() < tEnd) { $('vidState').textContent = `recording the end of the day · ${Math.ceil((tEnd - performance.now()) / 1000)} s`; await new Promise(r => setTimeout(r, 250)); } } }
+        REC.cap = null; REC.hold = null; await new Promise(r => setTimeout(r, 400));
       }
     }
   } catch (e) { console.error(e); $('vidState').textContent = 'recording failed: ' + e.message; }
