@@ -40,6 +40,19 @@ thing the self's own hand lifts, answers its sounds with the name, and praises t
 predictions written before birth, is `lab/LIFE11-NOTES.md`. Life 11 is lived as a cohort of three seeds, one day each in turn, by the lab
 controller (`lab/controller.py`); the viewer's Seeds page shows them side by side.
 
+## Life 12: a naked birth that learns to speak from its parents (prepared, not born)
+
+Life 12 is life 11's code plus four patches (`lab/patches/w2_organ_patch.py`, `w3_mouth_patch.py`, `w4_parent_patch.py`, `s1_words_patch.py`):
+a **language organ** inside the self (`living-net12/livingnet/language12.py`: a small causal transformer on the words it hears and says, trained
+at night from its own diary only; heads for the next word a person will say and for what to say now), a **mouth that says a chosen word**
+(`livingnet/mouth.py`: a word embedding into the voice; at night it learns every word with recordings), a **speaking parent**
+(`school/parent12.py`: names what it looks at or holds, explains, asks "where is the X?" and answers, answers the baby's sounds, reads tiny
+stories; `--parent template` builds the sentences from the scene, `--parent llm` lets a language model outside the self write them from the
+same scene, with its key in a file outside the repository), **404 words** (`school/words12.py`, recordings by many voices from
+`lab/build_words12.py`) and a battery part `organ` (`school/tests12.py`). Nothing is pre-trained on text: a naked birth, every word enters through
+the parents' speech and its body. `living-net12/` holds only the files that differ from `living-net11/`. Decisions: `lab/LIFE12-PLAN.md`;
+pre-registration: `lab/LIFE12-NOTES.md`. Tests: `living-net12/tests/test_organ12.py`, `test_mouth12.py`, `test_parent12.py`, `test_tests12.py`.
+
 ## How a life is run
 
 Requirements: Python 3.11, PyTorch 2.x (CPU is enough: a day takes 15 to 30 minutes on 3 cores, a night 5 to 7 minutes, a battery 20 to 100 minutes), numpy. `pip install -r living-net10/requirements.txt`.
