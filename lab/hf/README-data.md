@@ -73,4 +73,18 @@ Loading everything with the `datasets` library is not the point of these files: 
 
 ## Citation
 
-See the technical report in the GitHub repository (`lab/science/REPORT.md`). MIT licence.
+Author: Wesley van der Stoep. Please cite:
+
+> Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. https://github.com/Wvdstoep/living-net
+
+```bibtex
+@techreport{vanderstoep2026livingnet,
+  author      = {van der Stoep, Wesley},
+  title       = {One network that lives: ten lives of a sound-only agent raised by a simulated family},
+  institution = {living-net},
+  type        = {Technical report, draft 1},
+  year        = {2026},
+  month       = dec,
+  url         = {https://github.com/Wvdstoep/living-net}
+}
+```
