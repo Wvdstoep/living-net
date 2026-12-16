@@ -44,5 +44,7 @@ case "$cmd" in
         tar -C "$1" -cf - . | box "dd of=$t bs=1M" 2>/dev/null; echo "stored $t ($(box du -sh "$t" | cut -f1))" ;;
   extract) need "${3:-}" "extract <name> <member> <local path>: one file out of <name>.tar, streamed"; R=$(rel "$1") || exit 2; box "cat $R.tar" | tar -xOf - "$2" > "$3" && echo "extracted $2 of $R.tar into $3 ($(wc -c < "$3") bytes)" ;;
   unpack) need "${2:-}" "unpack <name> <local dir>"; R=$(rel "$1") || exit 2; mkdir -p "$2"; box "cat $R.tar" | tar -C "$2" -xf -; echo "unpacked into $2" ;;
+  fetch) need "${3:-}" "fetch <name> <local dir> <pattern>...: the members of <name>.tar that match (e.g. './day-018-*.wav'), one stream"; R=$(rel "$1") || exit 2; d="$2"; shift 2; mkdir -p "$d"
+         box "cat $R.tar" | tar -C "$d" -xf - --wildcards "$@" && echo "fetched $* of $R.tar into $d" ;;
   *) sed -n '2,15p' "$0"; exit 2 ;;
 esac
