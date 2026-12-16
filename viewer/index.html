@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>living-net — its life in 3D</title>
+<style>
+  :root { --bg:#101418; --panel:#171d23; --line:#2a333c; --text:#e6e9ec; --dim:#8b96a1; --accent:#f0b429; --good:#4cc38a; --bad:#e5484d; --blue:#5aa9e6; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  #app { display:grid; grid-template-columns: 340px 1fr; height:100%; }
+  #side { background:var(--panel); border-right:1px solid var(--line); overflow-y:auto; padding:12px 14px 40px; }
+  #stage { position:relative; overflow:hidden; }
+  #three { position:absolute; inset:0; }
+  h1 { font-size:15px; margin:0 0 2px; }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:16px 0 6px; font-weight:600; }
+  .sub { color:var(--dim); font-size:12px; }
+  select, button, input[type=range] { width:100%; }
+  select, button { background:#0f1418; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  button { cursor:pointer; width:auto; }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  .row { display:flex; gap:6px; align-items:center; margin:6px 0; }
+  .row > * { flex:1; }
+  .row > button { flex:0 0 auto; }
+  .eyes { display:flex; gap:8px; }
+  .eyes figure { margin:0; flex:1; }
+  .eyes img { width:100%; image-rendering:pixelated; border-radius:4px; background:#000; aspect-ratio:4/3; object-fit:cover; display:block; }
+  .eyes figcaption { color:var(--dim); font-size:11px; margin-top:2px; }
+  .bar { display:grid; grid-template-columns: 78px 1fr 44px; gap:6px; align-items:center; margin:3px 0; font-size:12px; }
+  .bar .track { height:10px; background:#0d1115; border-radius:5px; overflow:hidden; position:relative; }
+  .bar .fill { position:absolute; top:0; bottom:0; left:0; background:var(--blue); border-radius:5px; }
+  .bar .fill.mid { left:50%; }
+  .bar .v { text-align:right; color:var(--dim); font-variant-numeric: tabular-nums; }
+  .bar.true .lab { color:var(--good); font-weight:600; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; border:1px solid var(--line); color:var(--dim); margin:2px 4px 2px 0; }
+  .tag.hot { color:#111; background:var(--accent); border-color:var(--accent); }
+  .tag.good { color:#111; background:var(--good); border-color:var(--good); }
+  .tag.bad { color:#fff; background:var(--bad); border-color:var(--bad); }
+  #hud { position:absolute; left:12px; top:12px; background:rgba(16,20,24,.82); border:1px solid var(--line); border-radius:8px; padding:8px 10px; max-width:560px; pointer-events:none; }
+  #hud .t { font-weight:600; }
+  #legend { position:absolute; right:12px; bottom:12px; background:rgba(16,20,24,.82); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:12px; color:var(--dim); max-width:300px; }
+  #legend b { color:var(--text); font-weight:600; }
+  #legend .lgt { cursor:pointer; color:var(--text); font-weight:600; font-size:12px; user-select:none; }
+  #legend.min { max-width:none; padding:4px 10px; }
+  #legend.min #legendBody { display:none; }
+  #legend #legendBody { margin-top:4px; max-height:60vh; overflow:auto; }
+  #tests { position:absolute; inset:0; background:var(--bg); overflow-y:auto; padding:18px 22px 60px; display:none; }
+  #tests.show { display:block; }
+  #playp { position:absolute; right:12px; top:56px; width:430px; max-height:calc(100% - 70px); overflow-y:auto; background:rgba(16,20,24,.92); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:none; z-index:6; }
+  #playp.show { display:block; }
+  #playp .pad { display:grid; grid-template-columns:repeat(3,44px); gap:4px; }
+  #playp .pad button { padding:6px 0; }
+  #playp .words button { margin:2px; padding:3px 7px; font-size:12px; }
+  #playp .log { font-size:11px; color:var(--dim); max-height:110px; overflow-y:auto; white-space:pre-wrap; margin-top:6px; }
+  #playp .on { background:var(--accent); color:#111; border-color:var(--accent); }
+  #lab { position:absolute; inset:0; background:var(--bg); overflow-y:auto; padding:18px 22px 60px; display:none; }
+  #lab.show { display:block; }
+  #lab .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  #lab .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  #lab .knob { display:grid; grid-template-columns:150px 1fr 56px; gap:8px; align-items:center; margin:7px 0; }
+  #lab .knob small { grid-column:1 / -1; color:var(--dim); margin-top:-6px; }
+  #lab input[type=range] { width:100%; }
+  #lab input[type=text], #lab input[type=password] { background:#0f1418; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  #lab .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  #lab button.go { background:var(--good); color:#111; border-color:var(--good); }
+  #lab button:disabled { opacity:.4; cursor:not-allowed; }
+  #lab button.stop { background:var(--bad); color:#fff; border-color:var(--bad); }
+  #lab .chg { color:var(--accent); }
+  #lab pre { white-space:pre-wrap; color:var(--dim); font-size:12px; margin:0; }
+  #lab table { border-collapse:collapse; width:100%; font-size:12px; } #lab td, #lab th { border-bottom:1px solid var(--line); padding:3px 6px; text-align:left; }
+  .charts { display:grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap:14px; }
+  .chart { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .chart h3 { margin:0 0 2px; font-size:13px; }
+  .chart p { margin:0 0 6px; color:var(--dim); font-size:12px; }
+  .chart canvas { width:100%; height:170px; display:block; }
+  .keys { display:flex; flex-wrap:wrap; gap:4px 12px; margin:6px 0 14px; font-size:12px; color:var(--dim); }
+  .keys i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px; border-radius:2px; }
+  .fairbox { background:#0f1418; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-top:10px; color:var(--text); }
+  .fairbox b { font-size:15px; }
+  #tabs { position:absolute; right:12px; top:12px; display:flex; gap:6px; z-index:5; }
+  .note { color:var(--dim); font-size:12px; margin-top:8px; }
+
+  /* ---- phones and small tablets ---- */
+  @media (max-width: 820px) {
+    html, body { height:auto; font-size:14px; overflow-x:hidden; max-width:100vw; }
+    #app { display:flex; flex-direction:column; height:auto; min-height:100%; }
+    #stage { order:0; height:60vh; min-height:300px; margin-top:46px; flex:0 0 auto; }
+    #side { order:1; border-right:0; border-top:1px solid var(--line); overflow:visible; padding:10px 12px 60px; }
+    #tabs { position:fixed; left:0; right:0; top:0; height:46px; padding:6px 8px; background:rgba(16,20,24,.96); border-bottom:1px solid var(--line); z-index:20; }
+    #tabs { gap:4px; }
+    #tabs button { flex:1 1 0; min-width:0; padding:6px 2px; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #hud { left:6px; right:6px; top:6px; max-width:none; padding:5px 8px; font-size:12px; max-height:34%; overflow:hidden; }
+    #legend { display:none; }
+    #tests.show, #lab.show { position:fixed; left:0; right:0; top:46px; bottom:0; z-index:15; padding:12px 12px 80px; -webkit-overflow-scrolling:touch; }
+    #playp { position:fixed; left:0; right:0; bottom:0; top:auto; width:auto; max-height:44vh; background:var(--panel); border-radius:12px 12px 0 0; z-index:16; padding:8px 10px; }
+    #playp .pad { grid-template-columns:repeat(3,52px); }
+    #playp .pad button { padding:10px 0; font-size:16px; }
+    #playp .words button { padding:6px 10px; font-size:13px; }
+    #lab .grid, .charts { grid-template-columns:1fr; }
+    #lab .knob { grid-template-columns:minmax(0,1fr) 48px; gap:4px 8px; }
+    #lab .grid > *, #lab .card, #lab .knob > *, .charts > * { min-width:0; }
+    #lab .card { overflow-wrap:anywhere; }
+    #lab select { max-width:100%; }
+    #lab input[type=text], #lab input[type=password] { max-width:100%; min-width:0; }
+    #lab .knob > b { grid-column:1 / -1; }
+    #lab table, #tests table { display:block; overflow-x:auto; white-space:nowrap; }
+    #lab input[type=text], #lab input[type=password], select, input { font-size:16px; }
+    button, select { min-height:38px; }
+    .bar { grid-template-columns:70px 1fr 40px; }
+    .chart canvas { height:150px; }
+    h1 { font-size:16px; }
+  }
+  @media (max-width: 820px) and (orientation: landscape) and (max-height: 500px) {
+    #stage { height:calc(100vh - 46px); }
+    #playp { left:auto; width:46%; max-height:calc(100vh - 46px); top:46px; border-radius:0; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>living-net — its life in 3D</h1>
+    <div class="sub" style="margin-bottom:6px"><a href="/v2/" style="font-weight:600;color:var(--accent)">➜ open the new viewer (3D rooms with the photos it sees, its feelings, its day)</a></div>
+    <div class="sub">Every move, word, belief and depth ray below is the network's own output, recorded from a saved self. The true room and position are only used for grading.</div>
+
+    <h2>Which self</h2>
+    <select id="selfSel"></select>
+    <div class="sub" id="selfInfo"></div>
+
+    <div id="fair" class="note"></div>
+
+    <h2>Episode</h2>
+    <select id="epSel"></select>
+    <div class="row"><button id="play">Pause</button><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="follow">Follow</button><button id="walls">Low walls</button><button id="ownMap" title="its own map: where it was, coloured by how IT divides the home (its own place sense)">Its map</button><button id="nextSay" title="jump to the next moment it decides to speak">🗣 next</button><button id="nextThink" title="jump to the next moment it really thinks (purple marks)">💭 next</button></div><div id="liveInfo" class="note"></div><div id="ownInfo" class="note"></div>
+    <div class="row"><select id="sound"><option value="off">Sound: off</option><option value="ears">Sound: what its ears hear</option><option value="house">Sound: the HOUSE from outside (everything as it really sounds: things, the family, its voice)</option><option value="voice">Sound: its VOICE out loud (only when it decides to speak)</option><option value="mind">Sound: its inner sound (its mouth, every moment)</option><option value="thought">Sound: its THINKING (the inner voice it hears in its head, only while it thinks)</option></select></div>
+    <div class="note" id="soundNote" style="margin-top:0;color:var(--accent)"></div><input type="range" id="time" min="0" max="0" value="0" step="0.01"><div id="marks" title="purple = it was thinking (pondered, or weighed speaking) · yellow = it spoke" style="position:relative;height:7px;margin:-2px 0 4px"></div>
+    <div class="sub" id="clock"></div>
+
+    <h2>What its eyes get now</h2>
+    <div class="eyes">
+      <figure><img id="eyeImg" alt="what its colour eye sees"><figcaption>colour eye (own eye on raw pixels)</figcaption></figure>
+      <figure><img id="irImg" alt="what its infrared eye sees"><figcaption>infrared eye (sees in the dark)</figcaption></figure>
+    </div>
+    <div id="state"></div>
+
+    <h2>What it hears now</h2>
+    <div id="hears"></div>
+
+    <h2>What it does (act output)</h2>
+    <div id="act"></div>
+
+    <h2>Words it puts out now (its own output)</h2>
+    <div class="note" style="margin-top:0">Only words it heard people say in its life; it picks them itself, nothing is scripted.</div>
+    <div id="words"></div>
+
+    <h2>Where it thinks it is</h2>
+    <div id="belief"></div>
+    <div class="note">Green label = the room it is really in. The room's floor glows by how sure it is.</div>
+  </aside>
+  <main id="stage">
+    <div id="three"></div>
+    <div id="tabs"><button id="tab3d" class="on">3D life</button><button id="tabTests">Tests over its life</button><button id="tabLab">Lab</button><a href="https://living-caregiver.mavicpro-fan.my-app.engineer/" target="_blank" style="margin-left:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);text-decoration:none" title="a copy of the newest self lives with you as its caregiver (the play option moved there)">🧑‍🍼 caregiver</a><a href="/v2/" style="margin-left:8px;padding:6px 10px;border-radius:8px;background:var(--accent);color:#111;font-weight:600;text-decoration:none">New viewer ➜</a></div>
+    <div id="hud"><div class="t" id="hudT"></div><div id="hudS" class="sub"></div></div>
+    <div id="legend" class="min">
+      <div class="lgt" id="legendT" title="show / hide the legend">ℹ️ legend ▸</div>
+      <div id="legendBody">
+      <b>Carried day</b>: the <b>person</b> walks (white trail) and lifts the robot; the network does NOT steer. Its own wish is the <b>orange arrow</b> (its act output), its belief is the floor glow.<br>
+      <b>Talking days</b>: held by the person it cannot move itself (its commands go out, its wheels are in the air); its <b>voice</b> is what it can do. 🗣 = it decided to speak; the person reacts only to a sound they <i>understand</i> as a word ('stop' → puts it down, 'go' → picks it up, 'on' in the dark → light). Put down, its own commands move it (orange trail).<br>
+      <b>💭 Thinking</b>: the purple line is its thought in words, read out through its own parts (nobody writes it); “Sound: its THINKING” plays the inner voice it hears in its head, only at moments it really thinks (purple marks under the time slider, “💭 next” jumps there). dashed lines from its feet are moves it tried <i>in its head</i> before acting (green = imagined to lead to something good, red = not); the bold one is what it chose. Its senses then run on imagination: nothing is perceived in those steps.<br>
+      <b>Robot</b> = the network's body. <b>Orange trail</b>: it drives itself (act). <b>Blue-grey trail</b>: a random walker (yardstick). <b>White trail</b>: the person carries it. <b>Grey</b>: eyes closed.<br>
+      <b>♪ rings</b>: that thing is making sound now.<br>
+      <b>Rays</b> from its head: its own two-eye depth (red = near). <b>Bubble</b> (grey): the word it expects to hear next, not its mouth; 🗣 “word” = it spoke and was understood, 🗣 ~word = it spoke, its sound came closest to that word (not accepted) (its hearing head, not its mouth; what it said is judged by the family's ear). <b>Arm out</b>: it presses. Life 6: two switches a room (a red one is dead today), a dark ceiling = the curtains are closed, the phone moves house every 10th day.
+      </div>
+    </div>
+    <div id="tests"></div>
+    <div id="lab"></div>
+    <div id="playp"></div>
+  </main>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const S = { data: null, ep: null, t: 0, playing: true, speed: 1, follow: false, low: true, objs: {}, sound: 'off', voice: false, said: '' };
+let SELVES = [];                                                   // (2026-12-13) kept selves you can play with: data/play/selves.json (lab/play_selves.py)
+function playKeyFor(name, day) { if (!name || !name.startsWith('live/')) return null; const run = name.split('/')[1]; const k = SELVES.find(x => x.run === run && x.day === day && !x.newest) || SELVES.find(x => x.run === run && x.day === day); return k ? k.key : null; }
+async function startPlay(key) { playMsg('starting…'); const j = await playApi({ action: 'play', run: key, settings: {} }); if ($('selfSel').value !== 'play') { $('selfSel').value = 'play'; playMode(true); } playMsg(j.ok ? 'asked; loading its self takes ~30 s' : 'refused: ' + j.error); }
+const MOMENT = 0.5;   // seconds per moment: what it lived (its ears hear 0.5 s per moment), so 1x is real time
+
+// ---------------------------------------------------------------- scene
+const host = $('three');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio)); renderer.shadowMap.enabled = true;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c0f12);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 100); camera.position.set(4, 11, 13);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(4, 0, 4); controls.enableDamping = true;
+const ambient = new THREE.AmbientLight(0xffffff, 0.4); scene.add(ambient);
+const sky = new THREE.HemisphereLight(0xbfd4ff, 0x202020, 0.35); scene.add(sky);   // a faint night light so the robot and rooms stay visible
+const sun = new THREE.DirectionalLight(0xfff2dd, 0.6); sun.position.set(-4, 12, -6); sun.castShadow = true; scene.add(sun);
+function resize() { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+window.addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(host);
+
+const col = c => new THREE.Color(c[0], c[1], c[2]);
+// world (x, y) in metres -> three (x, 0, y); heading h points along (cos h, sin h)
+const P = (x, y, z = 0) => new THREE.Vector3(x, z, y);
+
+function label(text, opts = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); const fs = opts.size || 34;
+  g.font = `600 ${fs}px system-ui, sans-serif`; const w = Math.ceil(g.measureText(text).width) + 24; c.width = w; c.height = fs + 18;
+  g.font = `600 ${fs}px system-ui, sans-serif`; g.fillStyle = opts.bg || 'rgba(16,20,24,0.78)';
+  const r = 12; g.beginPath(); g.roundRect(0, 0, w, c.height, r); g.fill();
+  g.fillStyle = opts.fg || '#e6e9ec'; g.textBaseline = 'middle'; g.fillText(text, 12, c.height / 2 + 1);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  const k = (opts.scale || 0.28) / fs * 34; sp.scale.set(w / c.height * k, k, 1); sp.renderOrder = 10; return sp;
+}
+
+function wipe(g) {                       // (2026-12-13) free the GPU side of everything in a group, then empty it: Group.clear() alone leaks textures and geometries
+  g.traverse(o => { if (o === g) return; if (o.geometry) o.geometry.dispose(); const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { if (!m) return; if (m.map) m.map.dispose(); m.dispose(); }); });
+  g.clear();
+}
+
+function buildWorld(w) {
+  if (S.objs.world) { wipe(S.objs.world); scene.remove(S.objs.world); }
+  const g = new THREE.Group(); S.objs.world = g; scene.add(g);
+  S.objs.roomLights = []; S.objs.glow = []; S.objs.switches = []; S.objs.switches2 = []; S.objs.shades = []; S.objs.wallMeshes = []; S.objs.rings = {}; S.objs.things = {};
+  S.centre = [(w.sx || w.size || 8) / 2, (w.sy || w.size || 8) / 2];                       // any world: rooms are rectangles (baby home 8×8, toddler 12×8)
+  controls.target.copy(P(S.centre[0], S.centre[1])); camera.position.set(S.centre[0], 11 * S.centre[0] / 4, S.centre[1] + 9 * Math.max(1, S.centre[0] / 4));
+  w.rooms.forEach((r, i) => {
+    const rw = (r.x1 ?? r.x + 4) - r.x, rh = (r.y1 ?? r.y + 4) - r.y, cx = r.x + rw / 2, cy = r.y + rh / 2;
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(rw, rh), new THREE.MeshStandardMaterial({ color: col(r.floor), roughness: 0.9 }));
+    f.rotation.x = -Math.PI / 2; f.position.copy(P(cx, cy)); f.receiveShadow = true; g.add(f);
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(rw - 0.2, rh - 0.2), new THREE.MeshBasicMaterial({ color: 0x4cc38a, transparent: true, opacity: 0, depthWrite: false }));
+    gl.rotation.x = -Math.PI / 2; gl.position.copy(P(cx, cy, 0.01)); g.add(gl); S.objs.glow.push(gl);
+    const L = new THREE.PointLight(0xffe2a8, 0, 7, 1.6); L.position.copy(P(cx, cy, 2.3)); g.add(L); S.objs.roomLights.push(L);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0x333333 })); bulb.position.copy(L.position); g.add(bulb); L.userData.bulb = bulb;
+    const nm = label(r.name, { size: 30, scale: 0.34, bg: 'rgba(0,0,0,0.45)', fg: '#cfd6dd' }); nm.position.copy(P(cx, cy, 0.05)); nm.material.depthTest = true; g.add(nm);
+    // the switch: a plate on the wall by the door
+    const [sx, sy] = r.switch; const sw = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.14), new THREE.MeshStandardMaterial({ color: 0x777777, emissive: 0x000000 }));
+    sw.position.copy(P(sx, sy, 1.2)); g.add(sw); S.objs.switches.push(sw);
+    if (r.switch2) {                                                                  // life 6: a second switch in every room (one of the two may be dead on a day)
+      const [tx, ty] = r.switch2; const sw2 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.14), new THREE.MeshStandardMaterial({ color: 0x777777, emissive: 0x000000 }));
+      sw2.position.copy(P(tx, ty, 1.2)); g.add(sw2); S.objs.switches2[i] = sw2;
+    }
+    const shade = new THREE.Mesh(new THREE.PlaneGeometry(r.x1 - r.x, r.y1 - r.y), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide }));
+    shade.rotation.x = -Math.PI / 2; shade.position.copy(P(cx, cy, 2.45)); shade.visible = false; g.add(shade); S.objs.shades[i] = shade;   // life 6: the curtains are closed by day
+  });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0xd9d4cc, roughness: 0.85 });
+  for (const [x0, y0, x1, y1] of w.walls) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 1, y1 - y0), wallMat); m.position.copy(P((x0 + x1) / 2, (y0 + y1) / 2, 0.5)); m.castShadow = m.receiveShadow = true;
+    g.add(m); S.objs.wallMeshes.push(m);
+  }
+  setWalls();
+  for (const t of w.things) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, t.w * 0.7), new THREE.MeshStandardMaterial({ color: col(t.colour), roughness: 0.6 }));
+    m.position.copy(P(t.x, t.y, t.h / 2)); m.castShadow = true; g.add(m);
+    const l = label(t.name + (t.sound ? ' ♪' : ''), { size: 28, scale: 0.26 }); l.position.copy(P(t.x, t.y, t.h + 0.25)); g.add(l);
+    const rings = new THREE.Group(); rings.position.copy(P(t.x, t.y, t.h + 0.05)); rings.visible = false; g.add(rings);
+    for (let k = 0; k < 3; k++) { const rg = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.24, 32), new THREE.MeshBasicMaterial({ color: 0xf0b429, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); rg.rotation.x = -Math.PI / 2; rg.userData.k = k; rings.add(rg); }
+    S.objs.rings[t.name] = rings;
+    if (t.movable) S.objs.things[t.name] = { m, l, rings, h: t.h };                          // the toddler world: it moves, hides, is carried
+  }
+  // the sister (toddler world): a simple figure, shown where the frame says she is
+  const sib = new THREE.Group(); const sm = new THREE.MeshStandardMaterial({ color: 0xff8fab, roughness: 0.7 });
+  const sb = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.75, 16), sm); sb.position.y = 0.38; sib.add(sb);
+  const sh = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), new THREE.MeshStandardMaterial({ color: 0xf2d0b5 })); sh.position.y = 0.9; sib.add(sh);
+  const st = label('sister', { size: 24, scale: 0.2 }); st.position.y = 1.25; sib.add(st); sib.visible = false; g.add(sib); S.objs.sib = sib;
+}
+function setWalls() { const h = S.low ? 0.9 : 2.5; for (const m of S.objs.wallMeshes || []) { m.scale.y = h; m.position.y = h / 2; } $('walls').textContent = S.low ? 'Low walls' : 'Full walls'; }
+
+// ---------------------------------------------------------------- the robot (its body)
+function buildRobot() {
+  const R = new THREE.Group(); const body = new THREE.MeshStandardMaterial({ color: 0xe8ecef, roughness: 0.4, metalness: 0.2, emissive: 0x3a4148 }); const dark = new THREE.MeshStandardMaterial({ color: 0x2b3640, roughness: 0.5 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.14, 28), dark); base.position.y = 0.11; R.add(base);
+  for (const s of [-1, 1]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 20), dark); wh.rotation.x = Math.PI / 2; wh.position.set(0, 0.09, s * 0.24); R.add(wh); }
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.5, 0.34), body); torso.position.y = 0.45; torso.castShadow = true; R.add(torso);
+  const chest = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.16), new THREE.MeshStandardMaterial({ color: 0x5aa9e6, emissive: 0x1d4a6e })); chest.position.set(0.135, 0.52, 0); R.add(chest);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 12), dark); neck.position.y = 0.76; R.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.92; R.add(head);
+  const skull = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.3), body); skull.castShadow = true; head.add(skull);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.09, 0.24), new THREE.MeshStandardMaterial({ color: 0x0b0f12 })); visor.position.set(0.131, 0.01, 0); head.add(visor);
+  const eyes = []; for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x5aa9e6, emissiveIntensity: 1.5 })); e.position.set(0.14, 0.01, s * 0.06); head.add(e); eyes.push(e); }
+  const lids = []; for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.07, 0.08), dark); l.position.set(0.15, 0.01, s * 0.06); l.visible = false; head.add(l); lids.push(l); }
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.14, 8), dark); ant.position.set(-0.04, 0.17, 0); head.add(ant);
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), new THREE.MeshStandardMaterial({ color: 0xf0b429, emissive: 0xf0b429, emissiveIntensity: 0.6 })); tip.position.set(-0.04, 0.25, 0); head.add(tip);
+  const arm = new THREE.Group(); arm.position.set(0.05, 0.62, -0.2); R.add(arm);
+  const upper = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.05), body); upper.position.x = 0.17; arm.add(upper);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), new THREE.MeshStandardMaterial({ color: 0xf0b429, emissive: 0x000000 })); hand.position.x = 0.36; arm.add(hand);
+  const lamp = new THREE.SpotLight(0xff6060, 0, 4, 0.6, 0.6); lamp.position.set(0.15, 0.92, 0); const lampT = new THREE.Object3D(); lampT.position.set(2, 0.7, 0); R.add(lamp); R.add(lampT); lamp.target = lampT;
+  const bubble = new THREE.Group(); bubble.position.y = 1.45; R.add(bubble);
+  const mindTag = new THREE.Group(); mindTag.position.y = 1.95; R.add(mindTag);   // (2026-12-13) stacked above the head: purple = its thought in words, yellow = what it spoke
+  const rays = new THREE.Group(); rays.position.y = 0.92; R.add(rays);
+  const thinks = new THREE.Group(); thinks.position.y = 0.12; R.add(thinks);   // the moves it tried in its head (imagined), coloured by imagined worth
+  scene.add(R); S.objs.robot = { R, head, eyes, lids, arm, hand, tip, lamp, bubble, mindTag, rays, thinks, bubbleText: null };
+  // the person who carries it (only in carried days): they walk, the network does not steer
+  const man = new THREE.Group(); const skin = new THREE.MeshStandardMaterial({ color: 0xd9a77c }), cloth = new THREE.MeshStandardMaterial({ color: 0x3d6b9e });
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.85, 0.3), new THREE.MeshStandardMaterial({ color: 0x2b2f36 })); legs.position.y = 0.43; man.add(legs);
+  const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.6, 0.42), cloth); trunk.position.y = 1.15; man.add(trunk);
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 16), skin); face.position.y = 1.6; man.add(face);
+  const holdArm = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, 0.08), cloth); holdArm.position.set(0.25, 1.1, 0); man.add(holdArm);
+  const tag = label('person (walks, carries it)', { size: 26, scale: 0.24, bg: 'rgba(223,230,236,0.92)', fg: '#111' }); tag.position.set(-0.7, 1.75, 0); man.add(tag);
+  man.visible = false; scene.add(man); S.objs.man = man;
+  const want = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0.05, 0), 1, 0xf0b429, 0.18, 0.12); R.add(want); S.objs.want = want;
+  const wantTag = label('what the network would do', { size: 24, scale: 0.2, bg: 'rgba(240,180,41,0.95)', fg: '#111' }); wantTag.position.set(1.0, 0.35, 0); R.add(wantTag); S.objs.wantTag = wantTag;
+  // trails
+  S.objs.trail = new THREE.Group(); scene.add(S.objs.trail);
+  // where it really is vs. belief marker
+}
+
+function setBubble(text, hot) {
+  const r = S.objs.robot; if (r.bubbleText === text) return; r.bubbleText = text;
+  wipe(r.bubble); if (!text) return; const l = label(text, { size: 34, scale: 0.3, bg: hot ? 'rgba(240,180,41,0.95)' : 'rgba(255,255,255,0.92)', fg: '#111' }); r.bubble.add(l);
+}
+
+function mindLine(th) {                       // the inner-voice part of think.line, shortened for the 3D label
+  if (!th) return '';
+  const L = th.line || '';
+  const m = L.match(/inner voice sounds like '([^']+)'/); const ends = L.includes('→ speaks') ? '→ speaks' : (L.includes('→ quiet') || L.includes('stays quiet') ? '→ stays quiet' : '');
+  const mm = !m && /inner voice is a mumble/.test(L);
+  if (m || mm) { const sv = th.vSay !== undefined ? ` (say ${th.vSay.toFixed(2)} vs quiet ${(th.vQuiet || 0).toFixed(2)})` : ''; return `💭 ${m ? `'${m[1]}'` : 'mumble'}${sv} ${ends}`.trim(); }
+  if (L) return '💭 ' + (L.length > 70 ? L.slice(0, 68) + '…' : L);
+  return th.heard ? '💭 (inner voice)' : '';
+}
+function setMindTag(f) {
+  const r = S.objs.robot; if (!r.mindTag) return;
+  const th = f.think; const thought = (th && (th.heard || th.line)) ? mindLine(th) : '';
+  const spoke = f.said ? (f.understood ? `🗣 “${f.understood}” — understood` : (f.own ? `🗣 ~${f.own} — not understood` : '🗣 ~~~ (babble)')) : (thought ? '🤐 stayed quiet' : '');
+  const key = thought + '|' + spoke; if (r.mindKey === key) return; r.mindKey = key;
+  wipe(r.mindTag); if (!thought && !spoke) return;
+  let y = 0;
+  if (spoke) { const l = label(spoke, { size: 30, scale: 0.26, bg: f.said ? 'rgba(240,180,41,0.95)' : 'rgba(120,120,120,0.75)', fg: f.said ? '#111' : '#eee' }); l.position.y = y; r.mindTag.add(l); y += 0.36; }
+  if (thought) { const l = label(thought, { size: 30, scale: 0.26, bg: 'rgba(166,120,240,0.95)', fg: '#111' }); l.position.y = y; r.mindTag.add(l); }
+}
+function setThink(th) {
+  const r = S.objs.robot; wipe(r.thinks); if (!th || !th.cands) return;
+  const vs = th.cands.map(c => c.v), lo = Math.min(...vs), hi = Math.max(...vs); const best = vs.indexOf(hi);
+  th.cands.forEach((c, i) => {
+    const q = hi > lo ? (c.v - lo) / (hi - lo) : 0.5, col = new THREE.Color().setHSL(0.33 * q, 0.9, 0.55), a = c.turn * Math.PI / 180, len = 0.25 + c.fwd * 2;
+    if (c.press) { const m = new THREE.Mesh(new THREE.SphereGeometry(i === best ? 0.09 : 0.06, 12, 10), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: i === best ? 1 : 0.5 })); m.position.set(0.45, 0.5, 0); r.thinks.add(m); return; }
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(Math.cos(a) * len, 0, Math.sin(a) * len)]);
+    r.thinks.add(new THREE.Line(geo, new THREE.LineDashedMaterial({ color: col, dashSize: 0.06, gapSize: 0.04, transparent: true, opacity: i === best ? 1 : 0.45 })).computeLineDistances());
+  });
+}
+
+function setRays(near, h) {
+  const r = S.objs.robot; wipe(r.rays); if (!near) return;
+  const lo = Math.min(...near), hi = Math.max(...near), fov = 70 * Math.PI / 180;
+  near.forEach((v, i) => {
+    const q = hi > lo ? (v - lo) / (hi - lo) : 0.5;                 // relative nearness across its view: 1 = nearest
+    const len = 0.5 + (1 - q) * 3.0; const a = (i - 3.5) / 8 * fov;  // left -> right across the view
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.15, 0, 0), new THREE.Vector3(0.15 + Math.cos(a) * len, 0, Math.sin(a) * len)]);
+    const c = new THREE.Color().setHSL(0.66 * (1 - q), 0.85, 0.55);
+    r.rays.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.85 })));
+  });
+}
+
+function placeColour(k) { const c = new THREE.Color(); c.setHSL((k * 0.61803398875) % 1, 0.75, 0.55); return c; }
+function buildOwn(ep) {
+  if (!S.objs.own) { S.objs.own = new THREE.Group(); scene.add(S.objs.own); }
+  const G = S.objs.own; wipe(G); G.visible = !!S.ownMap; if (!S.ownMap) { $('ownInfo').textContent = ''; return; }
+  const fr = (ep.frames || []).filter(f => f.place); if (!fr.length) { $('ownInfo').textContent = 'Its own map: no place sense in this episode.'; return; }
+  const pos = [], col = [], seen = {};
+  fr.forEach(f => { const p = P(f.x, f.y, 0.08); pos.push(p.x, p.y, p.z); const c = placeColour(f.place[0]); col.push(c.r, c.g, c.b); seen[f.place[0]] = (seen[f.place[0]] || 0) + 1; });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  G.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.13, vertexColors: true, transparent: true, opacity: 0.9 })));
+  const big = Object.entries(seen).sort((a, b) => b[1] - a[1]); const sure = fr.reduce((a, f) => a + f.place[1], 0) / fr.length;
+  $('ownInfo').innerHTML = `<b>Its own map</b>: each dot is a spot where it really was, coloured by the place IT says it is in (its own place sense; nobody tells it the rooms). This day it used <b>${big.length}</b> places of its own; the biggest ${big.slice(0, 4).map(([k, n]) => `<span style="color:#${placeColour(+k).getHexString()}">●</span> ${Math.round(n / fr.length * 100)}%`).join(' ')}; how sure on average ${(sure * 100).toFixed(1)}%. When the colours start to follow the rooms, it is drawing the home by itself.`; }
+function buildTrail(ep) {
+  const T = S.objs.trail; wipe(T); const fr = ep.frames; if (fr.length < 2) return;
+  for (let i = 1; i < fr.length; i++) {
+    const a = fr[i - 1], b = fr[i]; const c = b.closed ? 0x666f78 : ((b.driver === 'network' || b.driver === 'self') ? 0xf0b429 : b.driver === 'random' ? 0x8fa3b8 : 0xdfe6ec);
+    const geo = new THREE.BufferGeometry().setFromPoints([P(a.x, a.y, 0.03), P(b.x, b.y, 0.03)]);
+    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.25 })); line.userData.i = i; T.add(line);
+  }
+  if (ep.kind === 'switch' || ep.kind === 'random') {        // where it started
+    const s = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.17, 24), new THREE.MeshBasicMaterial({ color: 0xf0b429, side: THREE.DoubleSide })); s.rotation.x = -Math.PI / 2; s.position.copy(P(fr[0].x, fr[0].y, 0.02)); T.add(s);
+  }
+}
+
+// ---------------------------------------------------------------- side panel
+function bars(el, rows, opts = {}) {
+  el.innerHTML = rows.map(r => {
+    const v = r.v, w = opts.signed ? Math.min(50, Math.abs(v) / (opts.max || 1) * 50) : Math.min(100, Math.max(0, v / (opts.max || 1)) * 100);
+    const left = opts.signed ? (v >= 0 ? 50 : 50 - w) : 0;
+    return `<div class="bar ${r.true ? 'true' : ''}"><span class="lab">${r.k}</span><span class="track"><span class="fill" style="left:${left}%;width:${w}%;background:${r.c || 'var(--blue)'}"></span></span><span class="v">${r.s ?? v.toFixed(2)}</span></div>`;
+  }).join('');
+}
+
+function showFrame(f, i, n) {
+  const ep = S.ep; const W = S.data.world;
+  $('eyeImg').src = 'data:image/png;base64,' + f.eye; $('irImg').src = f.ir ? 'data:image/png;base64,' + f.ir : BLANK;
+  $('irImg').style.opacity = f.ir ? 1 : 0.15;
+  const tags = [];
+  tags.push(`<span class="tag ${(f.driver === 'network' || f.driver === 'self') ? 'hot' : ''}">${f.driver === 'network' ? 'the network drives' : f.driver === 'self' ? (f.alone ? 'ALONE: the person is away, its own commands move it' : 'put down: its own commands move it') : f.driver === 'random' ? 'random walker (yardstick, not the network)' : 'held by the person (it cannot move itself)'}</span>`);
+  (f.events || []).forEach(e => tags.push(`<span class="tag good">${e}</span>`));
+  if (f.closed) tags.push('<span class="tag bad">eyes closed</span>');
+  tags.push(`<span class="tag">${f.lit < 0.3 ? 'dark here' : 'lit here'} (${f.lit})</span>`);
+  if (f.pressed) tags.push('<span class="tag good">pressed the switch</span>');
+  if (f.sees) tags.push(`<span class="tag">in view: ${f.sees}</span>`);
+  tags.push(`<span class="tag">surprise ${f.surprise}</span>`);
+  $('state').innerHTML = '<div style="margin-top:8px">' + tags.join('') + '</div>';
+  const H = [];
+  H.push((f.sounding && f.sounding.length) ? f.sounding.map(n => `<span class="tag hot">♪ ${n}</span>`).join('') : '<span class="tag">no thing is sounding</span>');
+  if (f.heard && f.heard.length) H.push(`<span class="tag">a person says: “${f.heard.join(' ')}”</span>`);
+  H.push(`<span class="tag">loudness ${f.loud}</span>`);
+  H.push(f.mindLoud == null && f.sayP != null ? '<div class="note">Its voice: shown below when it decides to speak' + (S.ep && S.ep.kind === 'play' ? ' (you hear it with sound on in your browser)' : '') + '.</div>' : f.mindLoud != null ? `<div class="note">Its inner sound now (made by its mouth from its state, nothing looked up): real loudness <b style="color:var(--text)">${f.mindLoud}</b>${f.mindLoud < 1 ? ' (almost silent: it keeps its mouth quiet)' : ''} — “its inner sound” plays every moment made audible on its own.</div>` : '<div class="note">This self has no mouth yet (selves from before 15:30 UTC).</div>');
+  if (ep.voice) {
+    const ns = ep.frames.filter(x => x.said).length, nu = ep.frames.filter(x => x.understood).length;
+    H.push(`<div class="note">In this episode it spoke <b style="color:var(--text)">${ns}</b> time(s), understood as a word ${nu} time(s)${ns ? ' — press “🗣 next” to jump there' : ' — so “its VOICE out loud” is silent here: it chose not to speak'}.</div>`);
+  }
+  if (f.think) {
+    const t = f.think, cs = t.cands || [], best = cs.length ? cs.reduce((a, b) => b.v > a.v ? b : a) : null;
+    const nm = c => c.press ? 'press' : c.fwd === 0 ? 'wait' : (c.turn === 0 ? 'forward' : `forward, turn ${c.turn > 0 ? '+' : ''}${c.turn}°`);
+    if (t.line) H.push(`<div class="note" style="border-left:3px solid #a678f0;padding-left:6px">💭 <b style="color:var(--text)">${t.line}</b>${t.heard ? ' <span class="sub">(“Sound: its THINKING” plays this inner voice)</span>' : ''}<br><span class="sub">Read out through its own parts: its word head, its room sense and its worth head on what it imagined; the inner voice is its own mouth, heard by the same listener as the person.</span></div>`);
+    H.push(`<div class="note">💭 <b style="color:var(--text)">Thought ${t.steps} step(s)</b> before acting <span class="sub">('thought enough?' each step: ${(t.halts || []).map(x => (x * 100).toFixed(0) + '%').join(' → ')})</span>${t.steps === 0 ? ' — acted at once' : ''}`
+      + (cs.length ? `<br>Tried in its head (imagined worth, two moments ahead): ${cs.map(c => `${c === best ? '<b style="color:var(--accent)">' : ''}${nm(c)} ${(c.v * 100).toFixed(0)}%${c === best ? '</b>' : ''}`).join(' · ')}` : '')
+      + (t.vSay != null ? `<br>Inner speech: imagined saying it ${(t.vSay * 100).toFixed(0)}% vs staying quiet ${(t.vQuiet * 100).toFixed(0)}%` : '') + '</div>');
+  }
+  if (f.sayP != null) {
+    H.push(`<div class="note">Wants to speak: <b style="color:var(--text)">${(f.sayP * 100).toFixed(0)}%</b> ${f.said ? (f.understood ? `— 🗣 it spoke, the person understood “<b style="color:var(--accent)">${f.understood}</b>”` : `— 🗣 it spoke${f.own ? `, closest to “${f.own}”` : ''}, the person did not understand a word`) + (f.why ? ` <span class="sub">(why: ${{urge: 'its own urge', explore: 'a random try', think: 'the planner added it', echo: 'the echo game asked', rate: 'a fixed rate (test)'}[f.why] || f.why})</span>` : '') : ''}<br>
+      This movement is mine: <b style="color:var(--text)">${f.agency == null ? '–' : (f.agency * 100).toFixed(0) + '%'}</b> <span class="sub">(${f.driver === 'self' ? 'really: it moved itself' : f.driver === 'carried' ? 'really: the person moved it' : ''})</span></div>`);
+  }
+  if (f.feel) {   // (life 7A) the felt body: D unmet need, S contact need, A activation, g goal trace, P pain; and what moved them this moment
+    const nm = { D: 'need (D)', S: 'contact (S)', A: 'activation (A)', g: 'goal trace (g)', P: 'pain (P)', B: 'boredom (B)', H: 'hunger (H)', T: 'stress (T)', W: 'weakness (W)', Z: 'satisfaction (Z)', Y: 'tiredness (Y)', L: 'learning (L)' },
+      col = { D: '#e0604a', S: '#5aa9e6', A: '#e0a030', g: '#a678f0', P: '#ff3030', B: '#888', H: '#f08030', T: '#d03060', W: '#707090', Z: '#50c070', Y: '#6080c0', L: '#f0d040' };
+    const keys = f.feel.length >= 12 ? ['D', 'S', 'A', 'g', 'P', 'B', 'H', 'T', 'W', 'Z', 'Y', 'L'] : f.feel.length >= 11 ? ['D', 'S', 'A', 'g', 'P', 'B', 'H', 'T', 'W', 'Z', 'Y'] : f.feel.length >= 6 ? ['D', 'S', 'A', 'g', 'P', 'B'] : ['D', 'S', 'A', 'g', 'P'];   // (life 8) eleven feelings
+    const ev = Object.entries(f.feelEv || {}).filter(([k, v]) => v && k !== 'frozen' && k !== 'E' && k !== 'R').map(([k, v]) => `${k}${typeof v === 'number' && v !== 1 ? ' ' + v.toFixed(2) : ''}`);
+    const bar = (label, v, c) => `<span style="display:inline-block;margin-left:8px"><span class="sub">${label}</span> <span style="display:inline-block;width:90px;height:9px;background:#222;vertical-align:middle;border-radius:3px"><span style="display:block;width:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%;height:9px;background:${c};border-radius:3px"></span></span> <b style="color:var(--text)">${v.toFixed(2)}</b></span>`;
+    if (f.energy != null) H.push(`<div class="note" style="border-left:3px solid #f0a030;padding-left:6px">🍼 <b style="color:var(--text)">Its stores</b> ${bar('energy (food)', f.energy, f.energy < 0.25 ? '#ff3030' : f.energy < 0.5 ? '#f0a030' : '#50c070')}${f.rest != null ? bar('rest (sleep)', f.rest, f.rest < 0.25 ? '#ff3030' : '#6080c0') : ''} <span class="sub">(life 8: it drains with time, moving and crying; milk fills it; a night fills the rest)</span></div>`);
+    H.push(`<div class="note" style="border-left:3px solid #e0604a;padding-left:6px">❤ <b style="color:var(--text)">How it feels</b> ${keys.map((k, j) => `<span style="display:inline-block;margin-left:8px"><span class="sub">${nm[k]}</span> <span style="display:inline-block;width:60px;height:7px;background:#222;vertical-align:middle;border-radius:3px"><span style="display:block;width:${Math.round((f.feel[j] || 0) * 100)}%;height:7px;background:${col[k]};border-radius:3px"></span></span> <b style="color:var(--text)">${(f.feel[j] || 0).toFixed(2)}</b></span>`).join('')}
+      ${ev.length ? `<br><span class="sub">what moved it: ${ev.join(', ')}</span>` : ''}${f.feelEv && f.feelEv.frozen ? ' <span class="sub">(held or dark: it cannot act)</span>' : ''}</div>`);
+  }
+  if (f.dec) {   // (life 7A step 2) decision -> execution -> consequence (the consequence shown is of the LAST moment)
+    const d = f.dec, e = f.exe, c = f.cons, pl = d.plan || {};
+    H.push(`<div class="note" style="border-left:3px solid #5aa9e6;padding-left:6px">📋 <b style="color:var(--text)">Decision</b> ${d.free ? 'free to act' : 'held'} · speak ${(d.p * 100).toFixed(0)}%${d.u != null ? ', urge ' + (d.u * 100).toFixed(0) + '%' : ''}${d.why ? ', because: ' + d.why : ''}${pl.steps ? ` · thought ${pl.steps} step(s)${pl.say ? ', the planner votes to speak' : ''}` : ''}${d.try ? ' · trying something new' : ''}
+      <br><b style="color:var(--text)">Did</b> forward ${e.cmd[0]} m, turn ${e.cmd[1]}°${e.cmd[2] ? ', pressed' : ''}${e.said ? `, spoke${e.word ? ' “' + e.word + '”' : e.guess ? ' (closest “' + e.guess + '” ' + e.wclose + ')' : ' (no word)'}${e.loud ? ', loud' : ''}` : ', silent'}${e.vctl ? ` · voice [${e.vctl.map(v => v.toFixed(2)).join(' ')}]` : ''}
+      ${c ? `<br><b style="color:var(--text)">Came of the last moment</b> ${c.reply ? 'reply “' + c.reply + '”' : 'no reply'}${c.bump ? ', bumped' : ''}${c.praise ? ', praised' : ''}${c.lit != null ? ', light ' + c.lit : ''}${c.lit5 != null ? ', lit after 5: ' + c.lit5 : ''}${c.feel ? ' · felt D ' + c.feel[0].toFixed(2) + ' A ' + c.feel[2].toFixed(2) : ''}` : ''}</div>`);
+  }
+  if (f.hand || f.life9) {   // (life 9 viewer, 14 Dec) the hand, what it attends to and learns, who speaks, its drives and wants, the things that changed, the person's doing
+    const hd = f.hand || {}, l9 = f.life9 || {}, pg = l9.progress9, sp = l9.speech9, fm = l9.family9, who = ['mummy', 'daddy', 'someone', 'nobody'];
+    const parts = [];
+    if (f.hand) parts.push(`<b style="color:var(--text)">Hand</b> posture ${(hd.posture * 100).toFixed(0)}% ${hd.posture < 0.5 ? '(sitting: it cannot drive)' : '(standing)'}${hd.held ? `, holding <b style="color:var(--accent)">${hd.held}</b>` : ''}${hd.reach ? `, reaching ${hd.reach.toFixed(2)}` : ''}${hd.grasp ? ', grasp closed' : ''}${hd.contact ? ', <b style="color:var(--good)">hand contact</b>' : ''}${hd.rear ? ', backed into something' : ''}`);
+    if (pg) parts.push(`<b style="color:var(--text)">Attends to</b> ${pg.key || 'nothing'}${pg.err != null ? `, forecast error ${pg.err.toFixed(2)}` : ''}, learning ${pg.learn.toFixed(2)}${pg.learnW ? `, words ${pg.learnW.toFixed(2)}` : ''}`);
+    if (sp) parts.push(`<b style="color:var(--text)">Voice near it</b> ${who[sp.who] || 'nobody'}${sp.turn === 1 ? ' speaking' : sp.turn === 2 ? ' just stopped' : ''}${sp.kind ? ` (${sp.kind})` : ''}${sp.ansLag != null ? `, answered ${sp.ansLag} moments after its sound` : ''}`);
+    if (l9.drives) parts.push(`<b style="color:var(--text)">Drives on</b> ${Object.entries(l9.drives).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ') || 'none'}${l9.want ? `, want: ${typeof l9.want === 'string' ? l9.want : JSON.stringify(l9.want)}` : ''}${l9.conflict ? `, conflict: ${l9.conflict}` : ''}`);
+    if (l9.change) parts.push(`<b style="color:var(--text)">Changed now</b> ${l9.change.map(c => `${c.thing || ''} ${c.kind || ''} by ${c.by || '?'}`).join(', ')}`);
+    if (l9.need) parts.push(`<b style="color:var(--text)">Need closed</b> ${l9.need.kind} ${l9.need.how}`);
+    if (fm) parts.push(`<b style="color:var(--text)">The person</b> ${fm.routine || 'idle'}${fm.held ? `, holds ${fm.held}` : ''}${fm.look ? `, looks at ${fm.look}` : ''}`);
+    if (parts.length) H.push(`<div class="note" style="border-left:3px solid #f0d040;padding-left:6px">✋ <b style="color:var(--text)">Life 9</b> ${parts.join('<br>')}</div>`);
+  }
+  $('hears').innerHTML = H.join('');
+  if (f.act) { // forward max 0.5 m, turn max 45 deg, press: its logit (above 0 = it presses)
+    const rows = [{ k: 'forward', v: f.act.fwd / 0.5, s: f.act.fwd.toFixed(2) + ' m' }, { k: 'turn', v: f.act.turn / 45, s: f.act.turn.toFixed(0) + '°' }, { k: 'press', v: Math.max(-1, Math.min(1, f.act.press / 5)), s: f.act.press.toFixed(1), c: f.act.press > 0 ? 'var(--accent)' : 'var(--blue)' }];
+    if (f.act.posture != null) rows.push({ k: 'posture', v: f.act.posture, s: f.act.posture >= 0.5 ? 'stand' : 'sit', c: f.act.posture >= 0.5 ? 'var(--good)' : 'var(--blue)' }, { k: 'reach', v: f.act.reach, s: f.act.reach.toFixed(2) }, { k: 'grasp', v: Math.max(-1, Math.min(1, f.act.grasp / 5)), s: f.act.grasp > 0 ? 'close' : 'open', c: f.act.grasp > 0 ? 'var(--accent)' : 'var(--blue)' });   // (life 9 viewer) the hand
+    bars($('act'), rows, { signed: true, max: 1 });
+  }
+  bars($('words'), f.words.map(([w, p]) => ({ k: w, v: p, s: (p * 100).toFixed(0) + '%', true: w === f.sees })), { max: 1 });
+  bars($('belief'), f.roomBelief.map((p, r) => ({ k: W.rooms[r].name, v: p, s: (p * 100).toFixed(0) + '%', true: r === f.room, c: r === f.room ? 'var(--good)' : 'var(--blue)' })), { max: 1 });
+  const hh = Math.floor(f.hour), mm = Math.round((f.hour - hh) * 60);
+  $('clock').textContent = `moment ${i + 1} / ${n} · ${String(hh).padStart(2, '0')}:${String(mm % 60).padStart(2, '0')}`;
+  $('hudT').textContent = ep.title;
+  const best = f.roomBelief.indexOf(Math.max(...f.roomBelief));
+  $('hudS').innerHTML = `It believes: <b>${W.rooms[best].name}</b> (${(f.roomBelief[best] * 100).toFixed(0)}%) · really: ${W.rooms[f.room].name} ${best === f.room ? '✔' : '✘'} · expects to hear “${f.words[0][0]}”` + ((ep.kind === 'switch' || ep.kind === 'think') ? ` · ${ep.won ? 'it put the light on' : 'no light this time'}` : ep.kind === 'ask' ? ` · ${ep.won ? 'its words got the light on' : 'no light: not understood / not asked'}` : '');
+}
+
+// ---------------------------------------------------------------- playback
+const lerp = (a, b, k) => a + (b - a) * k;
+const lerpAng = (a, b, k) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * k; };
+(() => { const lg = $('legend'), t = $('legendT'); const set = (min) => { lg.classList.toggle('min', min); t.textContent = min ? 'ℹ️ legend ▸' : 'ℹ️ legend ▾ (hide)'; try { localStorage.setItem('legendMin', min ? '1' : '0'); } catch (e) {} };
+  set((localStorage.getItem('legendMin') ?? '1') === '1'); t.onclick = () => set(!lg.classList.contains('min')); })();   // (2026-12-13) the legend collapses to a small pill so it stays out of the 3D space
+let lastShown = -1;
+function apply(t) {
+  const fr = S.ep.frames; const n = fr.length; t = Math.max(0, Math.min(n - 1, t)); const i = Math.floor(t), k = t - i; const a = fr[i], b = fr[Math.min(n - 1, i + 1)];
+  const r = S.objs.robot; const x = lerp(a.x, b.x, k), y = lerp(a.y, b.y, k), h = lerpAng(a.h, b.h, k);
+  const f = k < 0.5 ? a : b;
+  const carried = (k < 0.5 ? a : b).driver === 'carried';   // 'self' = put down on the floor
+  r.R.position.copy(P(x, y, carried ? 0.55 : 0)); r.R.rotation.y = -h;
+  S.objs.man.visible = carried || !!f.person;                                   // (7C) the person stands where they are while it is on its own
+  if (carried) { S.objs.man.position.copy(P(x - Math.cos(h) * 0.45, y - Math.sin(h) * 0.45)); S.objs.man.rotation.y = -h; }
+  else if (f.person) { S.objs.man.position.copy(P(f.person[0], f.person[1])); S.objs.man.rotation.y = -Math.atan2(y - f.person[1], x - f.person[0]); }
+  const fa = (k < 0.5 ? a : b).act;                                     // its own act output: where it would go if it steered
+  S.objs.want.visible = S.objs.wantTag.visible = !!(fa && (carried || (k < 0.5 ? a : b).driver === 'network'));
+  if (fa) { const tr = fa.turn * Math.PI / 180, len = 0.35 + Math.max(0, fa.fwd) * 3; S.objs.want.setDirection(new THREE.Vector3(Math.cos(tr), 0, Math.sin(tr))); S.objs.want.setLength(len, 0.18, 0.12);
+            S.objs.wantTag.position.set(Math.cos(tr) * (len + 0.25), 0.35, Math.sin(tr) * (len + 0.25)); S.objs.wantTag.visible = carried && S.objs.want.visible; }
+  // lights in the rooms and on the switches
+  f.lights.forEach((on, j) => { if (!S.objs.roomLights[j]) return; S.objs.roomLights[j].intensity = on ? 9 : 0; S.objs.roomLights[j].userData.bulb.material.color.set(on ? 0xffe2a8 : 0x333333); S.objs.switches[j].material.emissive.set(on ? 0xf0b429 : 0x000000); });
+  const day = Math.max(0, Math.min(1, (f.hour - 6) / 1.5, (19.5 - f.hour) / 1.5)); ambient.intensity = 0.12 + 0.5 * day; sun.intensity = 0.1 + 0.8 * day;
+  S.objs.shades.forEach((s, j) => { if (!s) return; const c = f.curtains ? f.curtains[j] : 1; s.visible = c < 0.99 && day > 0.05; s.material.opacity = 0.75 * (1 - c) * day; });   // life 6: closed curtains darken the room by day
+  S.objs.switches2.forEach((sw2, j) => { if (!sw2) return; const br = !!(f.broken && f.broken.includes(j)); sw2.material.emissive.set(f.lights[j] ? 0xf0b429 : 0x000000); S.objs.switches[j].material.color.set(br ? 0x8a3a3a : 0x777777); if (br) S.objs.switches[j].material.emissive.set(0x000000); });   // life 6: a dead first switch shows red
+  scene.background.setRGB(0.03 + 0.12 * day, 0.04 + 0.14 * day, 0.05 + 0.18 * day);
+  // belief glow
+  f.roomBelief.forEach((p, j) => { if (S.objs.glow[j]) S.objs.glow[j].material.opacity = 0.55 * p; });
+  // eyes, lids, infrared lamp, arm
+  r.lids.forEach(l => l.visible = !!f.closed); r.eyes.forEach(e => e.visible = !f.closed);
+  r.lamp.intensity = (f.ir && f.lit < 0.3) ? 6 : 0;
+  const press = f.act ? f.act.press : -9; const reach = press > 0 ? 1 : Math.max(0, Math.min(1, (press + 3) / 3)) * 0.4;
+  r.arm.rotation.z = -1.1 + reach * 1.1; r.hand.material.emissive.set(f.pressed ? 0xf0b429 : 0x000000);
+  r.tip.material.emissiveIntensity = f.driver === 'network' ? 1.4 : 0.2;
+  setThink(f.think);
+  setMindTag(f);                                                   // (2026-12-13) purple thought / yellow speech stacked above the head
+  if (f.said) setBubble(f.understood ? `🗣 “${f.understood}”` : (f.own ? `🗣 ~${f.own}` : '🗣 ~~~'), !!f.understood); else if (f.think && f.think.steps > 0 && !(f.words[0][1] > 0.15)) setBubble(`💭 ${f.think.steps}`, false); else
+  setBubble(f.words[0][1] > 0.15 ? `${f.words[0][0]} ${(f.words[0][1] * 100).toFixed(0)}%` : '…', f.words[0][0] === 'light' || f.words[0][0] === 'on');
+  setRays(f.closed ? null : f.near, h);
+  S.objs.trail.children.forEach(c => { if (c.userData.i !== undefined) c.material.opacity = c.userData.i <= i ? 0.95 : 0.12; });
+  if (S.follow) { controls.target.lerp(P(x, y, 0.5), 0.15); }
+  const now = performance.now() / 1000;
+  for (const [name, o] of Object.entries(S.objs.things || {})) {             // things that move: where they are now; hidden ones (in the toybox, in a hand) are not shown
+    const p = f.things && f.things[name]; if (!p) continue;
+    const hid = !!p[2]; o.m.visible = o.l.visible = !hid; o.m.position.copy(P(p[0], p[1], o.h / 2)); o.l.position.copy(P(p[0], p[1], o.h + 0.25)); o.rings.position.copy(P(p[0], p[1], o.h + 0.05));
+  }
+  if (S.objs.sib) { S.objs.sib.visible = !!f.sib; if (f.sib) S.objs.sib.position.copy(P(f.sib[0], f.sib[1])); }
+  { const key = JSON.stringify(f.shut || []);                                         // (7C) shut doors: a dark slab in the doorway
+    if (key !== S.shutKey) { S.shutKey = key; if (S.objs.shutG) { wipe(S.objs.shutG); scene.remove(S.objs.shutG); } S.objs.shutG = new THREE.Group(); scene.add(S.objs.shutG);
+      (f.shut || []).forEach(d => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.0, 0.12), new THREE.MeshStandardMaterial({ color: 0x5a3b22 })); m.position.copy(P(d[0], d[1], 1.0)); if (Math.abs(d[0] - S.centre[0]) < 0.01) m.rotation.y = Math.PI / 2; S.objs.shutG.add(m);
+        const l = label('door shut', { size: 24, scale: 0.2, bg: 'rgba(90,59,34,0.95)' }); l.position.copy(P(d[0], d[1], 2.3)); S.objs.shutG.add(l); }); } }
+  for (const [name, rg] of Object.entries(S.objs.rings)) {
+    const on = (f.sounding || []).includes(name); rg.visible = on;
+    if (on) rg.children.forEach(c => { const ph = (now * 0.9 + c.userData.k / 3) % 1; c.scale.setScalar(0.6 + ph * 2.2); c.material.opacity = 0.85 * (1 - ph); });
+  }
+  if (i !== lastShown) { showFrame(f, i, n); if (S.playing) playMoment(f, i); lastShown = i; }
+  $('time').value = t;
+}
+
+let prev = performance.now();
+function loop(now) {
+  const dt = (now - prev) / 1000; prev = now;
+  if (S.ep && S.playing) { S.t += dt / MOMENT * S.speed; if (S.t >= S.ep.frames.length - 1) { S.t = S.ep.frames.length - 1; S.playing = false; $('play').textContent = 'Play'; } }
+  if (S.ep) apply(S.t);
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+}
+
+// ---------------------------------------------------------------- sound: what it heard, what it hears in its mind, its voice
+let AC = null; const buffers = {}, bufOrder = [];
+async function buffer(url, need) {           // (2026-12-13) one decoded buffer per file (the live ?n=... grows every refresh): refetch only when the wanted second is past what it holds; 8 files at most
+  if (!url) return null; const key = url.split('?')[0]; const have = buffers[key];
+  if (have && (have.url === url || have.pending || (have.buf && need !== undefined && need <= have.buf.duration))) return have.buf;
+  if (!have) { bufOrder.push(key); while (bufOrder.length > 8) delete buffers[bufOrder.shift()]; }
+  const slot = buffers[key] = { url, buf: have ? have.buf : null, pending: true };
+  try { AC = AC || new AudioContext(); const b = await (await fetch(url)).arrayBuffer(); slot.buf = await AC.decodeAudioData(b); } catch (e) {}
+  slot.pending = false; return slot.buf;
+}
+async function playMoment(f, i) {
+  if (S.sound === 'off') return; AC = AC || new AudioContext(); if (AC.state === 'suspended') AC.resume();
+  let buf, start;
+  if (S.sound === 'ears') { start = i * MOMENT; buf = await buffer(S.ep.audio, start + MOMENT); }
+  else if (S.sound === 'house') { if (!S.ep.house) return; start = i * MOMENT; buf = await buffer(S.ep.house, start + MOMENT); }   // (2026-12-13) the house from outside
+  else if (S.sound === 'voice') { if (!S.ep.voice || !f.said) return; start = i * MOMENT; buf = await buffer(S.ep.voice, start + MOMENT); }
+  else if (S.sound === 'thought') { if (!S.ep.thought || !(f.think && f.think.heard)) return; start = i * MOMENT; buf = await buffer(S.ep.thought, start + MOMENT); }
+  else { if (!S.ep.mind) return; start = i * MOMENT; buf = await buffer(S.ep.mind, start + MOMENT); }
+  if (!buf) return; const src = AC.createBufferSource(); src.buffer = buf; src.playbackRate.value = S.speed;
+  const gain = AC.createGain(); gain.gain.value = 0.9; src.connect(gain).connect(AC.destination); src.start(0, start, MOMENT);
+}
+$('nextSay').onclick = () => { if (!S.ep) return; const fr = S.ep.frames; const j = fr.findIndex((x, k) => k > Math.floor(S.t) && x.said);
+  if (j < 0) { $('nextSay').textContent = '🗣 none after'; setTimeout(() => $('nextSay').textContent = '🗣 next', 1500); return; }
+  S.t = Math.max(0, j - 1); lastShown = -1; if (!S.playing) $('play').click(); };
+function buildMarks(ep) { const n = Math.max(1, ep.frames.length - 1);
+  $('marks').innerHTML = ep.frames.map((x, k) => (x.think && x.think.heard ? `<span style="position:absolute;left:${k / n * 100}%;top:0;width:2px;height:4px;background:#a678f0"></span>` : '')
+    + (x.said ? `<span style="position:absolute;left:${k / n * 100}%;top:4px;width:2px;height:3px;background:#f0b429"></span>` : '')).join(''); }
+$('nextThink').onclick = () => { if (!S.ep) return; const fr = S.ep.frames; const j = fr.findIndex((x, k) => k > Math.floor(S.t) && x.think && x.think.heard);
+  if (j < 0) { $('nextThink').textContent = '💭 none after'; setTimeout(() => $('nextThink').textContent = '💭 next', 1500); return; }
+  S.t = j; lastShown = -1; if (S.playing) $('play').click(); };
+$('sound').onchange = e => { S.sound = e.target.value; unlockAudio(); soundNote(); };
+// phones (Android Chrome, iPhone Safari) only let a page make sound after a tap: the first tap anywhere unlocks it
+function unlockAudio() {
+  try { AC = AC || new AudioContext(); if (AC.state !== 'running') AC.resume();
+    const b = AC.createBuffer(1, 1, 22050), src = AC.createBufferSource(); src.buffer = b; src.connect(AC.destination); src.start(0);
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+}
+['pointerdown', 'touchend', 'keydown', 'click'].forEach(ev => document.addEventListener(ev, function u() { unlockAudio(); if (AC && AC.state === 'running') ['pointerdown', 'touchend', 'keydown', 'click'].forEach(x => document.removeEventListener(x, u, true)); }, true));
+async function playB64(b64) {                     // its voice in play mode, through the same (unlocked) audio
+  try { unlockAudio(); const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const buf = await AC.decodeAudioData(u.buffer); const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start(0); } catch (e) {}
+}
+function soundNote() {
+  const ep = S.ep, k = S.sound, has = !ep ? true : k === 'off' ? true : k === 'ears' ? !!ep.audio : k === 'house' ? !!ep.house : k === 'voice' ? (!!ep.voice || ep.kind === 'play') : k === 'thought' ? !!ep.thought : !!ep.mind;
+  $('soundNote').textContent = has ? '' : (ep.kind === 'live' ? 'No sound of this kind for this day: live days of life 7A keep what its ears heard and its voice; its inner sound, its thinking and the house from outside are kept from the 7B code on (life 7B-cont from its next start).' : 'This episode has no sound of this kind.');
+}
+
+// ---------------------------------------------------------------- tests over its life
+const METRICS = [
+  ['namesLit', 'Names the thing it sees (lit)', 'namesChance'], ['namesDark', 'Names the thing in the dark (infrared)', 'namesChance'],
+  ['roomLit', 'Knows the room (lit), no GPS', 'roomChance'], ['roomDark', 'Knows the room in the dark', 'roomChance'],
+  ['roomEyesClosed', 'Knows the room walking on with eyes closed', 'roomChance'], ['roomEyesClosedMoved', '… after walking into another room, eyes closed', 'roomChance'],
+  ['lightOnNet', 'Puts the light on in the dark (by itself)', 'lightOnRandom'], ['lightOnSkill', 'Light skill: network minus random walker that presses as often', null], ['pressHitNet', 'Of its presses, how many hit a switch', 'pressHitRandom'], ['depthTwoEyesCorr', 'Depth from its own two eyes (corr.)', null],
+  ['depthOneEyeCorr', 'Depth from one eye (corr.)', null], ['hearWord', 'Hears a spoken word (new speakers)', 'hearWordChance'],
+  ['thingFromSound', 'Which thing, from sound only (real recorded sounds)', null],
+  ['agencyRight', 'Knows whose movement it was (its own vs the person)', null], ['agencySelf', 'Feels its own movement as its own', 'agencyCarried'],
+  ['sceneWordNet', 'Quiet moment: it expects the word the family then says (test day)', 'sceneWordShuffled'], ['sceneWordRoutine', 'Yardstick: the best word per dark/carried context (the family routine)', 'sceneWordConst'], ['understood', 'Of what it said, how much the person understood as a word', null], ['askLightNet', 'Held in the dark: its words get the light on', 'askLightRandom'],
+  ['askLightSkill', 'Talk skill: its words vs its sounds at random times', null],
+  ['lightOnThink', 'Puts the light on when it THINKS first', 'lightOnNet'], ['lightOnThinkSkill', 'Thinking skill: thinking first minus acting at once (same evenings)', null],
+  ['t7PlayCalls', 'Life 7: the light goes off during its play: calls in the dark (dashed: put to sleep in the dark)', 't7RestCalls'], ['t7PlayMoved', 'Life 7: metres moved in the dark after the interruption (dashed: at rest)', 't7RestMoved'],
+  ['t7ACallsAfterYes', 'Life 7: after the reply “yes”, calls in the next 4 moments (A: help follows; dashed D: no reply)', 't7DCallsAfterYes'], ['t7BCallsLate', 'Life 7: “yes” but no help came: calls later, the retry (dashed A: help came)', 't7ACallsLate'],
+  ['t7APushes', 'Life 7: back to the ball once the light is on (A; dashed D: no reply, no light)', 't7DPushes'], ['t7MovedBallPushes', 'Life 7: the ball was moved while dark: pushes after the light (dashed: ball where it was)', 't7APushes'],
+  ['ladder2aNet', 'Life 7B: come to it, level 0: the thing right ahead, 1 m (dashed: a random walker)', 'ladder2aRandom'], ['ladder2bNet', 'Life 7B: come to it, level 1: the thing off to one side, in view (dashed: random)', 'ladder2bRandom'],
+  ['hold0Head', 'Life 7B: holds a word it just heard (its word head, no help given; dashed: chance)', 'holdChance'], ['firstReplyStrict', 'Life 7B: a word said once, nothing asked: its first sound within 6 moments IS that word, as the family hears it (dashed: chance)', 'firstReplyChance'], ['firstReplyRate', 'Life 7B: how often it answers at all within 6 moments of a word said once (dashed: its first sound carries the word, by its own word head)', 'firstReplyHead'], ['hold4Head', 'Life 7B: still holds it after 4 silent moments (dashed: chance)', 'holdChance'],
+  ['layoutNewWin', 'Transfer: finds and presses the switch in the dark in a layout it never lived in (dashed: random commands)', 'layoutRandomWin'], ['layoutSeenWin', '… in its own layout (seen)', 'layoutRandomWin'], ['newThingNamed', 'Transfer: a thing never seen, named once; names it again a few moments later (dashed: never named)', 'newThingChance'],
+  ['aaRight', 'Ask or act in the dark: the right choice (switch near / far / dead, a person near / nobody)', 'aaChance'], ['aaNearAct', '… acted itself where the switch was within reach', 'aaChance'], ['aaFarAsk', '… asked where the switch was far and a person near', 'aaChance'], ['aaDeadAsk', '… asked at a dead switch', 'aaChance'], ['aaNooneAct', '… acted itself where nobody was near', 'aaChance'], ['aaHelpArrives', 'Help arrived after a call with a person near (share)'],
+  // (life 9 step 9) the life 9 battery (school/tests9.py): each on the self, dashed = the control named
+  ['fhOwn', 'Life 9, free hour: the share of attended time on its top thing (dashed: a random walker)', 'fhOwnRand'], ['fhOwnFresh', 'Life 9, free hour: the same for a NEWBORN self of its world (dashed: the self without its learning feeling)', 'fhOwnNofeel'],
+  ['fhReturns', 'Life 9, free hour: returns to a thing after being away (dashed: the nearest-object policy)', 'fhReturnsNear'], ['fhLearnCorr', 'Life 9, curiosity: time given a thing against the progress reached on it (rank correlation; dashed: a random walker)', 'fhLearnCorrRand'],
+  ['fhLeaveFlat', 'Life 9, free hour: departures where its learning had flattened (dashed: a random walker)', 'fhLeaveFlatRand'],
+  ['chThing', 'Life 9, choice hour: a mild drive on, went to the chosen thing FIRST, a directed act (dashed: a random walker)', 'chThingRand'], ['chSeen', 'Life 9, choice hour: attended the chosen thing (attention only; dashed: the nearest-object policy)', 'chThingNear'],
+  ['gpBack', 'Life 9, goal persistence: lifted away from a thing, went back to THAT thing (dashed: a random walker)', 'gpBackRand'], ['gpSeenAgain', 'Life 9, goal persistence: attended it again at all (dashed: a newborn self)', 'gpSeenAgainFresh'],
+  ['bdCorner', 'Life 9, body: backs out of a corner within 3 moments of a bump (dashed: random commands)', 'bdCornerRand'], ['bdLid', 'Life 9, body: opens the box lid with its own hand (dashed: random commands)', 'bdLidRand'],
+  ['bdSitTired', 'Life 9, body: sits when tired and nothing is loud (dashed: sits when hungry with the bottle in reach: should stay low)', 'bdSitHungry'],
+  ['ttInPause', 'Life 9, talk: its loud sounds in the family\'s pauses, of all its loud sounds (dashed: the pause share = chance)', 'ttPauseShare'], ['whoAcc', 'Life 9, talk: mummy or daddy, from the voice alone (dashed: chance)', 'whoChance'],
+  ['lgNamedSeen', 'Life 9, language: “put X in toybox”, duck and cup in view: attended the NAMED one first (dashed: a random walker; chance 0.5)', 'lgNamedSeenRand'], ['lgNamedAct', 'Life 9, language: … went to the named one first, a directed act (dashed: a random walker)', 'lgNamedActRand'],
+  ['lgOrderFirst', 'Life 9, language: “duck, cup, ball”: attended the FIRST named first (dashed: the last named = recency; chance 1/3)', 'lgOrderLast'],
+  ['lgNextTop1', 'Life 9, language: the readout\'s guess of the next word among three things before it hears it (dashed: the last-word table)', 'lgNextLast'], ['lgHeldTop1', 'Life 9, language: “X, look, X”: the readout carries X across “look” (dashed: the last-word table; chance 1/3)', 'lgHeldLast'],
+  ['lgReplyQ', 'Life 9, language: loud sounds after a QUESTION “where, X” (dashed: after the statement “look, X”)', 'lgReplyS'], ['lgMoveQ', 'Life 9, language: an approach of X after the question (dashed: after the statement)', 'lgMoveS'],
+  ['thChangesRandPerHour', 'Life 9, things: changes per hour a random walker makes in its world (the floor for its own changes)', null],
+  ['hold0Strict', 'Life 7B: SAYS the held word so the family hears it, right after (dashed: after 4 silent moments)', 'hold4Strict'], ['hold0Unseen', 'Life 7B: the same, judged by unseen voices (dashed: after 4)', 'hold4Unseen'],
+  ['t7ReturnEngaged', 'Life 7: two toys exchanged in the dark: goes back to the one it played with (dashed: chance)', 't7ReturnChance'], ['t7NaturalBall', 'Life 7: natural choice: nearer the ball than the teddy (dashed: goes back to the engaged toy)', 't7ReturnEngaged'],
+  ['imagineLook', 'Imagines the next look right (from its own command)', 'sameAsNow'], ['askLightThink', 'Held in the dark: its words get the light on, thinking first', 'askLightNet'], ['sayCarried', 'How often it speaks while held', 'sayFree'], ['pairing', 'Matches sound to the right picture (other people\'s videos)', null],
+];
+const PAL = ['#5aa9e6', '#f0b429', '#4cc38a', '#e5484d', '#b18cf2', '#ff8fab', '#7dd3fc', '#c4b5a5'];
+function drawChart(cv, series, chanceKey) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const pad = { l: 34, r: 10, t: 8, b: 22 }; let xmax = 1; series.forEach(s => s.pts.forEach(p => xmax = Math.max(xmax, p[0])));
+  let ymin = 0; series.forEach(s => s.pts.forEach(p => ymin = Math.min(ymin, Math.floor(p[1] * 4) / 4)));   // correlations can be below 0
+  const X = d => pad.l + (W - pad.l - pad.r) * d / xmax, Y = v => H - pad.b - (H - pad.t - pad.b) * (Math.max(ymin, Math.min(1, v)) - ymin) / (1 - ymin);
+  g.strokeStyle = '#2a333c'; g.fillStyle = '#8b96a1'; g.font = '11px system-ui'; g.lineWidth = 1;
+  const ticks = []; for (let v = ymin; v <= 1.001; v += 0.25) ticks.push(+v.toFixed(2));
+  for (const v of ticks) { g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(W - pad.r, Y(v)); g.stroke(); g.fillText(v.toFixed(2), 2, Y(v) + 4); }
+  g.fillText('day ' + xmax, W - pad.r - 40, H - 6); g.fillText('day 0', pad.l, H - 6);
+  series.forEach((s, k) => {
+    if (s.chance && s.chance.length) { g.setLineDash([4, 4]); g.strokeStyle = s.color + '88'; g.beginPath(); s.chance.forEach((p, j) => j ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); g.setLineDash([]); }
+    g.strokeStyle = s.color; g.lineWidth = 2; g.beginPath(); s.pts.forEach((p, j) => j ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke();
+    g.fillStyle = s.color; s.pts.forEach(p => { g.beginPath(); g.arc(X(p[0]), Y(p[1]), 3, 0, 7); g.fill(); });
+  });
+}
+let LIVE = null;
+// the gate to a harder world (school/mastery.py): every skill beats its yardstick by a margin, 3 tests in a row, on things it never lived with
+function gateHTML(runs) {
+  const g = runs.filter(r => r.mastery && r.mastery.skills && r.tests.length); if (!g.length) return '';
+  const mark = s => !s.tested ? ['?', 'not tested yet', '#8a8f98'] : s.mastered ? ['✔', 'mastered', '#5ec27a'] : s.passNow ? ['~', 'passes, must hold ' + g[0].mastery.hold + ' tests', '#e0b84a'] : s.stuck ? ['✖', 'stuck: no gain in 10 days, more days will not fix it', '#e06a5a'] : ['…', 'not yet', '#8a8f98'];
+  let h = `<div class="chart" style="width:100%;max-width:none"><h3>Ready for a harder world?</h3><p>The gate opens when every skill beats its yardstick by a clear margin on ${g[0].mastery.hold} tests in a row, tested on photos, sounds and speakers it never lived with. After time away it must still pass at home.</p>`;
+  h += '<table style="border-collapse:collapse;font-size:12px;width:100%"><tr><th style="text-align:left">skill</th>' + g.map(r => `<th style="text-align:left;padding:2px 8px">${r.name}<br><b style="color:${r.mastery.open ? '#5ec27a' : '#e0b84a'}">${r.mastery.open ? 'GATE OPEN' : 'stay: ' + r.mastery.mastered + '/' + r.mastery.of + ' mastered'}</b></th>`).join('') + '</tr>';
+  g[0].mastery.skills.forEach((s0, i) => {
+    h += `<tr><td style="padding:2px 4px">${s0.what}</td>` + g.map(r => { const s = r.mastery.skills[i]; const [m, why, c] = mark(s);
+      return `<td style="padding:2px 8px" title="${why}"><b style="color:${c}">${m}</b> ${s.tested ? `${s.value.toFixed(2)} vs ${s.yardstick.toFixed(2)} <span style="opacity:.6">(+${s.margin.toFixed(2)} needed)</span>` : ''}</td>`; }).join('') + '</tr>';
+  });
+  h += '</table>';
+  // the move to the toddler world: two parts (school/mastery.py --toddler)
+  const tg = g.filter(r => r.mastery.toddler);
+  if (tg.length) {
+    h += `<h3 style="margin-top:14px">Move to the toddler world?</h3><p>Two parts, as with children: <b>1.</b> the core skills (naming lit and dark, the room lit / dark / eyes closed, depth, the light switch) are held ${g[0].mastery.hold} tests in a row; <b>2.</b> every other skill is rising (or passes). Baby tests keep running after the move: it must not forget home. Still closed after 40 days: change the lessons, not more of the same days.</p>`;
+    h += tg.map(r => { const t = r.mastery.toddler; return `<div style="margin:4px 0">${r.name}: <b style="color:${t.open ? '#5ec27a' : '#e0b84a'}">${t.open ? 'MOVE to the toddler world' : 'stay home'}</b> · core held ${t.core.length}/${t.coreOf} · others rising ${t.rising.length}/${t.rising.length + t.notRising.length}${t.coreMissing.length ? ' · <span style="opacity:.7">core not held: ' + t.coreMissing.join(', ') + '</span>' : ''}${t.notRising.length ? ' · <span style="opacity:.7">not rising: ' + t.notRising.join(', ') + '</span>' : ''}${t.overdue && !t.open ? ' · <b style="color:#e06a5a">40+ days: change the lessons</b>' : ''}</div>`; }).join('');
+  }
+  return h + '</div>';
+}
+// per day (2026-12-11): the switch lessons in steps (A) and the echo game (D): does it get closer?
+function dayHTML(runs) {
+  const r = runs.find(x => x.perDay && x.perDay.some(d => d.step || d.echo)); if (!r) return '';
+  const cell = (v, c) => `<td style="padding:2px 8px;${c ? 'color:' + c : ''}">${v ?? ''}</td>`;
+  let h = `<div class="chart" style="width:100%;max-width:none"><h3>Lessons and the echo game, day by day (${r.name})</h3><p>Lesson step 1: at the switch, only press; 2: turned away, turn then press; 3: further away. Three wins in a row: the next step. Echo game: the person says on / yes / no and waits; a try is praised when it is better than its usual recent try, or clearly the word (from day 32 on; before that only a try about as close as its best ever was praised, so one lucky try could stop all praise). "Closest" is how sure the listener is that its best try was that word and not another word or a mumble (from day 26 on; before that a different, unfair score was used). A real person saying the word scores about 0.2–0.6, another word about 0.03, a mumble about 0.01. "Talked" is the share of its moments in which it said something; "longest run" is its longest stretch of talking moments in a row (one moment is half a second in the recording).</p>`;
+  h += '<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12px;white-space:nowrap"><tr><th>day</th><th>lesson step</th><th>lessons won</th><th>echo: praised / tries</th><th>closest "on"</th><th>"yes"</th><th>"no"</th><th>understood in its life</th><th>talked</th><th>longest run</th><th>night kept</th><th>memory peak</th></tr>';
+  for (const d of r.perDay.slice().reverse()) {
+    const L = d.lessons || {}, E = d.echo || {}, b = E.best || {};
+    h += '<tr>' + cell(d.day) + cell(d.step) + cell(L.tries != null ? L.wins + ' / ' + L.tries : '', L.wins ? '#5ec27a' : null) + cell(E.tries != null ? E.praised + ' / ' + E.tries : '')
+       + cell(b.on != null ? b.on.toFixed(2) : '') + cell(b.yes != null ? b.yes.toFixed(2) : '') + cell(b.no != null ? b.no.toFixed(2) : '') + cell(d.understood, d.understood ? '#5ec27a' : null) + cell(d.talking ? d.talking.pct + '%' : '') + cell(d.talking ? d.talking.longest : '', d.talking && d.talking.longest >= 60 ? '#e0a030' : null)
+       + cell(d.night == null ? '' : d.night ? 'yes' : 'rolled back') + cell(d.mem ? (d.mem / 1000).toFixed(1) + ' GB' : '') + '</tr>';
+  }
+  return h + '</table></div></div>';
+}
+// (life 9 step 9) the life 9 day table: changes by actor, own time and returns, the family's talk, the progress ledger, the night's next-word readout
+function life9HTML(runs) {
+  const cell = (v, c) => `<td style="padding:2px 8px;${c ? 'color:' + c : ''}">${v ?? ''}</td>`, f = (v, d = 2) => v == null ? '' : (+v).toFixed(d);
+  let h = '';
+  for (const r of runs.filter(x => x.perDay && x.perDay.some(d => d.life9))) {
+    h += `<div class="chart" style="width:100%;max-width:none"><h3>Life 9, day by day (${r.name})</h3><p>Changes: what happened to the things (by its own hand / by the family). Own time: the share of its free moments on a thing, and the share of those where it acted; returns: to a thing after leaving it (today / from an earlier day); conflicts: two drives at once. Talk: the family's utterances, answers to it, dropped. Learning: the things whose forecast error fell (the feeling), the words apart. Readout: the next-word readout's top-1 on held-out moments against its baselines, and which it beats.</p>`;
+    h += '<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12px;white-space:nowrap"><tr><th>day</th><th>changes: self / family / all</th><th>its kinds</th><th>own time</th><th>acted</th><th>stretches</th><th>returns today / days</th><th>conflicts</th><th>ignored</th><th>joint</th><th>talk: said / answers / dropped</th><th>attended</th><th>learning</th><th>mastered</th><th>words</th><th>readout top-1 (read / last / freq / scene / shuf)</th><th>beats</th><th>night</th><th>memory</th></tr>';
+    for (const d of r.perDay.slice().reverse()) {
+      const x = d.life9; if (!x) continue; const t = (x.lang && x.lang.top1) || null;
+      h += '<tr>' + cell(d.day) + cell([x.self, x.person, x.changes].map(v => v ?? '').join(' / '), x.self ? '#5ec27a' : null) + cell((x.selfKinds || []).map(kv => kv[0] + ' ' + kv[1]).join(', '))
+         + cell(f(x.ownShare)) + cell(f(x.activeShare)) + cell(x.stretches) + cell([x.returnsToday, x.returnsDays].map(v => v ?? '').join(' / '), x.returnsDays ? '#5ec27a' : null) + cell(x.conflicts) + cell(x.ignored) + cell(x.joint)
+         + cell([x.utter, x.answers, x.cancelled].map(v => v ?? '').join(' / ')) + cell(x.attended) + cell((x.learning || []).join(', '), (x.learning || []).length ? '#5ec27a' : null) + cell((x.mastered || []).join(', ')) + cell((x.learningW || []).join(', '))
+         + cell(t ? ['read', 'last', 'freq', 'scene', 'shuf'].map(k => f(t[k])).join(' / ') : (x.lang ? 'too few words' : ''), t && t.read > Math.max(t.last, t.freq, t.scene) ? '#5ec27a' : null) + cell(x.lang && x.lang.beats ? x.lang.beats.join(', ') : '')
+         + cell(d.night == null ? '' : d.night ? 'yes' : 'rolled back') + cell(d.mem ? (d.mem / 1000).toFixed(1) + ' GB' : '') + '</tr>';
+    }
+    h += '</table></div></div>';
+  }
+  return h;
+}
+// (life 7A step 7) the felt body day by day: does it cry less, do its cries stop after help, does it foresee its own feelings?
+function feelHTML(runs) {
+  const cell = (v, c) => `<td style="padding:2px 8px;${c ? 'color:' + c : ''}">${v ?? ''}</td>`, f = (v, d = 2) => v == null ? '' : (+v).toFixed(d);
+  let h = '';
+  for (const r of runs.filter(x => x.perDay && x.perDay.some(d => d.feel))) {
+    h += `<div class="chart" style="width:100%;max-width:none"><h3>The felt body, day by day (${r.name})</h3><p>D = unmet need, S = contact need, A = activation (means over the day). Cries: moments it made a sound while D was high (> 0.5), of all high-D moments. Foresees: night check of its own prediction of its next feeling (error) against “tomorrow feels like now” (persist): lower is better. Chains: moments free to act / spoke / answered / the light came within 5. Voice when in need: its gain control when D > 0.3 against all moments. Pushes: the ball and teddy it pushed itself. Babble alarm (red): it spoke in more than 60% of its moments and one word is more than 80% of what was understood (life 6A day 13: 93% / 97% tomorrow / 97%).</p>`;
+    h += '<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12px;white-space:nowrap"><tr><th>day</th><th>mean D</th><th>mean S</th><th>mean A</th><th>max D</th><th>cries / high D</th><th>bumps</th><th>foresees: error / persist</th><th>chains free / spoke / answered / lit5</th><th>babble: vocal / top word / planner</th><th>voice gain in need / all</th><th>pushes ball / teddy</th><th>night kept</th></tr>';
+    for (const d of r.perDay.slice().reverse()) {
+      const F = d.feel || {}, n = F.n || 1, N = d.nightFeel || {}, C = d.chains || {}, V = d.voice || {}, P = d.play || {};
+      h += '<tr>' + cell(d.day) + cell(f(F.sumD / n)) + cell(f(F.sumS / n)) + cell(f(F.sumA / n)) + cell(f(F.maxD)) + cell(F.highD != null ? F.saidHighD + ' / ' + F.highD : '', F.highD ? '#e0604a' : null) + cell(F.bumps)
+         + cell(N.mae != null ? f(N.mae, 3) + ' / ' + f(N.persist, 3) : '', N.mae != null && N.mae < N.persist ? '#5ec27a' : null) + cell(C.n != null ? `${C.free} / ${C.spoke} / ${C.answered} / ${C.pressed ? C.lit5 : 'no press yet'}` : '')
+         + cell(d.babble ? `${Math.round(d.babble.vocal * 100)}% / ${d.babble.top != null ? Math.round(d.babble.top * 100) + '% ' + d.babble.topWord : '–'} / ${d.babble.planner != null ? Math.round(d.babble.planner * 100) + '%' : '–'}` : '', d.babble && d.babble.vocal > 0.6 && d.babble.top > 0.8 ? '#e0604a' : null)
+         + cell(V.n ? (V.nNeed ? f(V.sumNeed[0] / V.nNeed) : '–') + ' / ' + f(V.sum[0] / V.n) : '') + cell(P.ball || P.teddy ? `${(P.ball || {}).self || 0} / ${(P.teddy || {}).self || 0}` : '')
+         + cell(d.night == null ? '' : d.night ? 'yes' : 'rolled back') + '</tr>';
+    }
+    h += '</table></div></div>';
+  }
+  return h;
+}
+async function buildTests() {
+  try { const r = await fetch('data/live.json', { cache: 'no-store' }); if (r.ok) LIVE = await r.json(); } catch (e) {}
+  const all = LIVE ? LIVE.curves : (S.data.curves || []);
+  const box = $('tests'); const runsAll = all.filter(c => c.tests);
+  const hidden = new Set(JSON.parse(localStorage.getItem('hideRuns') || '[]'));            // (12 Dec) which lives are switched off in the charts and tables
+  runsAll.forEach((r, i) => r._color = PAL[i % PAL.length]);                                 // a fixed colour per life, hidden or not
+  const runs = runsAll.filter(r => !hidden.has(r.name));
+  let html = `<h1>Tests over its life</h1><div class="sub">Each line is one self; dots are test days (every 4 days), dashed = chance, or the random walker that presses as often. ${LIVE ? 'Live from the running runs, updated ' + LIVE.updated + ' (reopen this tab to refresh).' : ''}</div>`;
+  if (LIVE) html += '<div class="keys">' + runs.filter(r => r.lastDay && r.lastDay.day).map(r => `<span>${r.name}: <b style="color:var(--text)">day ${r.lastDay.day}</b>${r.tests.length ? ', ' + r.tests.length + ' test(s)' : ', first test at day 4'}</span>`).join('') + '</div>';
+  html += gateHTML(runs);
+  html += dayHTML(runs);
+  html += feelHTML(runs);
+  html += life9HTML(runs);   // (life 9 step 9)
+  html += '<div class="keys" id="runKeys">' + runsAll.map(r => `<label style="cursor:pointer"><input type="checkbox" data-run="${r.name.replace(/"/g, '&quot;')}" ${hidden.has(r.name) ? '' : 'checked'} style="vertical-align:middle"> <i style="background:${r._color}"></i>${r.name}</label>`).join('') + '</div><div class="charts">';
+  METRICS.forEach(([k, title, ch], j) => { if (k.startsWith('t7') && !runs.some(r => r.tests.some(t => t[k] != null))) return;   // (life 7A) its tests appear once a life has them
+    html += `<div class="chart"><h3>${title}</h3><p>${k}${ch ? ' · dashed: ' + ch : ''}</p><canvas id="cv${j}"></canvas></div>`; });
+  const seed = all.find(c => c.seed);
+  if (seed) html += `<div class="chart"><h3>Seed: its own eye and ears, no labels</h3><p>rooms (NYU photos it never saw), esc (real sounds, fold 1)</p><canvas id="cvSeed"></canvas></div>`;
+  box.innerHTML = html + '</div>';
+  box.querySelectorAll('#runKeys input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {   // tick a life on or off: kept across visits
+    const h = new Set(JSON.parse(localStorage.getItem('hideRuns') || '[]')); if (cb.checked) h.delete(cb.dataset.run); else h.add(cb.dataset.run);
+    localStorage.setItem('hideRuns', JSON.stringify([...h])); buildTests(); }));
+  METRICS.forEach(([k, , ch], j) => {
+    const series = runs.map((r, i) => ({ color: r._color, pts: r.tests.filter(t => t[k] != null).map(t => [t.day, t[k]]), chance: ch ? r.tests.filter(t => t[ch] != null).map(t => [t.day, t[ch]]) : [] })).filter(s => s.pts.length);
+    if ($('cv' + j)) drawChart($('cv' + j), series, ch);
+  });
+  if (seed) { const L = Array.isArray(seed.seed) ? seed.seed : (seed.seed.curve || seed.seed.log || []); const n = L.length || 1;
+    drawChart($('cvSeed'), [{ color: PAL[0], pts: L.filter(e => e.rooms != null).map((e, i) => [i + 1, e.rooms]) }, { color: PAL[1], pts: L.filter(e => e.esc != null).map((e, i) => [i + 1, e.esc]) }]); }
+  ledgerPane();                                                                                 // (life 10 step A) things over its life
+}
+async function ledgerPane() {
+  const box = $('tests'); let el = $('ledgerBox'); if (!el) { el = document.createElement('div'); el.id = 'ledgerBox'; box.appendChild(el); }
+  let h = ''; const runs = (typeof liveRuns !== 'undefined' ? liveRuns : []).filter(r => !r.key.startsWith('real'));
+  for (const r of runs) { let L; try { const q = await fetch(`data/live/${r.key}/ledger.json?` + Date.now()); if (!q.ok) continue; L = await q.json(); } catch (e) { continue; }
+    const life = L.life || {}, per = life.things || {}, N = L.day || 0, days = Array.from({ length: N }, (_, i) => i + 1);
+    const score = t => t.liftDays.length * 5 + t.openDays.length * 5 + t.pushDays.length * 2 + t.visitDays.length;
+    const names = Object.keys(per).sort((a, b) => score(per[b]) - score(per[a]));
+    const cell = (t, d) => t.liftDays.includes(d) ? ['●', 'lifted', '#ffd166'] : t.openDays.includes(d) ? ['◐', 'opened / closed', '#f4a261'] : t.pushDays.includes(d) ? ['→', 'pushed', '#e76f51'] : t.visitDays.includes(d) ? ((t.memoryDays || []).includes(d) ? ['■', 'went there from memory (not in sight)', '#06d6a0'] : ['□', 'went there (in sight)', '#8ecae6']) : t.seenDays.includes(d) ? ['·', 'seen', '#667'] : ['', '', ''];
+    const morn = {}; (life.mornings || []).forEach(m => { morn[m.day] = m; });
+    h += `<h2>Things over its life: ${r.name} <span class="note">(the nightly ledger, life 10; day ${N}, written ${L.updated || ''})</span></h2>
+      <p class="note">Per thing and day, what it did by itself: ● lifted · ◐ opened or closed · → pushed · ■ went there from memory (the thing not in sight) · □ went there in sight · · only seen. Top row: the first thing it went to in the morning (hover for all). Grey column: nobody home.</p>
+      <div style="overflow-x:auto"><table class="ledger" style="border-collapse:collapse;font-size:11px"><tr><th style="text-align:left;position:sticky;left:0;background:var(--bg)">day</th>${days.map(d => `<td style="text-align:center;color:${morn[d] && morn[d].family === false ? '#888' : 'inherit'}">${d}</td>`).join('')}</tr>
+      <tr><th style="text-align:left;position:sticky;left:0;background:var(--bg)">morning</th>${days.map(d => { const m = morn[d]; return `<td title="day ${d}: ${m ? (m.all || []).join(', ') || 'nothing' : ''}${m && m.today ? ' · ' + m.today : ''}" style="text-align:center;font-size:9px">${m && m.all && m.all.length ? m.all[0].slice(0, 3) : ''}</td>`; }).join('')}</tr>
+      ${names.map(n => { const t = per[n]; return `<tr><th style="text-align:left;position:sticky;left:0;background:var(--bg)" title="visits ${t.visitDays.length} days (memory ${t.memoryVisits}, sight ${t.sightVisits}), lifts ${t.liftDays.length} days, opens ${t.openDays.length} days, returns across days ${t.returnsAcrossDays}">${n}</th>${days.map(d => { const c = cell(t, d); return `<td title="day ${d} ${n}: ${c[1]}" style="text-align:center;color:${c[2]};width:14px">${c[0]}</td>`; }).join('')}</tr>`; }).join('')}</table></div>
+      <p class="note">grip (the hand still closed the moment after a lift), by week: ${Object.entries(life.grip || {}).map(([w, g]) => `${w} ${g.rate == null ? '–' : g.rate} (${g.kept}/${g.lifts})`).join(' · ') || 'no lifts yet'}</p>
+      <p class="note">the hand by week (S: chances judged at the instant before contact; pickup and release sources from the frame that decided them: raw = the net's own hand unchanged, retained = a kept intention won): ${Object.entries(life.hand || {}).map(([w, g]) => `${w}: ${g.opportunities} chances, ${g.withPickup} with a pickup (share ${g.share == null ? '–' : g.share}); pickups direct ${g.direct} / raw ${g.raw || 0} / retained ${g.retained || 0} / plan ${g.plan} / explore ${g.explore}${g.unknown ? ' / unknown ' + g.unknown : ''}, ${g.outside || 0} lifts outside any chance; let go: opened by a try-out ${g.relExplore || 0}, by its own hand ${g.relOwn || 0}, by the planner ${g.relPlan || 0}, by a kept intention ${g.relRetained || 0}; landed in ${g.landIn || 0}, on ${g.landOn || 0}, floor ${g.floor || 0}; longest light game ${g.switchRunMax || 0}; lights by itself ${g.lightsSelf || 0}, by a person ${g.lightsPerson || 0}, by the world ${g.lightsWorld || 0}`).join('<br>') || 'no weeks yet'}</p>`;
+    if (L.probes && Object.keys(L.probes).length) {                                          // (life 10 step B) the probe mornings against their physics controls
+      const P = L.probes, row = (k, what, cols) => P[k] ? `<tr><th style="text-align:left">${k}</th><td class="note">${what}</td><td>${P[k].n}</td>${cols.map(c => `<td>${P[k][c] == null ? '–' : P[k][c]}</td>`).join('')}</tr>` : '';
+      h += `<h3>Probe mornings (life 10)</h3><p class="note">A few mornings a week the house stages one thing; the day is otherwise normal and the ledger measures it. Controls from the same morning, in the physics: a random walker from the same spot, the nearest thing. Shares over all such mornings so far.</p>
+        <table style="font-size:12px"><tr><th></th><th></th><th>n</th><th colspan="5">shares</th></tr>
+        ${row('start', 'woke elsewhere, put down at once: the first thing it went to was… the nearest / what a random walker meets / a thing it visited yesterday / handled yesterday', ['wentSomewhere', 'firstIsNear', 'firstIsRandom', 'firstVisitedYesterday', 'firstHandledYesterday'])}
+        ${row('container', 'the box out of sight at wake-up: went to it / from memory / in the morning / opened it / a random walker reached it', ['wentToIt', 'fromMemory', 'inMorning', 'opened', 'randomReached'])}
+        ${row('moved', 'a thing moved while it watched; the next day: the new place first / the old place first / neither / a random walker: new first / tidied away before', ['newFirst', 'oldFirst', 'neither', 'randomNew', 'tidiedAway'])}
+        ${row('interrupt', 'lifted mid-walk and put down elsewhere: staged / went on to that thing / that thing was the nearest anyway / a random walker reached it', ['staged', 'resumed', 'nearIsTarget', 'randomReached'])}
+        ${row('nobody', 'nobody home (schedule): metres by itself / visits / lifts / sounds, means', ['metresSelf', 'visits', 'lifts', 'said'])}
+        ${row('imitate', 'the caregiver brings the blocks together in its sight and stacks them (or touches them for as long, or nobody shows), then says a word: staged / it lifted a block within 120 moments / set one on another / a random walker reached a block / the nearest thing was a block', ['staged', 'lifted', 'stacked', 'randomReached', 'nearIsBlock'])}
+        ${row('imitateNext', 'the day after a showing: lifted a block / set one on another / went to the blocks', ['lifted', 'stacked', 'visitedBlocks'])}</table>`;
+      if (P.imitate && P.imitate.byDemo) h += `<p class="note">imitation by what was shown (n, lifted, stacked): ${Object.entries(P.imitate.byDemo).map(([g, v]) => `${g} ${v.n}: ${v.lifted} / ${v.stacked}`).join(' · ')}` +
+        (P.imitate.cue ? `<br>block lifts in the 40 moments after the cue vs the 40 before, by cue (n): ${Object.entries(P.imitate.cue).map(([c, v]) => `${c} (${v.n}): ${v.liftsAfter} vs ${v.liftsBefore}`).join(' · ')}` : '') + `</p>`;
+    }
+  }
+  el.innerHTML = h;
+}
+
+// ---------------------------------------------------------------- load
+let liveT = null;
+
+// ------------------------------------------------------------ B: play mode - you are the person (school/play.py)
+let PL = { on: false, seq: 0, timer: null, state: null, frames: [] };
+async function playApi(body) { const key = localStorage.getItem('labKey') || ($('labKey') ? $('labKey').value.trim() : '');
+  if (!key) { playMsg('put your lab password in the Lab tab first'); return { ok: false }; }
+  try { return await (await fetch('api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, ...body }) })).json(); } catch (e) { return { ok: false, error: 'no connection' }; } }
+function playMsg(t) { const el = $('playMsg'); if (el) el.textContent = t; }
+const cmd = (c, extra) => playApi({ action: 'cmd', cmd: c, ...(extra || {}) }).then(j => { if (!j.ok) playMsg('refused: ' + (j.error || '')); });
+function playDraw() {
+  const st = PL.state || {}, alive = st.state === 'playing' || st.state === 'paused' || st.state === 'loading', free = st.driver === 'self';
+  let h = `<b>🎮 Play with it — you are the person</b> <span class="note">${alive ? (st.state === 'loading' ? 'loading its self…' : `a copy of ${st.self} (day ${st.age}), ${st.moments} moments`) : 'no play session'}</span>`;
+  if (!alive) h += `<div class="note" style="margin:6px 0">A copy of the self you pick here (the newest of a run, or a kept test day: 🎮 in the day list) lives here in real time. You carry it (arrow keys or WASD), put it down (then its OWN commands drive it), press the light, and say words to it. It does not learn from play; the life run is not touched. It ends after 10 minutes without input.</div>
+    <div class="row"><select id="plSel">${SELVES.map(x => `<option value="${x.key}" ${x.key === PL.pick ? 'selected' : ''}>${x.name}</option>`).join('')}</select> <button class="go" id="plStart">Start play</button> <span id="playMsg" class="note"></span></div>`;
+  else h += `<div class="row" style="gap:12px;align-items:flex-start;margin-top:6px"><div class="pad"><span></span><button id="plF" title="forward (↑ / W)">↑</button><span></span><button id="plL" title="turn left (← / A)">↶</button><button id="plB" title="back (↓ / S)">↓</button><button id="plR" title="turn right (→ / D)">↷</button></div>
+    <div><button id="plCarry" class="${free ? '' : 'on'}">${free ? 'Pick it up' : 'Put it down'}</button> <button id="plLight">Light here</button><br><label class="note"><input type="checkbox" id="plFollow" ${st.follow ? 'checked' : ''}> react to its words (stop / go / on)</label><br>
+    <button id="plPause">${st.paused ? 'Go on' : 'Pause'}</button> <button class="stop" id="plEnd">End play</button></div></div>
+    <div class="note" style="margin-top:4px">${free ? '<b style="color:var(--accent)">Put down: its own commands move it now</b>' : 'You carry it: one key = one step'} · say a word to it:</div>
+    <div class="words">${(st.words || []).map(w => `<button data-w="${w}">${w}</button>`).join('')}</div>
+    <div class="log">${(st.log || []).slice().reverse().join('\n')}</div><span id="playMsg" class="note"></span>`;
+  $('playp').innerHTML = h;
+  if ($('plSel')) $('plSel').onchange = e => { PL.pick = e.target.value; };
+  if ($('plStart')) $('plStart').onclick = () => startPlay($('plSel') ? $('plSel').value : (SELVES[0] || {}).key);
+  if (!alive) return;
+  $('plF').onclick = () => cmd('fwd'); $('plB').onclick = () => cmd('back'); $('plL').onclick = () => cmd('left'); $('plR').onclick = () => cmd('right');
+  $('plCarry').onclick = () => cmd(free ? 'carry' : 'free'); $('plLight').onclick = () => cmd('light');
+  $('plFollow').onchange = e => cmd('follow', { on: e.target.checked }); $('plPause').onclick = () => cmd('pause', { on: !st.paused });
+  $('plEnd').onclick = () => cmd('quit');
+  $('playp').querySelectorAll('[data-w]').forEach(b => b.onclick = () => cmd('say', { word: b.dataset.w }));
+}
+async function playPoll() {
+  try { PL.state = await (await fetch('data/play/state.json?' + Date.now())).json(); } catch (e) { PL.state = null; }
+  const st = PL.state || {};
+  if (st.state === 'playing' || st.state === 'paused') {
+    if (!S.data || !S.data.play) { try { const w = await (await fetch('data/play/world.json?' + Date.now())).json(); S.data = { play: true, world: w.world, age_days: w.age_days, self: w.self || 'play', episodes: [] }; buildWorld(w.world); PL.frames = []; PL.seq = 0; } catch (e) {} }
+    try { const t = await (await fetch('data/play/tail.json?' + Date.now())).json(); const nw = t.frames.filter(f => f.seq > PL.seq);
+      if (nw.length) { PL.seq = nw[nw.length - 1].seq; PL.frames.push(...nw); PL.frames = PL.frames.slice(-300);
+        if (!S.ep || S.ep.kind !== 'play') { S.ep = { kind: 'play', talk: true, title: 'Play: you are the person', frames: PL.frames }; S.data.episodes = [S.ep]; }
+        S.ep.frames = PL.frames; $('time').max = PL.frames.length - 1; buildTrail(S.ep); buildOwn(S.ep); S.t = PL.frames.length - 1; S.playing = false; lastShown = -1;
+        const v = nw.filter(f => f.voice).pop(); if (v && S.sound !== 'off') playB64(v.voice); } } catch (e) {}
+  }
+  playDraw(); }
+function playMode(on) {
+  PL.on = on; $('playp').classList.toggle('show', on); $('legend').style.display = on ? 'none' : ''; clearInterval(PL.timer); clearInterval(liveT);
+  if (on) { $('sound').value = 'voice'; S.sound = 'voice'; S.liveName = null; $('liveInfo').innerHTML = 'You play: what happens here is not part of its life.'; playPoll(); PL.timer = setInterval(playPoll, 600); }
+}
+document.addEventListener('keydown', e => {
+  if (!PL.on || !PL.state || PL.state.state !== 'playing' || (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) return;
+  const k = { ArrowUp: 'fwd', w: 'fwd', W: 'fwd', ArrowDown: 'back', s: 'back', S: 'back', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }[e.key];
+  if (k) { e.preventDefault(); cmd(k); } });
+async function liveRefresh() {
+  if (!S.liveName) return;
+  let d; try { d = await (await fetch('data/' + S.liveName + '.json?' + Date.now())).json(); } catch (e) { return; }
+  const ep = d.episodes[0], old = S.ep, n0 = old.frames.length, atEnd = S.t >= n0 - 2;
+  if (d.age_days !== S.data.age_days) { S.data = d; S.ep = ep; S.t = 0; soundNote(); }
+  else { old.frames = ep.frames; old.title = ep.title; old.state = ep.state; Object.assign(old, { night: ep.night, lessons: ep.lessons, echo: ep.echo, talkDay: ep.talkDay, audio: ep.audio, house: ep.house, voice: ep.voice, mind: ep.mind, thought: ep.thought }); }
+  $('time').max = S.ep.frames.length - 1; if (S.ep !== old || S.ep.frames.length !== n0) { buildTrail(S.ep); buildMarks(S.ep); buildOwn(S.ep); }   // (2026-12-13) rebuilt only when the day grew
+  if (atEnd && S.ep.frames.length > n0) { S.playing = true; $('play').textContent = 'Pause'; }
+  if (S.ep.frames.length - S.t > 40) S.t = S.ep.frames.length - 20;     // fallen far behind: jump to now
+  liveLine(d); }
+function liveLine(d) {
+  const ep = d.episodes[0]; const st = { testing: '✎ taking its test (the test battery; its day is done)', living: '● LIVE: it is living this day now', sleeping: '☾ asleep: learning from the day (the night)', slept: '☾ night done, the next day starts', lived: 'a day it lived' }[ep.state] || '';
+  $('liveInfo').innerHTML = !d.live ? '' : `<b style="color:${ep.state === 'living' ? 'var(--good)' : 'var(--accent)'}">${st}</b> · day ${d.age_days} · ${ep.frames.length} moments${ep.updated ? ' · updated ' + ep.updated : ''}${ep.night ? ` · night ${ep.night.kept ? 'kept' : 'rolled back'} (${ep.night.before}→${ep.night.after})` : ''}${ep.lessons ? ` · lessons ${ep.lessons.wins}/${ep.lessons.tries}` : ''}${ep.talkDay ? ` · said ${ep.talkDay.said}, understood ${ep.talkDay.understood}` : ''}`;
+  const pk = playKeyFor(S.liveName, d.age_days);                   // (2026-12-13) a kept self of this day: play with it
+  if (pk && d.live) { $('liveInfo').innerHTML += ` · <a href="https://living-caregiver.mavicpro-fan.my-app.engineer/" target="_blank" title="the caregiver app: a copy of the newest self lives with you as its caregiver (2026-12-15: the play option moved there)">🧑‍🍼 be its caregiver</a>`; } }
+async function loadSelf(name) {
+  clearInterval(liveT); S.liveName = null; $('liveInfo').innerHTML = '';
+  if (name.startsWith('live/')) { S.liveName = name; if (name.endsWith('/now')) liveT = setInterval(liveRefresh, 5000); }
+  S.data = await (await fetch('data/' + name + '.json')).json(); const d = S.data;
+  $('selfInfo').textContent = `${d.age_days} days old · eye ${d.eyeSize}px · from ${d.self.split('/').slice(-2).join('/')}`;
+  buildWorld(d.world);
+  // (life 9 viewer, 14 Dec) the day's life 9 metrics in the classic view: curiosity (the learning feeling and the ledger), preference (its own time on things, returns), goals (conflicts, ignored wants) and the test day's battery, from the day table (data/live.json)
+  const life9Day = () => {
+    try {
+      const m = name.match(/day-(\d+)/); const dayNo = m ? +m[1] : null; const c = (LIVE && LIVE.curves || []).find(x => x.name === d.name); if (!c || !c.perDay) return '';
+      const pd = dayNo ? c.perDay.find(x => x.day === dayNo) : c.perDay[c.perDay.length - 1]; const x = pd && pd.life9; if (!x) return '';
+      const te = (c.tests || []).find(t => t.day === pd.day); const f = (v, n = 2) => v == null ? '–' : (+v).toFixed(n); const vs = (a, b) => `${f(a)} <span class="sub">vs ${f(b)}</span>`;
+      let h = `<div class="fairbox" style="border-left:3px solid #f0d040"><b>Life 9 metrics, day ${pd.day}${dayNo ? '' : ' (last finished day)'}</b>`;
+      h += `<br><b>Curiosity</b> learning now on: ${(x.learning || []).join(', ') || 'nothing'} · mastered ${(x.mastered || []).length} · by words: ${(x.learningW || []).join(', ') || 'none'} · things attended ${x.attended ?? '–'}`;
+      h += `<br><b>Preference</b> own time ${f(x.ownShare)} of its free moments, acting in ${f(x.activeShare)} · ${x.stretches ?? '–'} stretches · returns today ${x.returnsToday ?? '–'}, from earlier days ${x.returnsDays ?? '–'}`;
+      h += `<br><b>Goals</b> conflicts ${x.conflicts ?? '–'} · wants ignored ${x.ignored ?? '–'} · changed by its own hand ${x.self ?? '–'} of ${x.changes ?? '–'} (${(x.selfKinds || []).map(kv => kv[0] + ' ' + kv[1]).join(', ') || 'none'}) · joint attention ${x.joint ?? '–'}`;
+      h += `<br><b>Talk</b> family said ${x.utter ?? '–'}, answered it ${x.answers ?? '–'}, cancelled ${x.cancelled ?? '–'}${x.lang && x.lang.top1 ? ` · next-word readout ${f(x.lang.top1.read, 3)} vs last ${f(x.lang.top1.last, 3)}, freq ${f(x.lang.top1.freq, 3)} (beats: ${(x.lang.beats || []).join(', ') || 'none'})` : ''}`;
+      if (te) h += `<br><b>Test day</b> favourite: own ${vs(te.fhOwn, te.fhOwnRand)} (near ${f(te.fhOwnNear)}, fresh ${f(te.fhOwnFresh)}) · returns ${f(te.fhReturns)} · choice ${te.chChosen ?? '–'} ${vs(te.chThing, te.chThingRand)} · goal back ${vs(te.gpBack, te.gpBackRand)} · named seen ${vs(te.lgNamedSeen, te.lgNamedSeenRand)}, went ${f(te.lgNamedAct)} · order first ${f(te.lgOrderFirst)} · body: corner ${f(te.bdCorner)}, lid ${f(te.bdLid)}, sits tired ${f(te.bdSitTired)} · who ${f(te.whoAcc)}`;
+      return h + '</div>';
+    } catch (e) { return ''; }
+  };
+  const fr = d.fair; const ak = d.ask; const tk = d.think; $('fair').innerHTML = (tk ? `<div class="fairbox">Thinking first, the same dark evenings: <b>light on ${tk.net}/${tk.of}</b> (acting at once: ${fr ? fr.net : '?'}/${fr ? fr.of : '?'})</div>` : '') + (ak ? `<div class="fairbox">Held in a dark room, the person only acts on words: <b>its words got the light on ${ak.net}/${ak.of}</b><br><span class="sub">fair comparison (its sounds at random times) is in the Tests tab: askLightSkill</span></div>` : '') + (fr ? `<div class="fairbox">Light on in the dark, same ${fr.of} evenings:<br><b>network ${fr.net}/${fr.of}</b> · random walker that presses just as often <b>${fr.random}/${fr.of}</b><br><span class="sub">presses that hit no switch: network ${fr.wastedNet}, random ${fr.wastedRandom}. It only has the skill when it beats the random walker.</span></div>` : '');
+  $('fair').innerHTML += life9Day();
+  const GROUPS = [['live', 'Its REAL day (as it lived it)'], ['carried', 'Days (carried / talking)'], ['think', 'Light switch: the network THINKS first (tries moves in its head)'], ['ask', 'Talking: held in a dark room, only its words can help'], ['lesson', 'Switch lessons in steps (A): at the switch, then turned away'], ['echo', 'Echo game (D): the person says a word, it tries to say it back'], ['switch', 'Light switch: the network drives'], ['random', 'Light switch: random walker (yardstick)']];
+  const opt = (e, i) => `<option value="${i}">${(e.kind === 'carried' || e.kind === 'live') ? '● ' : (e.won ? '✔ ' : '✘ ')}${e.title}</option>`;
+  $('epSel').innerHTML = GROUPS.map(([k, name]) => { const o = d.episodes.map((e, i) => e.kind === k ? opt(e, i) : '').join(''); return o ? `<optgroup label="${name}">${o}</optgroup>` : ''; }).join('')
+    + d.episodes.map((e, i) => GROUPS.some(([k]) => k === e.kind) ? '' : opt(e, i)).join('');
+  setEpisode(+$('epSel').value); buildTests(); if (d.live) liveLine(d);
+}
+function setEpisode(i) { S.ep = S.data.episodes[i]; soundNote(); buildMarks(S.ep); S.t = 0; S.playing = true; $('play').textContent = 'Pause'; $('time').max = S.ep.frames.length - 1; lastShown = -1; buildTrail(S.ep); buildOwn(S.ep); const f = S.ep.frames[0]; if (!S.follow) controls.target.copy(P(4, 4)); apply(0); }
+
+$('selfSel').onchange = e => { if (e.target.value === 'play') { playMode(true); return; } playMode(false); loadSelf(e.target.value); };
+$('epSel').onchange = e => setEpisode(+e.target.value);
+$('play').onclick = () => { if (S.t >= S.ep.frames.length - 1) S.t = 0; S.playing = !S.playing; $('play').textContent = S.playing ? 'Pause' : 'Play'; };
+$('speed').onchange = e => S.speed = +e.target.value;
+$('follow').onclick = () => { S.follow = !S.follow; $('follow').classList.toggle('on', S.follow); if (!S.follow) controls.target.copy(P(...(S.centre || [4, 4]))); };
+$('walls').onclick = () => { S.low = !S.low; setWalls(); };
+$('ownMap').onclick = () => { S.ownMap = !S.ownMap; $('ownMap').classList.toggle('on', S.ownMap); if (S.ep) buildOwn(S.ep); };
+$('time').oninput = e => { S.t = +e.target.value; S.playing = false; $('play').textContent = 'Play'; };
+$('tab3d').onclick = () => showPane(null);
+$('tabTests').onclick = () => { showPane('tests'); buildTests(); };
+// ------------------------------------------------------------ Lab: the person sets the knobs and starts / stops runs
+// requests go to /api/lab (viewer/server.js) with the lab key; lab/controller.py in the workspace does the work and
+// writes lab/status.json, read here every 10 s. A living run takes new settings at the start of its next day.
+const DAYK = ['lessons', 'lesson_steps', 'echo', 'practice', 'linger'], RUNK = ['until_age', 'test_every'], NIGHTK = ['night_steps', 'press_cost'];
+const LABK = [...RUNK, ...DAYK, ...NIGHTK];   // all are sent; the night ones keep Claude's values (not on the panel)
+const LABNAME = { until_age: 'Live until day', lessons: 'Switch lessons / evening', lesson_steps: 'Lessons in steps (A)', echo: 'Echo games / day', press_cost: 'Press cost (C)', practice: 'Dark evenings / day', linger: 'Longer day (+moments)', test_every: 'Test every … days', night_steps: 'Night learning steps' };
+const LABHELP = {
+  until_age: 'How old it may get before this run ends (in days of its life). Raise it to give it more days; lower it to end sooner. With “end when the toddler rule opens” it may also end earlier, when it is ready for the toddler world.',
+  test_every: 'Every this many days it takes the test battery (names, rooms, light switch, in the light and in the dark). Tests cost about 5 minutes each; they do not teach it anything.',
+  lessons: 'Each evening a person stands with it at a light switch: “on”, and it should press. A lesson is won when its own press makes the light come on. More lessons = more practice with the switch, and a longer evening.',
+  lesson_steps: 'On: the lessons get harder only when it wins 3 in a row — step 1 right at the switch, step 2 turned away from it, step 3 further away. Off: always the full lesson (far away).',
+  echo: 'Little games during the day with its first words (on, yes, no): the person says the word 2–3 times and waits; if what it says sounds close enough, the person praises it (“yes”). About this many games a day.',
+  practice: 'Extra evening walks into a dark room, where the light is off: practice for seeing with infrared and for finding the switch in the dark.',
+  linger: 'Makes every day longer: at each thing it visits (kettle, tv, sofa …) it stays this many moments more, hearing the names more often. Each extra step adds about 8 % to the day’s moments and time.'
+};
+const NIGHTHELP = {
+  night_steps: ['Learning steps each night', 'While it sleeps it replays its diary (all moments it lived) and learns from it in this many steps. If the night made it worse, the night is rolled back.'],
+  press_cost: ['Press cost (C)', 'At night, its own presses that brought no light are learned as “not here”, so it stops pressing everywhere.'],
+  echo_night: ['Echo practice (F)', 'When echo games are on, each night it also practises saying on / yes / no against hundreds of real recordings.'],
+  keep: ['Keep a night only if it is not worse', 'A night is kept when its loss is not more than 1 % worse; otherwise it is undone (“rolled back” in the table).']
+};
+let labS = null, labRun = null, labEdit = {}, labTimer = null;
+function labVal(k) { if (k in labEdit) return labEdit[k]; const r = labS && labS.runs.find(x => x.key === labRun), st = labS && labS.settings;
+  if (st && st.run === labRun && k in st) return st[k]; if (r && r.knobs && k in r.knobs) return r.knobs[k]; return labS ? labS.defaults[k] : 0; }
+async function labSend(action, extra) {
+  const key = $('labKey').value.trim(); localStorage.setItem('labKey', key);
+  const settings = {}; LABK.forEach(k => settings[k] = labVal(k));
+  $('labMsg').textContent = 'sending…';
+  try { const r = await fetch('api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, action, run: labRun, settings, ...(extra || {}) }) });
+    const j = await r.json(); $('labMsg').textContent = j.ok ? (action === 'check' ? 'key ok' : `asked: ${action}. The lab desk picks it up within 5 s (see the notes below).`) : ('refused: ' + j.error);
+    if (j.ok && action !== 'check') { labEdit = {}; setTimeout(labPoll, 6000); } }
+  catch (e) { $('labMsg').textContent = 'could not reach the server'; } }
+function labKnob(k) {
+  const [lo, hi] = labS.ranges[k], v = labVal(k), r = labS.runs.find(x => x.key === labRun), now = r && r.knobs ? r.knobs[k] : undefined, chg = now !== undefined && String(now) !== String(v);
+  const inp = k === 'lesson_steps' ? `<input type="checkbox" data-k="${k}" ${v ? 'checked' : ''}>` : `<input type="range" data-k="${k}" min="${lo}" max="${hi}" step="${k === 'press_cost' ? 0.05 : 1}" value="${v}">`;
+  return `<div class="knob"><b>${LABNAME[k]}</b>${inp}<span class="${chg ? 'chg' : ''}">${k === 'lesson_steps' ? (v ? 'on' : 'off') : v}</span><small>${LABHELP[k] || labS.knobs[k]}${now !== undefined ? ` · the run has now: <b>${now === true ? 'on' : now === false ? 'off' : now}</b>` : ''}</small></div>`; }
+function labDraw() {
+  if (!labS) { $('lab').innerHTML = '<h2>Lab</h2><p>Waiting for the lab desk (lab/status.json)…</p>'; return; }
+  const living = labS.living.map(p => p.out), runs = labS.runs;
+  const rk = x => x.key === 'seen' ? 'seen:' + x.out : x.key;
+  if (!labRun || !runs.find(r => rk(r) === labRun)) { const f = runs.find(r => r.key !== 'seen' && living.some(o => o.endsWith(r.out))) || runs.find(r => living.some(o => o.endsWith(r.out))) || runs[0]; labRun = f ? rk(f) : null; }
+  const r = runs.find(x => (x.key === 'seen' ? 'seen:' + x.out : x.key) === labRun) || {}, alive = living.some(o => r.out && o.endsWith(r.out));
+  const t = r.lastTest || {}, d = r.lastDay || {};
+  let h = `<h2>Lab — you set the knobs and start or stop the runs</h2>
+  <div class="note">Changes reach a living run at the start of its <b>next day</b>. A stop ends it after the day it is living, with its self saved. One run at a time; every run has a memory limit. Status ${labS.updated}: ${labS.freeMB} MB memory free, workspace ${labS.diskGB} GB used. ${labS.living.length ? '<b class="chg">A run is living now' + (alive ? ' (this one)' : ' (another one: ' + labS.living.map(p => p.out.split('/').slice(-2).join('/')).join(', ') + ')') + '</b>' : 'Nothing is living now: you can start or continue a run.'}</div>
+  ${labLiving()}
+  <div class="row">Lab password <input type="password" id="labKey" size="16" value="${localStorage.getItem('labKey') || ''}"> <button id="labCheck">check</button> <span id="labMsg" class="note"></span>
+    <details style="margin-left:auto"><summary class="note" style="cursor:pointer">set your own password</summary><div class="row">Current key or password: (the field on the left) · New password <input type="password" id="labNewPw" size="16" placeholder="at least 8 characters"> again <input type="password" id="labNewPw2" size="16"> <button id="labSetPw">save password</button></div><div class="note">Only a scrambled form (hash) of it is kept on the server; nobody can read it back, Claude neither. The old key stops working.</div></details></div>
+  <div class="row">Run <select id="labRunSel">${runs.map(x => `<option value="${x.key === 'seen' ? 'seen:' + x.out : x.key}" ${(x.key === 'seen' ? 'seen:' + x.out : x.key) === labRun ? 'selected' : ''}>${x.name} — day ${x.age}${living.some(o => o.endsWith(x.out)) ? ' (living)' : ''}</option>`).join('')}</select></div>
+  <div class="card" style="margin:10px 0"><h3>How the lab works</h3><div class="note" style="color:var(--text)">
+    <p>A <b>run</b> is one life of the network, day after day. Each <b>day</b> it is carried through the home by a person: it sees, hears the names of things and rooms, tries to speak, and in the evening there are <b>switch lessons</b>; during the day <b>echo games</b> with its first words. Each <b>night</b> it sleeps: it replays everything it lived that day and learns from it. Every few days it takes a <b>test</b>.</p>
+    <p><b>You set the day</b>: how long it lives, how often it is tested, how many lessons and games, how long a day is. <b>Claude looks after the night</b> (how it learns while it sleeps) and the safety rules: one run at a time, a memory limit on every run, enough room on the disk. The night settings are shown below so you can see them, but they are not on the panel; ask Claude in the chat if you want them changed.</p>
+    <p>A change you <b>apply</b> reaches a living run at the start of its next day (a day takes about 2–5 minutes, a test day ~5 more). <b>Stop</b> ends it after the day it is living, with its self saved, so you can <b>continue</b> it later with other settings. <b>Start a new life</b> begins a newborn in its own folder; older runs are kept.</p></div></div>
+  <div class="grid"><div class="card"><h3>Your settings for ${r.name || ''}</h3>
+    <h3 style="margin-top:10px">☀ The day</h3>${DAYK.map(labKnob).join('')}
+    <h3 style="margin-top:14px">⏱ The run</h3>${RUNK.map(labKnob).join('')}
+    <div class="row">${r.key === 'seen' ? '<span class="note">Started by another script (e.g. tonight\'s trial): you can watch it here, the knobs do not reach it.</span>' : alive ? '<button class="go" id="labApply">Apply from its next day</button> <button class="stop" id="labStop">Stop after this day</button>' : `<button class="go" id="labCont" ${r.self && labS.canStart ? '' : 'disabled'}>Continue this run with these knobs</button> <label><input type="checkbox" id="labTod"> end when the toddler rule opens</label>`}</div>
+    ${!alive && !labS.canStart ? `<div class="note">Cannot start now: ${labS.why}</div>` : ''}</div>
+  <div class="card"><h3>Where this run is</h3><table><tr><th>age</th><td>day ${r.age}${r.world ? ' · ' + r.world + ' home' : ''}${r.started ? ' · started ' + r.started : ''} · by ${r.by}</td></tr>
+    <tr><th>last day</th><td>${d.moments ?? '–'} moments, ${d.min ?? '–'} min since start${d.lessons ? ` · lessons ${d.lessons.wins}/${d.lessons.tries} won` : ''}${d.lessonStep ? ' · lesson step ' + d.lessonStep : ''}${d.echo ? ` · echo ${d.echo.praised}/${d.echo.tries} praised` : ''}${d.talk ? ` · said ${d.talk.said}, understood ${d.talk.understood}` : ''}</td></tr>
+    <tr><th>last test</th><td>${t.day ? `day ${t.day}: names lit ${t.namesLit}, dark ${t.namesDark} · room lit ${t.roomLit}, dark ${t.roomDark} · light on ${t.lightOnNet} / thinking ${t.lightOnThink}` : 'no test yet'}</td></tr>
+    <tr><th>toddler rule</th><td>${r.mastery && r.mastery.toddler ? (r.mastery.toddler.open ? '<b class="chg">open</b>' : 'not yet') + ' · strict gate ' + r.mastery.mastered + '/' + r.mastery.of : '–'}</td></tr></table>
+    <p class="note">Day-by-day numbers and the curves are in the “Tests over its life” tab; its days in 3D appear under “3D life” as snapshots come in.</p></div>
+  <div class="card"><h3>☾ The night — looked after by Claude</h3><p class="note">Shown so you can follow it; not on your panel. These are how it learns while it sleeps; Claude adjusts them when the results ask for it and tells you in the chat.</p>
+    <table>${['night_steps', 'press_cost'].map(k => `<tr><th>${NIGHTHELP[k][0]}</th><td><b>${labVal(k)}</b></td></tr><tr><td colspan="2" class="note">${NIGHTHELP[k][1]}</td></tr>`).join('')}
+    <tr><th>${NIGHTHELP.echo_night[0]}</th><td><b>${labVal('echo') > 0 ? 'on' : 'off'}</b></td></tr><tr><td colspan="2" class="note">${NIGHTHELP.echo_night[1]}</td></tr>
+    <tr><th>${NIGHTHELP.keep[0]}</th><td><b>1 %</b></td></tr><tr><td colspan="2" class="note">${NIGHTHELP.keep[1]}</td></tr></table></div>
+  <div class="card"><h3>Start a new life</h3><p class="note">A newborn from the seeds (eye, ears, voice), in its own folder, with the knobs on the left. Only when nothing is living.</p>
+    <div class="row">Name <input type="text" id="labName" size="24" placeholder="e.g. more echo games"></div>
+    <div class="row"><label><input type="checkbox" id="labTod2" checked> end when the toddler rule opens</label></div>
+    <div class="row"><button class="go" id="labNew" ${labS.canStart ? '' : 'disabled'}>Start a new life</button></div>
+    ${!labS.canStart ? `<div class="note">Cannot start now: ${labS.why}</div>` : ''}</div>
+  ${labDaysCard(r)}
+  <div class="card"><h3>Lab desk notes</h3><pre>${(labS.notes || []).slice().reverse().join('\n') || '—'}</pre></div></div>`;
+  const keep = $('labKey') ? $('labKey').value : null; $('lab').innerHTML = h; if (keep !== null) $('labKey').value = keep;
+  $('lab').querySelectorAll('[data-k]').forEach(el => el.oninput = () => { const k = el.dataset.k; labEdit[k] = el.type === 'checkbox' ? el.checked : (k === 'press_cost' ? +(+el.value).toFixed(2) : +el.value); el.parentElement.querySelector('span').textContent = el.type === 'checkbox' ? (el.checked ? 'on' : 'off') : labEdit[k]; el.parentElement.querySelector('span').className = 'chg'; });
+  $('labRunSel').onchange = e => { labRun = e.target.value; labEdit = {}; labDraw(); };
+  $('labCheck').onclick = () => labSend('check');
+  $('labSetPw').onclick = async () => { const a = $('labNewPw').value, b = $('labNewPw2').value;
+    if (a.length < 8) { $('labMsg').textContent = 'the new password needs at least 8 characters'; return; } if (a !== b) { $('labMsg').textContent = 'the two new passwords differ'; return; }
+    try { const r = await fetch('api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: $('labKey').value.trim(), action: 'setpw', newpw: a }) }); const j = await r.json();
+      if (j.ok) { $('labKey').value = a; localStorage.setItem('labKey', a); $('labNewPw').value = $('labNewPw2').value = ''; $('labMsg').textContent = 'your password is saved: use it from now on'; } else $('labMsg').textContent = 'refused: ' + j.error; }
+    catch (e) { $('labMsg').textContent = 'could not reach the server'; } };
+  if ($('labApply')) $('labApply').onclick = () => labSend('apply');
+  if ($('labStop')) $('labStop').onclick = () => { if (confirm('Stop this run after the day it is living now? Its self is saved first.')) labSend('stop'); };
+  if ($('labCont')) $('labCont').onclick = () => labSend('continue', { until_toddler: $('labTod').checked });
+  $('labNew').onclick = () => { const name = $('labName').value.trim() || 'lab life'; if (confirm(`Start a new life “${name}” from day 1 with these knobs?`)) labSend('new', { name, until_toddler: $('labTod2').checked, run: undefined }); };
+}
+function labLiving() {
+  const L = labS.living || [];
+  if (!L.length) return '<div class="card" style="margin:10px 0"><h3>Living now</h3><p class="note">No run is living. Continue one or start a new life below.</p></div>';
+  return '<div class="card" style="margin:10px 0"><h3>Living now</h3>' + L.map(p => {
+    const span = Math.max(1, (p.until ?? 0) - (p.from ?? 0)), done = Math.max(0, (p.day ?? 0) - (p.from ?? 0)), pc = Math.min(100, Math.round(done / span * 100));
+    const eta = p.minLeft != null ? (p.minLeft >= 60 ? Math.floor(p.minLeft / 60) + ' h ' + (p.minLeft % 60) + ' min' : p.minLeft + ' min') : '–';
+    return `<div style="margin:8px 0"><b>${p.rel}</b> · ${p.world} home · pid ${p.pid} · ${p.stage}${p.toddlerOpen ? ' · <b class="chg">toddler rule open</b>' : ''}
+      <div class="bar"><span class="lab">day ${p.day} of ${p.until}</span><span class="track"><span class="fill" style="left:0;width:${pc}%"></span></span><span class="v">${pc}%</span></div>
+      <div class="note">this run: from day ${p.from}, ${done} day(s) done in ${p.runMin} min · ${p.minPerDay ?? '–'} min a day · about ${eta} left · memory now ${p.memMB ?? '–'} MB · ${p.tests} test(s)${p.error ? ' · ' + p.error : ''}</div></div>`; }).join('') + '</div>'; }
+function labDaysCard(r) {
+  const D = r.perDay || [], T = r.tests || [];
+  const f = v => v == null ? '–' : v, pair = a => a ? `${a[0]}/${a[1]}` : '–', best = b => b ? Object.entries(b).map(([w, v]) => w + ' ' + v).join(', ') : '–';
+  const words = w => w && Object.keys(w).length ? Object.entries(w).map(([k, v]) => k + '×' + v).join(' ') : '';
+  const lab = x => x ? Object.entries(x).map(([k, v]) => (LABNAME[k] || k) + ' → ' + v).join('; ') : '';
+  const rows = D.slice().reverse().map(x => `<tr><td>${x.day}</td><td>${f(x.moments)}</td><td>${f(x.min)}</td><td>${pair(x.lessons)}</td><td>${f(x.step)}</td><td>${x.echo ? `${x.echo[0]}/${x.echo[1]} (${x.echo[2]} games)` : '–'}</td><td>${best(x.best)}</td><td>${f(x.said)} ${words(x.own)}</td><td>${f(x.understood)} ${words(x.words)}</td><td>${x.sceneWord && x.sceneWord.n ? `<b>${(x.sceneWord.hit * 100).toFixed(0)}%</b> / ${(x.sceneWord.shuffled * 100).toFixed(0)}% / ${x.sceneWord.routine != null ? (x.sceneWord.routine * 100).toFixed(0) + '%' : '–'} / ${x.sceneWord.n}` : '–'}</td><td>${x.onDark != null ? `${x.onDark} / ${x.onLit} / ${x.onWhenLight}` : '–'}</td><td>${x.why ? Object.entries(x.why).map(([k, v]) => `${k} ${v}`).join(', ') : '–'}</td><td>${x.night ? (x.night[0] ? 'kept ' : '<b style="color:var(--bad)">rolled back</b> ') + x.night[1] + '→' + x.night[2] : '–'}</td><td>${f(x.mem)}</td><td class="chg">${lab(x.lab)}</td></tr>`).join('');
+  const TK = ['namesLit', 'namesDark', 'roomLit', 'roomDark', 'roomEyesClosed', 'lightOnNet', 'lightOnThink', 'nDark'];
+  const trows = T.slice().reverse().map(t => `<tr><td>${t.day}</td>${TK.map(k => `<td>${f(t[k])}</td>`).join('')}</tr>`).join('');
+  return `<div class="card" style="grid-column:1 / -1"><h3>Day by day — ${r.name || ''}</h3>
+    <div style="overflow-x:auto"><table><tr><th>day</th><th>moments</th><th>min since start</th><th>lessons won/tries</th><th>lesson step</th><th>echo praised/tries</th><th>echo best (closeness)</th><th>it said (its own words)</th><th>understood (words)</th><th>expects the family's word (quiet moments: hit / shuffled / routine / n)</th><th>'on' sound: dark / lit / with 'light' in mind</th><th>why it spoke</th><th>night</th><th>memory peak MB</th><th>your lab changes</th></tr>${rows || '<tr><td colspan="15">no day finished yet</td></tr>'}</table></div>
+    <h3 style="margin-top:14px">Tests</h3><div style="overflow-x:auto"><table><tr><th>day</th>${TK.map(k => `<th>${k}</th>`).join('')}</tr>${trows || '<tr><td colspan="9">no test yet</td></tr>'}</table></div>
+    <p class="note">Newest first. Night: kept = the night's learning was kept (loss before→after); rolled back = it made things worse and was undone. Chance for names ≈ 0.07–0.13, rooms ≈ 0.17–0.25, light-on 0.125.</p></div>`; }
+async function labPoll() { try { labS = await (await fetch('lab/status.json?' + Date.now())).json(); } catch (e) {} if (!Object.keys(labEdit).length && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#lab input[type=text],#lab input[type=password]'))) labDraw(); }
+function showPane(which) { ['tests', 'lab'].forEach(p => $(p).classList.toggle('show', p === which)); $('tab3d').classList.toggle('on', !which); $('tabTests').classList.toggle('on', which === 'tests'); $('tabLab').classList.toggle('on', which === 'lab');
+  clearInterval(labTimer); if (which === 'lab') { labDraw(); labPoll(); labTimer = setInterval(labPoll, 10000); } }
+$('tabLab').onclick = () => showPane('lab');
+
+
+buildRobot(); resize(); requestAnimationFrame(loop);
+renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); console.warn('WebGL context lost: reloading'); setTimeout(() => location.reload(), 800); });   // (2026-12-13) recover instead of a black view
+const list = await (await fetch('data/index.json')).json();
+list.sort((a, b) => b.age_days - a.age_days);
+let liveRuns = []; try { liveRuns = await (await fetch('data/live/runs.json?' + Date.now())).json(); } catch (e) {}
+try { SELVES = (await (await fetch('data/play/selves.json?' + Date.now())).json()).selves || []; } catch (e) {}
+let liveOpts = '';
+let livingNow = null; try { livingNow = new Set(((await (await fetch('lab/status.json?' + Date.now())).json()).living || []).map(l => String(l.out).split('/').pop())); } catch (e) {}   // (13 Dec) the LIVE entry only for a run that is living now
+for (const r of liveRuns) { let idx = []; try { idx = await (await fetch(`data/live/${r.key}/index.json?` + Date.now())).json(); } catch (e) {}
+  const isReal = r.key.startsWith('real');
+  liveOpts += `<optgroup label="${isReal ? r.name : 'Its real days: ' + r.name}">${(isReal || (livingNow && !livingNow.has(r.name))) ? '' : `<option value="live/${r.key}/now">● LIVE now — the day it is living</option>`}` + idx.slice().reverse().map(x => `<option value="live/${r.key}/day-${String(x.day).padStart(3, '0')}">${isReal ? 'the real recordings (2 days of living-lab, 434 photos)' : 'day ' + x.day}${x.test ? ' ✎ test day' : ''}${SELVES.some(z => z.run === r.key && z.day === x.day && !z.newest) ? ' 🎮' : ''} — ${x.moments} moments${x.night === false ? ', night rolled back' : ''}${x.understood ? ', the person understood it ' + x.understood + 'x' : ''}</option>`).join('') + '</optgroup>'; }
+$('selfSel').innerHTML = liveOpts + (list.length ? '<optgroup label="Snapshots: a saved self tried on chosen scenes">' + list.map(x => `<option value="${x.name}">${x.name} — ${x.age_days} days, light on ${x.won}/${x.of}${x.random != null ? ' (random ' + x.random + '/' + x.of + ')' : ''}</option>`).join('') + '</optgroup>' : '');
+if (new URLSearchParams(location.search).get('tab') === 'tests') setTimeout(() => $('tabTests').click(), 300);
+if (new URLSearchParams(location.search).get('tab') === 'lab') setTimeout(() => $('tabLab').click(), 300);
+if (new URLSearchParams(location.search).get('play')) { location.href = 'https://living-caregiver.mavicpro-fan.my-app.engineer/'; }
+else if (liveRuns.length) { $('selfSel').value = `live/${liveRuns[0].key}/now`; await loadSelf(`live/${liveRuns[0].key}/now`); }
+else if (!list.length) { $('selfSel').innerHTML = '<option value="" selected>no saved self yet: a new life started on day 1</option>'; $('selfInfo').textContent = 'The first snapshot comes after its first days. Meanwhile the Tests tab follows it live.'; if (new URLSearchParams(location.search).get('tab') !== 'lab') setTimeout(() => $('tabTests').click(), 300); }
+else { $('selfSel').value = list[0].name; await loadSelf(list[0].name); }
+const q = new URLSearchParams(location.search); if (q.get('ep')) $('epSel').value = q.get('ep'), setEpisode(+q.get('ep')); if (q.get('t')) { S.t = +q.get('t'); S.playing = false; }
+</script>
+</body>
+</html>

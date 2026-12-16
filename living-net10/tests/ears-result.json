@@ -1,0 +1,12 @@
+{
+ "days": 14,
+ "nameFromSoundOnly": 1.0,
+ "lookFromSoundOnly": 1.0,
+ "chance": 0.167,
+ "earWeightsMoved": 0.819,
+ "nights": {
+  "kept": 9,
+  "rolledBack": 5
+ },
+ "seconds": 52
+}

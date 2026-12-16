@@ -1,0 +1,16 @@
+{
+ "until_age": 80,
+ "lessons": 6,
+ "lesson_steps": true,
+ "press_cost": 0.0,
+ "echo": 4,
+ "practice": 1,
+ "linger": 0,
+ "test_every": 4,
+ "night_steps": 96,
+ "lr": 0.0006,
+ "target": "/app/local/runs/life10",
+ "run": "life10",
+ "stop": true,
+ "set": "2026-12-16 08:37 UTC"
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.log
+*.out
+viewer/data/live/curriculum_*/
+viewer/data/play/
+viewer/lab/.key
+viewer/lab/inbox/
+box/box.conf
+datasets/speech/
+datasets/voices/
+datasets/*.npz
+viewer/v2/tex/
+real/
+pylib/

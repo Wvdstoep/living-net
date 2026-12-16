@@ -1,0 +1,1790 @@
+{
+ "words": [
+  "dog",
+  "bed",
+  "on",
+  "off",
+  "go",
+  "stop",
+  "yes",
+  "no",
+  "house",
+  "up",
+  "down",
+  "left",
+  "right",
+  "cat",
+  "bird",
+  "tree",
+  "happy",
+  "wow",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "follow",
+  "forward",
+  "kettle",
+  "fridge",
+  "tv",
+  "sofa",
+  "phone",
+  "tap",
+  "light",
+  "dark",
+  "tea",
+  "sleep",
+  "kitchen",
+  "living",
+  "bedroom",
+  "bathroom",
+  "tomorrow",
+  "school",
+  "dinner",
+  "toybox",
+  "teddy",
+  "ball",
+  "blocks",
+  "book",
+  "shoes",
+  "cup",
+  "nursery",
+  "playroom",
+  "where",
+  "gone",
+  "here",
+  "more",
+  "again",
+  "give",
+  "play",
+  "sister",
+  "mummy",
+  "daddy",
+  "baby",
+  "hello",
+  "bye",
+  "please",
+  "thanks",
+  "good",
+  "morning",
+  "night",
+  "look",
+  "come",
+  "sit",
+  "eat",
+  "drink",
+  "wash",
+  "open",
+  "want",
+  "watch",
+  "walk",
+  "wake",
+  "put",
+  "there",
+  "in",
+  "out",
+  "water",
+  "milk",
+  "food",
+  "hands",
+  "door",
+  "hot",
+  "cold",
+  "wet",
+  "soft",
+  "big",
+  "little",
+  "loud",
+  "now"
+ ],
+ "per_word": {
+  "dog": {
+   "Lt": {
+    "accept": 0.1,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "now": 1,
+     "ball": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.0,
+    "guess": 0.3,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "bed": {
+   "Lt": {
+    "accept": 0.15,
+    "guess": 0.3,
+    "n": 20,
+    "confusions": {
+     "now": 1,
+     "there": 1,
+     "big": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.15,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "ball": 2
+    }
+   }
+  },
+  "on": {
+   "Lt": {
+    "accept": 0.35,
+    "guess": 0.6,
+    "n": 20,
+    "confusions": {
+     "gone": 2,
+     "phone": 1,
+     "off": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.25,
+    "guess": 0.35,
+    "n": 20,
+    "confusions": {
+     "phone": 1,
+     "off": 1,
+     "five": 1,
+     "bye": 1
+    }
+   }
+  },
+  "off": {
+   "Lt": {
+    "accept": 0.35,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "ball": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.15,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "ball": 1,
+     "up": 1
+    }
+   }
+  },
+  "go": {
+   "Lt": {
+    "accept": 0.1,
+    "guess": 0.5,
+    "n": 20,
+    "confusions": {
+     "no": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.0,
+    "guess": 0.25,
+    "n": 20,
+    "confusions": {
+     "cold": 2
+    }
+   }
+  },
+  "stop": {
+   "Lt": {
+    "accept": 0.4,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "school": 1,
+     "ball": 1,
+     "hot": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.25,
+    "guess": 0.4,
+    "n": 20,
+    "confusions": {
+     "blocks": 1,
+     "soft": 2
+    }
+   }
+  },
+  "yes": {
+   "Lt": {
+    "accept": 0.2,
+    "guess": 0.4,
+    "n": 20,
+    "confusions": {
+     "give": 4,
+     "wash": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.3,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "wash": 1
+    }
+   }
+  },
+  "no": {
+   "Lt": {
+    "accept": 0.3,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "tomorrow": 1,
+     "now": 1,
+     "loud": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.05,
+    "guess": 0.4,
+    "n": 20,
+    "confusions": {
+     "phone": 1
+    }
+   }
+  },
+  "house": {
+   "Lt": {
+    "accept": 0.45,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "out": 1,
+     "cat": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.3,
+    "guess": 0.35,
+    "n": 20,
+    "confusions": {
+     "out": 2,
+     "up": 2
+    }
+   }
+  },
+  "up": {
+   "Lt": {
+    "accept": 0.3,
+    "guess": 0.65,
+    "n": 20,
+    "confusions": {
+     "stop": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.3,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "ball": 1
+    }
+   }
+  },
+  "down": {
+   "Lt": {
+    "accept": 0.25,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "now": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.25,
+    "guess": 0.25,
+    "n": 20,
+    "confusions": {
+     "tomorrow": 1,
+     "now": 2,
+     "four": 1
+    }
+   }
+  },
+  "left": {
+   "Lt": {
+    "accept": 0.35,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.15,
+    "guess": 0.35,
+    "n": 20,
+    "confusions": {
+     "bed": 1
+    }
+   }
+  },
+  "right": {
+   "Lt": {
+    "accept": 0.4,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.1,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "cat": {
+   "Lt": {
+    "accept": 0.25,
+    "guess": 0.3,
+    "n": 20,
+    "confusions": {
+     "tap": 4,
+     "hands": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.25,
+    "guess": 0.6,
+    "n": 20,
+    "confusions": {
+     "hands": 1,
+     "tap": 1
+    }
+   }
+  },
+  "bird": {
+   "Lt": {
+    "accept": 0.45,
+    "guess": 0.6,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.2,
+    "guess": 0.6,
+    "n": 20,
+    "confusions": {
+     "hands": 1
+    }
+   }
+  },
+  "tree": {
+   "Lt": {
+    "accept": 0.5,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "three": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.3,
+    "guess": 0.5,
+    "n": 20,
+    "confusions": {
+     "two": 1,
+     "tea": 1,
+     "three": 1
+    }
+   }
+  },
+  "happy": {
+   "Lt": {
+    "accept": 0.45,
+    "guess": 0.5,
+    "n": 20,
+    "confusions": {
+     "come": 1,
+     "open": 1,
+     "bathroom": 2,
+     "big": 1,
+     "again": 1,
+     "tap": 1,
+     "thanks": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.5,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "hot": 1,
+     "wet": 1
+    }
+   }
+  },
+  "wow": {
+   "Lt": {
+    "accept": 0.5,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.3,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "down": 1
+    }
+   }
+  },
+  "one": {
+   "Lt": {
+    "accept": 0.2,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "morning": 1,
+     "loud": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.05,
+    "guess": 0.4,
+    "n": 20,
+    "confusions": {
+     "tomorrow": 1
+    }
+   }
+  },
+  "two": {
+   "Lt": {
+    "accept": 0.25,
+    "guess": 0.3,
+    "n": 20,
+    "confusions": {
+     "school": 1,
+     "phone": 1,
+     "sit": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.2,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "school": 1
+    }
+   }
+  },
+  "three": {
+   "Lt": {
+    "accept": 0.35,
+    "guess": 0.35,
+    "n": 20,
+    "confusions": {
+     "tv": 1,
+     "morning": 1,
+     "forward": 1,
+     "tree": 1,
+     "teddy": 1,
+     "mummy": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.1,
+    "guess": 0.4,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "four": {
+   "Lt": {
+    "accept": 0.25,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "more": 3,
+     "forward": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.3,
+    "guess": 0.45,
+    "n": 20,
+    "confusions": {
+     "forward": 3,
+     "ball": 2
+    }
+   }
+  },
+  "five": {
+   "Lt": {
+    "accept": 0.1,
+    "guess": 0.2,
+    "n": 20,
+    "confusions": {
+     "right": 1,
+     "bye": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.1,
+    "guess": 0.3,
+    "n": 20,
+    "confusions": {
+     "ball": 1
+    }
+   }
+  },
+  "follow": {
+   "Lt": {
+    "accept": 0.15,
+    "guess": 0.25,
+    "n": 20,
+    "confusions": {
+     "on": 1,
+     "wow": 1,
+     "forward": 1,
+     "off": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.15,
+    "guess": 0.35,
+    "n": 20,
+    "confusions": {
+     "wow": 1,
+     "forward": 2
+    }
+   }
+  },
+  "forward": {
+   "Lt": {
+    "accept": 0.4,
+    "guess": 0.6,
+    "n": 20,
+    "confusions": {
+     "four": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.15,
+    "guess": 0.25,
+    "n": 20,
+    "confusions": {
+     "ball": 1
+    }
+   }
+  },
+  "kettle": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "fridge": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "thanks": 2,
+     "drink": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "thanks": 4
+    }
+   }
+  },
+  "tv": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "living": 1,
+     "tea": 1,
+     "big": 1
+    }
+   }
+  },
+  "sofa": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "phone": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "come": 1,
+     "ball": 1
+    }
+   }
+  },
+  "tap": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "light": {
+   "Lt": {
+    "accept": 0.7,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "play": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.45,
+    "guess": 0.6,
+    "n": 20,
+    "confusions": {
+     "play": 2,
+     "wake": 1,
+     "night": 1
+    }
+   }
+  },
+  "dark": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "come": 1
+    }
+   }
+  },
+  "tea": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "sleep": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "daddy": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "daddy": 1
+    }
+   }
+  },
+  "kitchen": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "again": 1
+    }
+   }
+  },
+  "living": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "little": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "bedroom": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "bathroom": 3
+    }
+   }
+  },
+  "bathroom": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "bedroom": 2
+    }
+   }
+  },
+  "tomorrow": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "school": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "dinner": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "there": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "there": 2
+    }
+   }
+  },
+  "toybox": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "teddy": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "big": 1
+    }
+   }
+  },
+  "ball": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "blocks": {
+   "Lt": {
+    "accept": 0.8,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "watch": 4
+    }
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "walk": 2,
+     "watch": 1
+    }
+   }
+  },
+  "book": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "look": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.55,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "put": 1,
+     "look": 1
+    }
+   }
+  },
+  "shoes": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "cup": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.6,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "tap": 3,
+     "hot": 1
+    }
+   }
+  },
+  "nursery": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "playroom": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "where": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "there": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "there": 1
+    }
+   }
+  },
+  "gone": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "phone": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "phone": 1
+    }
+   }
+  },
+  "here": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "there": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.9,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "more": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "door": 2
+    }
+   }
+  },
+  "again": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "give": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.45,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "there": 1,
+     "big": 1,
+     "here": 1
+    }
+   }
+  },
+  "play": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "sister": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "mummy": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "morning": 1
+    }
+   }
+  },
+  "daddy": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "teddy": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "teddy": 1
+    }
+   }
+  },
+  "baby": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "hello": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "little": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "bye": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "please": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "eat": 2
+    }
+   }
+  },
+  "thanks": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "good": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "food": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.45,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {
+     "play": 2
+    }
+   }
+  },
+  "morning": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "play": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "night": {
+   "Lt": {
+    "accept": 0.8,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.6,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {
+     "light": 1
+    }
+   }
+  },
+  "look": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "book": 3
+    }
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {
+     "put": 1,
+     "book": 1,
+     "milk": 1
+    }
+   }
+  },
+  "come": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "phone": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "gone": 1
+    }
+   }
+  },
+  "sit": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.4,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "big": 1,
+     "sleep": 1
+    }
+   }
+  },
+  "eat": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "tea": 1
+    }
+   }
+  },
+  "drink": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.45,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {
+     "good": 1
+    }
+   }
+  },
+  "wash": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "watch": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.85,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "watch": 1
+    }
+   }
+  },
+  "open": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "want": {
+   "Lt": {
+    "accept": 0.8,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "put": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.55,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "ball": 1,
+     "watch": 1
+    }
+   }
+  },
+  "watch": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "blocks": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.65,
+    "n": 20,
+    "confusions": {
+     "blocks": 3,
+     "wash": 2,
+     "want": 1
+    }
+   }
+  },
+  "walk": {
+   "Lt": {
+    "accept": 0.75,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "look": 1,
+     "book": 3,
+     "blocks": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "wake": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.55,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "put": {
+   "Lt": {
+    "accept": 0.7,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "wet": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.6,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "cup": 1
+    }
+   }
+  },
+  "there": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "here": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.6,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "in": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "big": 1
+    }
+   }
+  },
+  "out": {
+   "Lt": {
+    "accept": 0.75,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.5,
+    "guess": 0.7,
+    "n": 20,
+    "confusions": {
+     "put": 1,
+     "cup": 1
+    }
+   }
+  },
+  "water": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "milk": {
+   "Lt": {
+    "accept": 0.85,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "look": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "look": 1
+    }
+   }
+  },
+  "food": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.75,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "good": 1
+    }
+   }
+  },
+  "hands": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "thanks": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "big": 2
+    }
+   }
+  },
+  "door": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.9,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "more": 1
+    }
+   }
+  },
+  "hot": {
+   "Lt": {
+    "accept": 0.9,
+    "guess": 0.9,
+    "n": 20,
+    "confusions": {
+     "cup": 2
+    }
+   },
+   "Lu": {
+    "accept": 0.65,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "tap": 1,
+     "dark": 1
+    }
+   }
+  },
+  "cold": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.7,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "hello": 1
+    }
+   }
+  },
+  "wet": {
+   "Lt": {
+    "accept": 0.75,
+    "guess": 0.8,
+    "n": 20,
+    "confusions": {
+     "play": 1
+    }
+   },
+   "Lu": {
+    "accept": 0.35,
+    "guess": 0.55,
+    "n": 20,
+    "confusions": {
+     "put": 1,
+     "night": 1,
+     "light": 1
+    }
+   }
+  },
+  "soft": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "big": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.9,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {
+     "in": 1
+    }
+   }
+  },
+  "little": {
+   "Lt": {
+    "accept": 1.0,
+    "guess": 1.0,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   }
+  },
+  "loud": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.6,
+    "guess": 0.75,
+    "n": 20,
+    "confusions": {
+     "no": 1,
+     "come": 1,
+     "now": 2
+    }
+   }
+  },
+  "now": {
+   "Lt": {
+    "accept": 0.95,
+    "guess": 0.95,
+    "n": 20,
+    "confusions": {}
+   },
+   "Lu": {
+    "accept": 0.8,
+    "guess": 0.85,
+    "n": 20,
+    "confusions": {
+     "kettle": 1
+    }
+   }
+  }
+ },
+ "false": {
+  "silence": {
+   "Lt": 0.0,
+   "Lu": 0.0
+  },
+  "noise": {
+   "Lt": 0.0,
+   "Lu": 0.0
+  },
+  "mumble": {
+   "Lt": 0.225,
+   "Lu": 0.075
+  }
+ },
+ "life7a_day": 51,
+ "life7a_voice": {
+  "moments": 420,
+  "said": 150,
+  "Lt": {
+   "tomorrow": 2,
+   "morning": 2,
+   "play": 4,
+   "hot": 1,
+   "off": 1,
+   "on": 1
+  },
+  "Lu": {
+   "play": 4,
+   "bye": 2
+  },
+  "agree": 4,
+  "bothNone": 137
+ }
+}

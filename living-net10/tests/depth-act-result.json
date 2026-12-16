@@ -1,0 +1,10 @@
+{
+ "depthFromOneEyeCorr": 0.997,
+ "depthRelErr": 0.052,
+ "actRightRooms": "3/3",
+ "nights": {
+  "kept": 9,
+  "rolledBack": 1
+ },
+ "seconds": 114
+}

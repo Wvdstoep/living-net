@@ -1,0 +1,25 @@
+{
+ "life10": {
+  "name": "life 10: life 9B's world with the lived day as the instrument (nightly ledger, probe mornings, the battery in a child under a budget), the body-forecast gate on held data, a memory per place, an intention that survives a carry, the family that leaves room, the world that executes its decisions, the hand trained on what it did, and an eye that looks down (sound only)",
+  "world": "baby9",
+  "code": "/app/workspace/living-net10",
+  "out": "/app/local/runs/life10",
+  "box": "diaries/life10",
+  "by": "lab",
+  "big": true,
+  "sound_only": true,
+  "photos": "pano",
+  "blind_days": 3,
+  "alone": 40,
+  "alone_grow": 10,
+  "alone_day": 7,
+  "lr": 0.0006,
+  "night_steps": 96,
+  "threads": 3,
+  "t7_trials": 6,
+  "prepared": "2026-12-15",
+  "started": null,
+  "init_self": null,
+  "note": "plan lab/LIFE10-NOTES.md (steps A, A2, B, C, D3, D1, D2, E, D5, D4, A3/B2/H, D6 built 15 Dec; F2, G, D7 follow). Same world, settings and protocol as 9B (test days every 4 days, the battery now in a child process under a time budget, t7_trials 6 as the controller's default; the lived day is the instrument: day['ledger'] every night, probe mornings from the first family day + 7). The primary measure (the audit's): the share of verified opportunities that end in a pickup, direct / plan / explore apart (ledger 'opportunities', 'pickups'). init_self null = born fresh; for a self grown from 9B put /app/local/runs/life10/start/self.pt here (net5.load_self pads the new pages: memb columns zero, core input 781)."
+ }
+}

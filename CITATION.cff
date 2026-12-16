@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, data or notebook, please cite it."
+title: "living-net: one network that lives, ten lives of a sound-only agent raised by a simulated family"
+version: "2026-12-16"
+date-released: "2026-12-16"
+authors:
+  - name: "the living-net project owner (see the repository)"
+repository-code: "https://github.com/<owner>/living-net"
+license: MIT

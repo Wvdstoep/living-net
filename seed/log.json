@@ -1,0 +1,153 @@
+{
+ "eyeSources": {
+  "coco": 4000,
+  "ego": 39088,
+  "epic": 9160,
+  "nyu": 1159
+ },
+ "earSources": {
+  "esc": 1600,
+  "ego": 7693,
+  "voices": 60,
+  "words": 4305
+ },
+ "eyeYardstick": "NYU room type of held-back photos, nearest neighbour",
+ "roomsRawPixels": 0.311,
+ "roomsUntrainedEye": 0.268,
+ "escUntrainedEar": 0.17,
+ "escChance": 0.02,
+ "curve": [
+  {
+   "step": 300,
+   "min": 1.1,
+   "eyeSize": 32,
+   "eyeLoss": 33.38,
+   "earLoss": 29.48,
+   "rooms": 0.326,
+   "esc": 0.32
+  },
+  {
+   "step": 600,
+   "min": 2.3,
+   "eyeSize": 48,
+   "eyeLoss": 33.24,
+   "earLoss": 28.27,
+   "rooms": 0.353,
+   "esc": 0.355
+  },
+  {
+   "step": 900,
+   "min": 3.9,
+   "eyeSize": 64,
+   "eyeLoss": 32.09,
+   "earLoss": 26.79,
+   "rooms": 0.342,
+   "esc": 0.345
+  },
+  {
+   "step": 1200,
+   "min": 6.2,
+   "eyeSize": 64,
+   "eyeLoss": 31.68,
+   "earLoss": 26.15,
+   "rooms": 0.353,
+   "esc": 0.333
+  },
+  {
+   "step": 1500,
+   "min": 10.5,
+   "eyeSize": 96,
+   "eyeLoss": 31.17,
+   "earLoss": 25.88,
+   "rooms": 0.326,
+   "esc": 0.352
+  },
+  {
+   "step": 1800,
+   "min": 18.5,
+   "eyeSize": 128,
+   "eyeLoss": 30.91,
+   "earLoss": 25.74,
+   "rooms": 0.258,
+   "esc": 0.387
+  },
+  {
+   "step": 2100,
+   "min": 28.5,
+   "eyeSize": 128,
+   "eyeLoss": 30.53,
+   "earLoss": 25.93,
+   "rooms": 0.3,
+   "esc": 0.368
+  },
+  {
+   "step": 2400,
+   "min": 36.5,
+   "eyeSize": 128,
+   "eyeLoss": 31.71,
+   "earLoss": 25.77,
+   "rooms": 0.316,
+   "esc": 0.38
+  },
+  {
+   "step": 2700,
+   "min": 44.8,
+   "eyeSize": 128,
+   "eyeLoss": 30.73,
+   "earLoss": 25.22,
+   "rooms": 0.295,
+   "esc": 0.373
+  },
+  {
+   "step": 3000,
+   "min": 53.0,
+   "eyeSize": 128,
+   "eyeLoss": 29.93,
+   "earLoss": 25.38,
+   "rooms": 0.316,
+   "esc": 0.385
+  },
+  {
+   "step": 3300,
+   "min": 61.5,
+   "eyeSize": 128,
+   "eyeLoss": 30.63,
+   "earLoss": 25.43,
+   "rooms": 0.353,
+   "esc": 0.405
+  },
+  {
+   "step": 3600,
+   "min": 69.8,
+   "eyeSize": 128,
+   "eyeLoss": 30.16,
+   "earLoss": 25.62,
+   "rooms": 0.311,
+   "esc": 0.385
+  },
+  {
+   "step": 3900,
+   "min": 79.0,
+   "eyeSize": 128,
+   "eyeLoss": 29.97,
+   "earLoss": 24.4,
+   "rooms": 0.316,
+   "esc": 0.385
+  },
+  {
+   "step": 4200,
+   "min": 87.7,
+   "eyeSize": 128,
+   "eyeLoss": 29.21,
+   "earLoss": 23.89,
+   "rooms": 0.353,
+   "esc": 0.375
+  }
+ ],
+ "final": {
+  "rooms": 0.3263157904148102,
+  "esc": 0.38999998569488525,
+  "eyeSize": 128,
+  "steps": 4286
+ }
+}

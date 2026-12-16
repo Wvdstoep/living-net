@@ -1,0 +1,2505 @@
+{
+ "profile": "gemini",
+ "real": true,
+ "world": "baby9",
+ "days": [
+  {
+   "day": 1,
+   "mem": {
+    "day": 1743,
+    "night": 2797,
+    "save": 2801,
+    "peak": 3053
+   },
+   "moments": 773,
+   "night": {
+    "kept": true,
+    "before": 14.612,
+    "after": 10.002,
+    "press": {
+     "before": 0.11,
+     "after": 0.0,
+     "n": 18,
+     "who": "own",
+     "false": [
+      0.5,
+      0.0,
+      362
+     ],
+     "beh": {
+      "hit": [
+       0.35,
+       0.0
+      ],
+      "nHit": 17,
+      "rest": [
+       0.0,
+       0.0
+      ],
+      "nRest": 8
+     }
+    },
+    "parts": {
+     "act": [
+      3.5651,
+      5.9403
+     ],
+     "cons": [
+      8.2502,
+      9.3942
+     ],
+     "dfeel": [
+      0.0931,
+      0.0882
+     ],
+     "feel": [
+      0.576,
+      0.012
+     ],
+     "hand": [
+      7.1347,
+      0.0793
+     ],
+     "look": [
+      10.0269,
+      1.4975
+     ],
+     "talk": [
+      11.9341,
+      9.1401
+     ],
+     "turn": [
+      10.9376,
+      6.9625
+     ],
+     "who": [
+      13.3345,
+      4.1888
+     ],
+     "words": [
+      47.5496,
+      43.7567
+     ]
+    },
+    "feel": {
+     "mae": 0.0334,
+     "persist": 0.004,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.0109,
+     "dper1": 0.006,
+     "dmae4": 0.0245,
+     "dper4": 0.0205,
+     "dn": 39,
+     "dmoved": [
+      5,
+      5
+     ]
+    },
+    "feelPlan": false,
+    "lr": 0.0006,
+    "lang": {
+     "n": 407,
+     "nHeld": 75,
+     "nTrain": 332,
+     "loss": 3.4648,
+     "top1": {
+      "read": 0.227,
+      "shuf": 0.227,
+      "freq": 0.227,
+      "last": 0.227,
+      "scene": 0.227
+     },
+     "lp": {
+      "read": -3.443,
+      "shuf": -3.572,
+      "freq": -3.454,
+      "last": -3.361,
+      "scene": -3.454
+     },
+     "beats": [
+      "freq",
+      "scene",
+      "shuf"
+     ]
+    },
+    "bank": 151,
+    "bankNew": 151
+   },
+   "min": 11.7,
+   "talk": {
+    "said": 25,
+    "understood": 0,
+    "answered": 0,
+    "free": 365,
+    "words": {},
+    "own": {
+     "down": 6,
+     "bye": 5,
+     "have": 2,
+     "bed": 9
+    },
+    "feel": {
+     "sumD": 2.7215000000000003,
+     "sumS": 1.1452000000000002,
+     "sumA": 32.1236,
+     "maxD": 0.0904,
+     "maxA": 0.2924,
+     "n": 773,
+     "saidHighD": 0,
+     "highD": 0,
+     "bumps": 0,
+     "sumH": 1.8791999999999995,
+     "sumT": 0.0,
+     "maxT": 0.0,
+     "minE": 0.552,
+     "sumY": 0.0,
+     "minR": 0.926,
+     "cries": 0
+    },
+    "chains": {
+     "n": 773,
+     "free": 365,
+     "spoke": 25,
+     "answered": 7,
+     "pressed": 227,
+     "lit5": 0,
+     "plannerSay": 0
+    },
+    "play": {
+     "block3": {
+      "self": 0,
+      "carrier": 1
+     },
+     "block1": {
+      "self": 0,
+      "carrier": 2
+     },
+     "ball": {
+      "self": 0,
+      "carrier": 7
+     },
+     "cup": {
+      "self": 0,
+      "carrier": 1
+     },
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "why": {
+     "echo": 9,
+     "urge": 13,
+     "explore": 3
+    },
+    "voice": {
+     "n": 25,
+     "sum": [
+      12.578,
+      12.851999999999999,
+      12.174000000000001,
+      11.192
+     ],
+     "nNeed": 0,
+     "sumNeed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "sceneWord": {
+     "n": 269,
+     "hit": 0.104,
+     "shuffled": 0.123,
+     "const": 0.286,
+     "routine": 0.309
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 9,
+    "praised": 0,
+    "noPrompt": 1,
+    "best": {
+     "big": 0.0,
+     "door": 0.0,
+     "play": 0.0
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "approach": {
+    "tries": 4,
+    "stage": 1,
+    "facing": 0.0,
+    "reached": 0.0,
+    "contact": 0.0,
+    "lit": 0.0,
+    "wasted": 25,
+    "bumps": 0,
+    "firstRight": null,
+    "turned": 0,
+    "left": 0.0,
+    "right": 0.0
+   },
+   "needs": {
+    "bored": {
+     "n": 10,
+     "self": 3,
+     "helped": 0,
+     "expired": 7,
+     "calls": 18,
+     "refused": 0,
+     "age": 643
+    },
+    "dark": {
+     "n": 20,
+     "self": 11,
+     "helped": 9,
+     "expired": 0,
+     "calls": 2,
+     "refused": 0,
+     "age": 112
+    }
+   },
+   "change": {
+    "moments": 773,
+    "by": {
+     "self": {
+      "nudge": 2
+     },
+     "carrier": {
+      "topple": 2
+     },
+     "person": {
+      "lift": 5,
+      "drop": 3,
+      "stack": 2,
+      "nudge": 1,
+      "fall": 1
+     }
+    },
+    "things": {
+     "block2": {
+      "topple": 2,
+      "lift": 1,
+      "stack": 1
+     },
+     "cup": {
+      "lift": 3,
+      "drop": 3
+     },
+     "block3": {
+      "lift": 1,
+      "stack": 1,
+      "nudge": 2,
+      "fall": 1
+     },
+     "block1": {
+      "nudge": 1
+     }
+    },
+    "total": 16,
+    "self": 2,
+    "state": {
+     "open": {
+      "box": false,
+      "cupboard": false,
+      "jar": false
+     },
+     "fill": {
+      "cup": 0.0,
+      "bucket": 0.0
+     },
+     "playing": 0,
+     "on": {
+      "jar": "table",
+      "book": "sofa"
+     },
+     "in": {
+      "keys": "jar",
+      "spoon": "cupboard",
+      "duck": "box"
+     }
+    }
+   },
+   "speech": {
+    "moments": 773,
+    "speech": 321,
+    "silence": 297,
+    "background": 155,
+    "utter": 125,
+    "by": {
+     "mummy": 123,
+     "daddy": 0,
+     "other": 2
+    },
+    "far": 0,
+    "answers": 72,
+    "answerWait": 6.96,
+    "overlap": 0,
+    "words": 247,
+    "maxWords": 4,
+    "kinds": {
+     "morning": 1,
+     "bed": 4,
+     "words": 75,
+     "thing": 13,
+     "tv": 4,
+     "down": 4,
+     "change": 5,
+     "fridge": 3,
+     "tap": 3,
+     "praise": 2,
+     "kettle": 1,
+     "walk": 1,
+     "sofa": 1,
+     "need": 2,
+     "lamp": 4,
+     "dog": 2
+    },
+    "visitors": 6,
+    "named": 10,
+    "dropped": 64,
+    "cancelled": {
+     "stale": 8
+    },
+    "shares": {
+     "speech": 0.415,
+     "silence": 0.384,
+     "background": 0.201
+    }
+   },
+   "wants": {
+    "freeMoments": 365,
+    "ownMoments": 84,
+    "activeMoments": 5,
+    "ownShare": 0.23,
+    "activeShare": 0.06,
+    "stretches": 5,
+    "meanLen": 15.2,
+    "things": {
+     "tv": 16,
+     "ball": 9,
+     "cupboard": 8,
+     "kettle": 4
+    },
+    "returnsToday": 0,
+    "returnsDays": 0,
+    "returned": [],
+    "changes": 0,
+    "rise": {
+     "hunger": 0,
+     "tired": 0,
+     "lonely": 0,
+     "bored": 4,
+     "none": 1
+    },
+    "ignored": {
+     "bored": 17
+    },
+    "conflicts": [
+     {
+      "kind": "toy-vs-parent",
+      "m": 24,
+      "on": {
+       "bored": 0.595
+      },
+      "won": null,
+      "age": 5,
+      "d0": 0.0,
+      "dToy0": 4.6690470119715,
+      "walk": 0.0,
+      "exposure": 0,
+      "driver": "self",
+      "things": [
+       "bed",
+       "block1",
+       "block2",
+       "block3",
+       "box",
+       "dog",
+       "teddy"
+      ],
+      "seen0": null,
+      "attend": {},
+      "acts": [],
+      "xy0": [
+       1.2,
+       6.6
+      ]
+     },
+     {
+      "kind": "toy-vs-parent",
+      "m": 145,
+      "on": {
+       "bored": 0.775
+      },
+      "won": null,
+      "age": 17,
+      "d0": 0.0,
+      "dToy0": 5.352923345470077,
+      "walk": 0.0,
+      "exposure": 0,
+      "driver": "self",
+      "things": [
+       "ball",
+       "book",
+       "cup",
+       "cupboard",
+       "phone",
+       "sofa",
+       "tv"
+      ],
+      "seen0": "phone",
+      "attend": {
+       "phone": 3
+      },
+      "acts": [
+       [
+        160,
+        "cup",
+        "lift",
+        "person"
+       ],
+       [
+        162,
+        "cup",
+        "drop",
+        "person"
+       ]
+      ],
+      "xy0": [
+       7.04,
+       0.75
+      ]
+     }
+    ],
+    "drivesOn": {}
+   },
+   "progress9": {
+    "things": {
+     "room:1": {
+      "n": 182,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "room:2": {
+      "n": 135,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 1,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "room:0": {
+      "n": 125,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "tv": {
+      "n": 61,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "room:3": {
+      "n": 45,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "tap": {
+      "n": 42,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "phone": {
+      "n": 37,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "fridge": {
+      "n": 27,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "kettle": {
+      "n": 24,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "bed": {
+      "n": 21,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 1,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "book": {
+      "n": 17,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     },
+     "cupboard": {
+      "n": 13,
+      "err0": 0.0,
+      "err": 0.0,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 0
+     }
+    },
+    "learning": [],
+    "mastered": [
+     "room:1",
+     "room:2",
+     "room:0",
+     "tv",
+     "room:3",
+     "tap",
+     "phone",
+     "fridge",
+     "kettle",
+     "bed",
+     "book",
+     "cupboard",
+     "ball",
+     "dog",
+     "teddy"
+    ],
+    "firsts": {},
+    "moments": 773,
+    "learningW": [],
+    "wordFeel": false
+   },
+   "family9": {
+    "runs": {
+     "carry": 5,
+     "tidy": 1,
+     "stack": 2
+    },
+    "done": {
+     "tidy": 1
+    },
+    "cut": 7,
+    "fails": 0,
+    "tries": 0,
+    "give": {
+     "offered": 0,
+     "took": 0,
+     "refused": 0,
+     "asked": 0,
+     "gave": 0,
+     "kept": 0,
+     "dropped": 0
+    },
+    "far": {
+     "n": 0,
+     "reached": 0,
+     "babbled": 0,
+     "approached": 0
+    },
+    "joint": 4,
+    "moments": 773,
+    "personChanges": 12,
+    "busy": 83,
+    "firsts": {
+     "lift": {
+      "person": [
+       1,
+       85
+      ]
+     },
+     "drop": {
+      "person": [
+       1,
+       93
+      ]
+     },
+     "stack": {
+      "person": [
+       1,
+       486
+      ]
+     },
+     "nudge": {
+      "person": [
+       1,
+       493
+      ],
+      "self": [
+       1,
+       557
+      ]
+     },
+     "fall": {
+      "person": [
+       1,
+       493
+      ]
+     }
+    }
+   },
+   "energy": {
+    "cries": 0,
+    "answered": 0,
+    "fed": 1,
+    "lostCries": 0,
+    "selfFed": 0,
+    "rhythm": 1,
+    "skipped": 0,
+    "trials": 0,
+    "trialSelf": 0,
+    "trialCried": 0,
+    "trialWaited": 0,
+    "refusedNear": 0,
+    "late": 0,
+    "atReturn": 0,
+    "rescue": 0,
+    "opps": {},
+    "E": 0.9,
+    "R": 1.0,
+    "emptyAt": null,
+    "blind": true
+   },
+   "alone": {
+    "moments": 40,
+    "moved": 0,
+    "presses": 0,
+    "pushes": 0,
+    "bumps": 0,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 40,
+    "newSeen": 0,
+    "len": 40,
+    "aloneDay": false,
+    "lostCalls": 2
+   },
+   "family": {
+    "sentences": 5557,
+    "subtitled": 182,
+    "words": 221,
+    "subP": 0.8,
+    "calls": {
+     "calls": 5,
+     "answered": 0
+    }
+   },
+   "ladder": {
+    "stage": 1,
+    "level2": 0,
+    "tries": {
+     "1": [
+      22,
+      17
+     ]
+    },
+    "hist": {
+     "1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 2,
+   "mem": {
+    "day": 2802,
+    "night": 2853,
+    "save": 2859,
+    "peak": 3202
+   },
+   "moments": 770,
+   "night": {
+    "kept": true,
+    "before": 9.793,
+    "after": 9.238,
+    "press": {
+     "before": 0.0,
+     "after": 0.0,
+     "n": 18,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      922
+     ],
+     "beh": {
+      "hit": [
+       0.0,
+       0.0
+      ],
+      "nHit": 36,
+      "rest": [
+       0.0,
+       0.0
+      ],
+      "nRest": 16
+     }
+    },
+    "parts": {
+     "act": [
+      2.8748,
+      3.0182
+     ],
+     "cons": [
+      7.2214,
+      9.8557
+     ],
+     "dfeel": [
+      0.0844,
+      0.0914
+     ],
+     "feel": [
+      0.1051,
+      0.1143
+     ],
+     "hand": [
+      0.2463,
+      0.2268
+     ],
+     "look": [
+      1.1601,
+      1.4374
+     ],
+     "talk": [
+      6.9388,
+      6.91
+     ],
+     "turn": [
+      9.1124,
+      7.514
+     ],
+     "who": [
+      20.5118,
+      9.1263
+     ],
+     "words": [
+      46.6349,
+      40.7125
+     ]
+    },
+    "feel": {
+     "mae": 0.1498,
+     "persist": 0.0263,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.017,
+     "dper1": 0.0128,
+     "dmae4": 0.0366,
+     "dper4": 0.0326,
+     "dn": 39,
+     "dmoved": [
+      8,
+      8
+     ]
+    },
+    "feelPlan": false,
+    "lr": 0.0006,
+    "lang": {
+     "n": 823,
+     "nHeld": 160,
+     "nTrain": 663,
+     "loss": 3.0832,
+     "top1": {
+      "read": 0.194,
+      "shuf": 0.188,
+      "freq": 0.2,
+      "last": 0.194,
+      "scene": 0.2
+     },
+     "lp": {
+      "read": -3.426,
+      "shuf": -3.63,
+      "freq": -3.53,
+      "last": -3.496,
+      "scene": -3.53
+     },
+     "beats": [
+      "freq",
+      "last",
+      "scene",
+      "shuf"
+     ]
+    },
+    "bank": 305,
+    "bankNew": 154
+   },
+   "min": 24.7,
+   "talk": {
+    "said": 193,
+    "understood": 3,
+    "answered": 3,
+    "free": 279,
+    "words": {
+     "one": 3
+    },
+    "own": {
+     "one": 34,
+     "right": 13,
+     "go": 3,
+     "two": 1,
+     "no": 3,
+     "living": 3
+    },
+    "feel": {
+     "sumD": 363.15630000000033,
+     "sumS": 2.5383,
+     "sumA": 74.71420000000009,
+     "maxD": 1.0,
+     "maxA": 0.4831,
+     "n": 770,
+     "saidHighD": 101,
+     "highD": 364,
+     "bumps": 0,
+     "sumH": 42.07960000000003,
+     "sumT": 8.567799999999997,
+     "maxT": 0.1874,
+     "minE": 0.408,
+     "sumY": 65.70959999999995,
+     "minR": 0.301,
+     "cries": 0
+    },
+    "chains": {
+     "n": 770,
+     "free": 279,
+     "spoke": 193,
+     "answered": 38,
+     "pressed": 74,
+     "lit5": 0,
+     "plannerSay": 0
+    },
+    "why": {
+     "urge": 181,
+     "echo": 12
+    },
+    "voice": {
+     "n": 193,
+     "sum": [
+      86.97599999999996,
+      91.76599999999993,
+      93.60999999999997,
+      85.98000000000003
+     ],
+     "nNeed": 113,
+     "sumNeed": [
+      51.565000000000005,
+      53.28,
+      55.74499999999998,
+      51.06400000000001
+     ]
+    },
+    "play": {
+     "teddy": {
+      "self": 0,
+      "carrier": 1
+     },
+     "block2": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "sceneWord": {
+     "n": 276,
+     "hit": 0.268,
+     "shuffled": 0.261,
+     "const": 0.272,
+     "routine": 0.283
+    }
+   },
+   "echo": {
+    "games": 4,
+    "tries": 12,
+    "praised": 6,
+    "best": {
+     "big": 0.0,
+     "door": 0.0,
+     "play": 0.0,
+     "on": 0.105
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "approach": {
+    "tries": 4,
+    "stage": 1,
+    "facing": 0.25,
+    "reached": 0.0,
+    "contact": 0.0,
+    "lit": 0.0,
+    "wasted": 19,
+    "bumps": 0,
+    "firstRight": 0.25,
+    "turned": 4,
+    "left": 0.0,
+    "right": 0.0
+   },
+   "needs": {
+    "dark": {
+     "n": 26,
+     "self": 16,
+     "helped": 10,
+     "expired": 0,
+     "calls": 24,
+     "refused": 0,
+     "age": 120
+    },
+    "hunger": {
+     "n": 2,
+     "self": 0,
+     "helped": 2,
+     "expired": 0,
+     "calls": 4,
+     "refused": 0,
+     "age": 9
+    }
+   },
+   "change": {
+    "moments": 770,
+    "by": {
+     "self": {
+      "lift": 4,
+      "drop": 4,
+      "nudge": 1
+     },
+     "person": {
+      "lift": 4,
+      "drop": 2,
+      "stack": 2,
+      "nudge": 1,
+      "topple": 2,
+      "try": 1,
+      "open": 1
+     }
+    },
+    "things": {
+     "jar": {
+      "lift": 2,
+      "drop": 2,
+      "try": 1,
+      "open": 1
+     },
+     "cup": {
+      "lift": 4,
+      "drop": 4
+     },
+     "book": {
+      "nudge": 1
+     },
+     "block2": {
+      "lift": 1,
+      "stack": 1,
+      "topple": 1
+     },
+     "block3": {
+      "lift": 1,
+      "stack": 1,
+      "topple": 1
+     },
+     "block1": {
+      "nudge": 1
+     }
+    },
+    "total": 22,
+    "self": 9,
+    "state": {
+     "open": {
+      "box": false,
+      "cupboard": false,
+      "jar": true
+     },
+     "fill": {
+      "cup": 0.0,
+      "bucket": 0.0
+     },
+     "playing": 0,
+     "on": {
+      "book": "sofa"
+     },
+     "in": {
+      "keys": "jar",
+      "spoon": "cupboard",
+      "duck": "box"
+     }
+    }
+   },
+   "speech": {
+    "moments": 770,
+    "speech": 345,
+    "silence": 319,
+    "background": 106,
+    "utter": 126,
+    "by": {
+     "mummy": 2,
+     "daddy": 124,
+     "other": 0
+    },
+    "far": 0,
+    "answers": 85,
+    "answerWait": 7.59,
+    "overlap": 0,
+    "words": 241,
+    "maxWords": 4,
+    "kinds": {
+     "words": 89,
+     "need": 2,
+     "lamp": 4,
+     "phone": 3,
+     "sofa": 3,
+     "tv": 3,
+     "fridge": 1,
+     "down": 1,
+     "thing": 10,
+     "tap": 2,
+     "change": 4,
+     "kettle": 2,
+     "where": 1,
+     "no": 1
+    },
+    "visitors": 3,
+    "named": 10,
+    "dropped": 99,
+    "cancelled": {
+     "gone": 6,
+     "stale": 12
+    },
+    "shares": {
+     "speech": 0.448,
+     "silence": 0.414,
+     "background": 0.138
+    }
+   },
+   "wants": {
+    "freeMoments": 279,
+    "ownMoments": 276,
+    "activeMoments": 29,
+    "ownShare": 0.989,
+    "activeShare": 0.105,
+    "stretches": 11,
+    "meanLen": 20.5,
+    "things": {
+     "kettle": 22,
+     "tap": 19,
+     "book": 19,
+     "tv": 15,
+     "dog": 10,
+     "table": 9
+    },
+    "returnsToday": 1,
+    "returnsDays": 0,
+    "returned": [
+     "book"
+    ],
+    "changes": 9,
+    "rise": {
+     "hunger": 1,
+     "tired": 1,
+     "lonely": 0,
+     "bored": 5,
+     "none": 4
+    },
+    "ignored": {},
+    "conflicts": [
+     {
+      "kind": "toy-vs-parent",
+      "m": 844,
+      "on": {},
+      "won": null,
+      "age": 40,
+      "d0": 4.90548582031091,
+      "dToy0": 3.2050984293961733,
+      "walk": 0.0,
+      "exposure": 0,
+      "driver": "self",
+      "things": [
+       "fridge",
+       "jar",
+       "kettle",
+       "keys",
+       "table"
+      ],
+      "seen0": null,
+      "attend": {},
+      "acts": [],
+      "xy0": [
+       3.08,
+       3.31
+      ]
+     },
+     {
+      "kind": "toy-vs-parent",
+      "m": 890,
+      "on": {},
+      "won": "parent",
+      "age": 1,
+      "d0": 2.4769076471678986,
+      "dToy0": 2.8963161994325226,
+      "walk": 0.0,
+      "exposure": 0,
+      "driver": "self",
+      "things": [
+       "fridge",
+       "jar",
+       "kettle",
+       "keys",
+       "table"
+      ],
+      "seen0": null,
+      "attend": {},
+      "acts": [],
+      "xy0": [
+       3.08,
+       3.31
+      ]
+     }
+    ],
+    "drivesOn": {}
+   },
+   "progress9": {
+    "things": {
+     "room:0": {
+      "n": 222,
+      "err0": 0.077,
+      "err": 0.0918,
+      "best": 0.32054136189902394,
+      "own": 0,
+      "learn": 11.802,
+      "bestW": 0.1595514400107285,
+      "nW": 24
+     },
+     "room:1": {
+      "n": 133,
+      "err0": 0.126,
+      "err": 0.1001,
+      "best": 0.3200225681391532,
+      "own": 0,
+      "learn": 5.682,
+      "bestW": 0.19100080107851794,
+      "nW": 24
+     },
+     "room:2": {
+      "n": 93,
+      "err0": 0.11,
+      "err": 0.0927,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.08219885411072309,
+      "nW": 24
+     },
+     "kettle": {
+      "n": 46,
+      "err0": 0.09,
+      "err": 0.0902,
+      "best": 0.0,
+      "own": 1,
+      "learn": 0.0,
+      "bestW": 0.06209417547205798,
+      "nW": 14
+     },
+     "tap": {
+      "n": 44,
+      "err0": 0.068,
+      "err": 0.0687,
+      "best": 0.0,
+      "own": 6,
+      "learn": 0.0,
+      "bestW": 0.0643354586338145,
+      "nW": 14
+     },
+     "room:3": {
+      "n": 44,
+      "err0": 0.122,
+      "err": 0.1128,
+      "best": 0.1342415568595981,
+      "own": 0,
+      "learn": 0.567,
+      "bestW": 0.19100080107851794,
+      "nW": 9
+     },
+     "tv": {
+      "n": 33,
+      "err0": 0.127,
+      "err": 0.0931,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.19100080107851794,
+      "nW": 10
+     },
+     "sofa": {
+      "n": 32,
+      "err0": 0.103,
+      "err": 0.1371,
+      "best": 0.06534165284282362,
+      "own": 0,
+      "learn": 0.176,
+      "bestW": 0.07957867825125847,
+      "nW": 6
+     },
+     "phone": {
+      "n": 27,
+      "err0": 0.159,
+      "err": 0.1196,
+      "best": 0.24080741906964473,
+      "own": 0,
+      "learn": 0.998,
+      "bestW": 0.19100080107851794,
+      "nW": 7
+     },
+     "book": {
+      "n": 23,
+      "err0": 0.089,
+      "err": 0.1465,
+      "best": 0.0,
+      "own": 1,
+      "learn": 0.0,
+      "bestW": 0.0,
+      "nW": 4
+     },
+     "dog": {
+      "n": 17,
+      "err0": 0.123,
+      "err": 0.0726,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.07001200859064942,
+      "nW": 1
+     },
+     "fridge": {
+      "n": 17,
+      "err0": 0.067,
+      "err": 0.0916,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.05021914332575581,
+      "nW": 2
+     }
+    },
+    "learning": [
+     "room:0",
+     "room:1",
+     "room:3",
+     "phone"
+    ],
+    "mastered": [
+     "room:0",
+     "room:1",
+     "room:2",
+     "kettle",
+     "tap",
+     "room:3",
+     "tv",
+     "phone",
+     "dog",
+     "fridge",
+     "table",
+     "bed"
+    ],
+    "firsts": {
+     "room:0": 2,
+     "room:1": 2,
+     "phone": 2,
+     "room:3": 2
+    },
+    "moments": 770,
+    "learningW": [
+     "room:0",
+     "room:1",
+     "room:3",
+     "tv",
+     "phone"
+    ],
+    "wordFeel": false
+   },
+   "family9": {
+    "runs": {
+     "stack": 3,
+     "carry": 1,
+     "tidy": 1,
+     "search": 1,
+     "jar": 1
+    },
+    "done": {
+     "tidy": 1
+    },
+    "cut": 6,
+    "fails": 0,
+    "tries": 1,
+    "give": {
+     "offered": 0,
+     "took": 0,
+     "refused": 0,
+     "asked": 0,
+     "gave": 0,
+     "kept": 0,
+     "dropped": 0
+    },
+    "far": {
+     "n": 0,
+     "reached": 0,
+     "babbled": 0,
+     "approached": 0
+    },
+    "joint": 5,
+    "moments": 770,
+    "personChanges": 13,
+    "busy": 70,
+    "firsts": {
+     "lift": {
+      "person": [
+       1,
+       85
+      ],
+      "self": [
+       2,
+       1008
+      ]
+     },
+     "drop": {
+      "person": [
+       1,
+       93
+      ],
+      "self": [
+       2,
+       1009
+      ]
+     },
+     "stack": {
+      "person": [
+       1,
+       486
+      ]
+     },
+     "nudge": {
+      "person": [
+       1,
+       493
+      ],
+      "self": [
+       1,
+       557
+      ]
+     },
+     "fall": {
+      "person": [
+       1,
+       493
+      ]
+     },
+     "topple": {
+      "person": [
+       2,
+       1252
+      ]
+     },
+     "try": {
+      "person": [
+       2,
+       1295
+      ]
+     },
+     "open": {
+      "person": [
+       2,
+       1298
+      ]
+     }
+    }
+   },
+   "energy": {
+    "cries": 4,
+    "answered": 2,
+    "fed": 2,
+    "lostCries": 0,
+    "selfFed": 0,
+    "rhythm": 0,
+    "skipped": 0,
+    "trials": 0,
+    "trialSelf": 0,
+    "trialCried": 0,
+    "trialWaited": 0,
+    "refusedNear": 0,
+    "late": 0,
+    "atReturn": 0,
+    "rescue": 0,
+    "opps": {},
+    "E": 0.9,
+    "R": 1.0,
+    "emptyAt": null,
+    "blind": true
+   },
+   "alone": {
+    "moments": 50,
+    "moved": 0,
+    "presses": 7,
+    "pushes": 0,
+    "bumps": 0,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 50,
+    "newSeen": 0,
+    "len": 50,
+    "aloneDay": false,
+    "lostCalls": 17
+   },
+   "family": {
+    "sentences": 16257,
+    "subtitled": 178,
+    "words": 217,
+    "subP": 0.785,
+    "calls": {
+     "calls": 44,
+     "answered": 13
+    }
+   },
+   "ladder": {
+    "stage": 1,
+    "level2": 0,
+    "tries": {
+     "1": [
+      22,
+      16
+     ]
+    },
+    "hist": {
+     "1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "day": 3,
+   "mem": {
+    "day": 2867,
+    "night": 3078,
+    "save": 3087,
+    "peak": 3283
+   },
+   "moments": 803,
+   "night": {
+    "kept": true,
+    "before": 8.398,
+    "after": 8.566,
+    "press": {
+     "before": 0.0,
+     "after": 0.0,
+     "n": 23,
+     "who": "own",
+     "false": [
+      0.0,
+      0.0,
+      1297
+     ],
+     "beh": {
+      "hit": [
+       0.0,
+       0.0
+      ],
+      "nHit": 51,
+      "rest": [
+       0.0,
+       0.0
+      ],
+      "nRest": 19
+     }
+    },
+    "parts": {
+     "act": [
+      2.6566,
+      2.8575
+     ],
+     "cons": [
+      8.868,
+      11.0152
+     ],
+     "dfeel": [
+      0.0961,
+      0.1049
+     ],
+     "feel": [
+      0.0985,
+      0.1116
+     ],
+     "hand": [
+      0.1639,
+      0.213
+     ],
+     "look": [
+      1.3407,
+      1.6229
+     ],
+     "talk": [
+      6.6878,
+      6.3409
+     ],
+     "turn": [
+      7.0335,
+      6.1727
+     ],
+     "who": [
+      7.8408,
+      7.8915
+     ],
+     "words": [
+      37.7186,
+      34.3023
+     ]
+    },
+    "feel": {
+     "mae": 0.1198,
+     "persist": 0.0168,
+     "n": 40,
+     "detached": true,
+     "dmae1": 0.019,
+     "dper1": 0.0136,
+     "dmae4": 0.0485,
+     "dper4": 0.045,
+     "dn": 40,
+     "dmoved": [
+      7,
+      7
+     ]
+    },
+    "feelPlan": false,
+    "lr": 0.0006,
+    "lang": {
+     "n": 1229,
+     "nHeld": 232,
+     "nTrain": 997,
+     "loss": 2.8905,
+     "top1": {
+      "read": 0.315,
+      "shuf": 0.203,
+      "freq": 0.276,
+      "last": 0.276,
+      "scene": 0.276
+     },
+     "lp": {
+      "read": -3.064,
+      "shuf": -3.586,
+      "freq": -3.318,
+      "last": -3.359,
+      "scene": -3.318
+     },
+     "beats": [
+      "freq",
+      "last",
+      "scene",
+      "shuf"
+     ]
+    },
+    "bank": 464,
+    "bankNew": 159
+   },
+   "min": 38.5,
+   "talk": {
+    "said": 274,
+    "understood": 1,
+    "answered": 2,
+    "free": 361,
+    "words": {
+     "bye": 1
+    },
+    "own": {
+     "fall": 2,
+     "gone": 1,
+     "one": 6,
+     "go": 4,
+     "bye": 2,
+     "right": 3,
+     "left": 1,
+     "two": 4,
+     "on": 3,
+     "no": 6,
+     "have": 1
+    },
+    "feel": {
+     "sumD": 415.2078000000003,
+     "sumS": 1.7738,
+     "sumA": 82.32040000000002,
+     "maxD": 1.0,
+     "maxA": 0.3906,
+     "n": 803,
+     "saidHighD": 144,
+     "highD": 425,
+     "bumps": 0,
+     "sumH": 30.13959999999999,
+     "sumT": 5.660199999999999,
+     "maxT": 0.1586,
+     "minE": 0.411,
+     "sumY": 0.0,
+     "minR": 0.611,
+     "cries": 0
+    },
+    "chains": {
+     "n": 803,
+     "free": 361,
+     "spoke": 274,
+     "answered": 59,
+     "pressed": 104,
+     "lit5": 0,
+     "plannerSay": 65
+    },
+    "why": {
+     "think": 65,
+     "urge": 197,
+     "echo": 12
+    },
+    "voice": {
+     "n": 274,
+     "sum": [
+      129.04799999999997,
+      119.86500000000001,
+      129.62699999999992,
+      122.76100000000007
+     ],
+     "nNeed": 185,
+     "sumNeed": [
+      87.01700000000004,
+      82.07699999999996,
+      88.91700000000002,
+      83.43300000000004
+     ]
+    },
+    "play": {
+     "music": {
+      "self": 0,
+      "carrier": 1
+     },
+     "teddy": {
+      "self": 0,
+      "carrier": 2
+     },
+     "ball": {
+      "self": 0,
+      "carrier": 6
+     },
+     "cup": {
+      "self": 0,
+      "carrier": 1
+     },
+     "block3": {
+      "self": 0,
+      "carrier": 1
+     }
+    },
+    "onDark": 3,
+    "onLit": 0,
+    "onWhenLight": 0,
+    "sceneWord": {
+     "n": 289,
+     "hit": 0.121,
+     "shuffled": 0.107,
+     "const": 0.336,
+     "routine": 0.336
+    }
+   },
+   "echo": {
+    "games": 5,
+    "tries": 12,
+    "praised": 0,
+    "noPrompt": 1,
+    "best": {
+     "big": 0.0,
+     "door": 0.0,
+     "play": 0.0,
+     "on": 0.105
+    }
+   },
+   "lessonStep": 1,
+   "lessons": {
+    "tries": 0,
+    "wins": 0,
+    "start_m": 0.0
+   },
+   "help": {
+    "doorCalls": 0,
+    "doorOpened": 0,
+    "ballCalls": 0,
+    "ballFetched": 0,
+    "underSofa": 0,
+    "shutDoors": 0
+   },
+   "approach": {
+    "tries": 4,
+    "stage": 1,
+    "facing": 0.25,
+    "reached": 0.0,
+    "contact": 0.0,
+    "lit": 0.0,
+    "wasted": 14,
+    "bumps": 0,
+    "firstRight": 0.75,
+    "turned": 4,
+    "left": 0.0,
+    "right": 0.0
+   },
+   "needs": {
+    "dark": {
+     "n": 26,
+     "self": 15,
+     "helped": 11,
+     "expired": 0,
+     "calls": 14,
+     "refused": 0,
+     "age": 136
+    },
+    "bored": {
+     "n": 1,
+     "self": 1,
+     "helped": 0,
+     "expired": 0,
+     "calls": 4,
+     "refused": 0,
+     "age": 23
+    },
+    "hunger": {
+     "n": 1,
+     "self": 0,
+     "helped": 1,
+     "expired": 0,
+     "calls": 1,
+     "refused": 0,
+     "age": 8
+    }
+   },
+   "change": {
+    "moments": 803,
+    "by": {
+     "self": {
+      "lift": 2,
+      "topple": 1,
+      "drop": 2
+     },
+     "person": {
+      "lift": 7,
+      "close": 2,
+      "try": 1,
+      "open": 1,
+      "put": 2,
+      "fill": 1,
+      "drop": 2,
+      "spill": 1,
+      "stack": 3,
+      "nudge": 1,
+      "topple": 2
+     }
+    },
+    "things": {
+     "jar": {
+      "lift": 2,
+      "close": 2,
+      "try": 1,
+      "open": 1,
+      "put": 2
+     },
+     "cup": {
+      "lift": 2,
+      "fill": 1,
+      "drop": 2,
+      "spill": 1
+     },
+     "block2": {
+      "lift": 2,
+      "stack": 2,
+      "topple": 2
+     },
+     "block3": {
+      "lift": 3,
+      "stack": 1,
+      "topple": 1,
+      "drop": 2
+     },
+     "block1": {
+      "nudge": 1
+     }
+    },
+    "total": 28,
+    "self": 5,
+    "state": {
+     "open": {
+      "box": false,
+      "cupboard": false,
+      "jar": false
+     },
+     "fill": {
+      "cup": 0.0,
+      "bucket": 0.0
+     },
+     "playing": 0,
+     "on": {
+      "book": "sofa",
+      "jar": "table"
+     },
+     "in": {
+      "keys": "jar",
+      "spoon": "cupboard",
+      "duck": "box"
+     }
+    }
+   },
+   "speech": {
+    "moments": 803,
+    "speech": 355,
+    "silence": 270,
+    "background": 178,
+    "utter": 128,
+    "by": {
+     "mummy": 0,
+     "daddy": 127,
+     "other": 1
+    },
+    "far": 0,
+    "answers": 82,
+    "answerWait": 7.8,
+    "overlap": 0,
+    "words": 259,
+    "maxWords": 6,
+    "kinds": {
+     "words": 86,
+     "lamp": 2,
+     "down": 4,
+     "kettle": 5,
+     "thing": 13,
+     "no": 1,
+     "tv": 2,
+     "phone": 3,
+     "tap": 1,
+     "change": 5,
+     "need": 2,
+     "praise": 3,
+     "walk": 1
+    },
+    "visitors": 1,
+    "named": 21,
+    "dropped": 84,
+    "cancelled": {
+     "stale": 8
+    },
+    "shares": {
+     "speech": 0.442,
+     "silence": 0.336,
+     "background": 0.222
+    }
+   },
+   "wants": {
+    "freeMoments": 361,
+    "ownMoments": 356,
+    "activeMoments": 42,
+    "ownShare": 0.986,
+    "activeShare": 0.118,
+    "stretches": 15,
+    "meanLen": 19.9,
+    "things": {
+     "ball": 27,
+     "kettle": 26,
+     "cup": 21,
+     "tv": 18,
+     "tap": 10,
+     "cupboard": 9
+    },
+    "returnsToday": 0,
+    "returnsDays": 0,
+    "returned": [],
+    "changes": 3,
+    "rise": {
+     "hunger": 1,
+     "tired": 0,
+     "lonely": 0,
+     "bored": 4,
+     "none": 10
+    },
+    "ignored": {
+     "bored": 1
+    },
+    "conflicts": [
+     {
+      "kind": "toy-vs-parent",
+      "m": 1683,
+      "on": {},
+      "won": "parent",
+      "age": 8,
+      "d0": 4.776444913022573,
+      "dToy0": 4.773266094212057,
+      "walk": 0.0,
+      "exposure": 0,
+      "driver": "self",
+      "things": [
+       "ball",
+       "book",
+       "cupboard",
+       "phone",
+       "sofa",
+       "tv"
+      ],
+      "seen0": "cupboard",
+      "attend": {
+       "cupboard": 4
+      },
+      "acts": [
+       [
+        1684,
+        "cup",
+        "lift",
+        "person"
+       ],
+       [
+        1686,
+        "cup",
+        "fill",
+        "person"
+       ],
+       [
+        1688,
+        "cup",
+        "drop",
+        "person"
+       ],
+       [
+        1688,
+        "cup",
+        "spill",
+        "person"
+       ],
+       [
+        1690,
+        "cup",
+        "lift",
+        "person"
+       ],
+       [
+        1691,
+        "cup",
+        "drop",
+        "person"
+       ]
+      ],
+      "xy0": [
+       6.76,
+       1.71
+      ]
+     },
+     {
+      "kind": "toy-vs-parent",
+      "m": 1795,
+      "on": {},
+      "won": "parent",
+      "age": 3,
+      "d0": 5.275918891692509,
+      "dToy0": 4.404449797163007,
+      "walk": 0.0,
+      "exposure": 0,
+      "driver": "self",
+      "things": [
+       "ball",
+       "bucket",
+       "cup",
+       "tap"
+      ],
+      "seen0": null,
+      "attend": {},
+      "acts": [
+       [
+        1797,
+        "block3",
+        "stack",
+        "person"
+       ]
+      ],
+      "xy0": [
+       7.01,
+       6.29
+      ]
+     }
+    ],
+    "drivesOn": {}
+   },
+   "progress9": {
+    "things": {
+     "room:1": {
+      "n": 210,
+      "err0": 0.095,
+      "err": 0.0858,
+      "best": 0.40919605079812904,
+      "own": 0,
+      "learn": 5.589,
+      "bestW": 0.10227952950771732,
+      "nW": 24
+     },
+     "room:0": {
+      "n": 161,
+      "err0": 0.064,
+      "err": 0.1206,
+      "best": 0.6748534428427935,
+      "own": 0,
+      "learn": 11.652,
+      "bestW": 0.13635083208803267,
+      "nW": 24
+     },
+     "room:2": {
+      "n": 113,
+      "err0": 0.162,
+      "err": 0.1236,
+      "best": 0.45561003720561377,
+      "own": 2,
+      "learn": 2.816,
+      "bestW": 0.08282239049762352,
+      "nW": 24
+     },
+     "room:3": {
+      "n": 74,
+      "err0": 0.168,
+      "err": 0.1384,
+      "best": 0.43938587600981033,
+      "own": 0,
+      "learn": 4.8,
+      "bestW": 0.2131097829153882,
+      "nW": 23
+     },
+     "kettle": {
+      "n": 48,
+      "err0": 0.075,
+      "err": 0.0668,
+      "best": 0.45355883719215134,
+      "own": 0,
+      "learn": 4.752,
+      "bestW": 0.07092773109780823,
+      "nW": 24
+     },
+     "ball": {
+      "n": 34,
+      "err0": 0.096,
+      "err": 0.1602,
+      "best": 0.1705602304728039,
+      "own": 0,
+      "learn": 1.141,
+      "bestW": 0.05652450697323836,
+      "nW": 13
+     },
+     "tv": {
+      "n": 33,
+      "err0": 0.081,
+      "err": 0.081,
+      "best": 0.45385448019410235,
+      "own": 0,
+      "learn": 2.403,
+      "bestW": 0.13635083208803267,
+      "nW": 22
+     },
+     "cup": {
+      "n": 22,
+      "err0": 0.118,
+      "err": 0.1078,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.08286110687690862,
+      "nW": 4
+     },
+     "tap": {
+      "n": 15,
+      "err0": 0.139,
+      "err": 0.1507,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.08286110687690862,
+      "nW": 20
+     },
+     "fridge": {
+      "n": 15,
+      "err0": 0.039,
+      "err": 0.0937,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.10219197807888804,
+      "nW": 5
+     },
+     "cupboard": {
+      "n": 12,
+      "err0": 0.098,
+      "err": 0.1243,
+      "best": 0.0,
+      "own": 0,
+      "learn": 0.0,
+      "bestW": 0.06572719899606456,
+      "nW": 2
+     },
+     "phone": {
+      "n": 12,
+      "err0": 0.081,
+      "err": 0.08,
+      "best": 0.32005888014310685,
+      "own": 0,
+      "learn": 2.057,
+      "bestW": 0.019659220107686635,
+      "nW": 10
+     }
+    },
+    "learning": [
+     "room:1",
+     "room:0",
+     "room:2",
+     "room:3",
+     "kettle",
+     "ball",
+     "tv",
+     "phone",
+     "sofa",
+     "book"
+    ],
+    "mastered": [
+     "room:1",
+     "kettle",
+     "tv",
+     "cup",
+     "fridge",
+     "phone",
+     "bed",
+     "teddy"
+    ],
+    "firsts": {
+     "room:0": 2,
+     "room:1": 2,
+     "phone": 2,
+     "room:3": 2,
+     "room:2": 3,
+     "sofa": 3,
+     "ball": 3,
+     "kettle": 3,
+     "tv": 3,
+     "book": 3
+    },
+    "moments": 803,
+    "learningW": [
+     "room:1",
+     "room:0",
+     "room:3",
+     "tv",
+     "fridge",
+     "table"
+    ],
+    "wordFeel": false
+   },
+   "family9": {
+    "runs": {
+     "jar": 2,
+     "carry": 1,
+     "stack": 3,
+     "tidy": 1,
+     "search": 1
+    },
+    "done": {
+     "jar": 1,
+     "tidy": 1
+    },
+    "cut": 6,
+    "fails": 1,
+    "tries": 1,
+    "give": {
+     "offered": 0,
+     "took": 0,
+     "refused": 0,
+     "asked": 0,
+     "gave": 0,
+     "kept": 0,
+     "dropped": 0
+    },
+    "far": {
+     "n": 0,
+     "reached": 0,
+     "babbled": 0,
+     "approached": 0
+    },
+    "joint": 2,
+    "moments": 803,
+    "personChanges": 23,
+    "busy": 88,
+    "firsts": {
+     "lift": {
+      "person": [
+       1,
+       85
+      ],
+      "self": [
+       2,
+       1008
+      ]
+     },
+     "drop": {
+      "person": [
+       1,
+       93
+      ],
+      "self": [
+       2,
+       1009
+      ]
+     },
+     "stack": {
+      "person": [
+       1,
+       486
+      ]
+     },
+     "nudge": {
+      "person": [
+       1,
+       493
+      ],
+      "self": [
+       1,
+       557
+      ]
+     },
+     "fall": {
+      "person": [
+       1,
+       493
+      ]
+     },
+     "topple": {
+      "person": [
+       2,
+       1252
+      ],
+      "self": [
+       3,
+       2139
+      ]
+     },
+     "try": {
+      "person": [
+       2,
+       1295
+      ]
+     },
+     "open": {
+      "person": [
+       2,
+       1298
+      ]
+     },
+     "close": {
+      "person": [
+       3,
+       1615
+      ]
+     },
+     "put": {
+      "person": [
+       3,
+       1624
+      ]
+     },
+     "fill": {
+      "person": [
+       3,
+       1686
+      ]
+     },
+     "spill": {
+      "person": [
+       3,
+       1688
+      ]
+     }
+    }
+   },
+   "energy": {
+    "cries": 1,
+    "answered": 1,
+    "fed": 2,
+    "lostCries": 0,
+    "selfFed": 0,
+    "rhythm": 1,
+    "skipped": 0,
+    "trials": 0,
+    "trialSelf": 0,
+    "trialCried": 0,
+    "trialWaited": 0,
+    "refusedNear": 0,
+    "late": 0,
+    "atReturn": 0,
+    "rescue": 0,
+    "opps": {},
+    "E": 0.9,
+    "R": 1.0,
+    "emptyAt": null,
+    "blind": true
+   },
+   "alone": {
+    "moments": 60,
+    "moved": 0,
+    "presses": 1,
+    "pushes": 0,
+    "bumps": 0,
+    "calls": 0,
+    "lost": 0,
+    "answered": 0,
+    "lit": 60,
+    "newSeen": 0,
+    "len": 60,
+    "aloneDay": false,
+    "lostCalls": 18
+   },
+   "family": {
+    "sentences": 26509,
+    "subtitled": 178,
+    "words": 230,
+    "subP": 0.77,
+    "calls": {
+     "calls": 34,
+     "answered": 9
+    }
+   },
+   "ladder": {
+    "stage": 1,
+    "level2": 0,
+    "tries": {
+     "1": [
+      22,
+      15
+     ]
+    },
+    "hist": {
+     "1": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "tests": [],
+ "familyFrom": 1,
+ "lab": {
+  "until_age": 80,
+  "lessons": 6,
+  "lesson_steps": true,
+  "press_cost": 0.5,
+  "echo": 4,
+  "practice": 1,
+  "linger": 0,
+  "test_every": 4,
+  "night_steps": 96
+ }
+}
