@@ -143,13 +143,14 @@
       <label><input type="checkbox" id="vidFast" checked> fast: encode as fast as this computer renders, no playback meanwhile (Chrome / Edge; the file is chosen first and written while it goes)</label>
       <label><input type="checkbox" id="vidStream" checked> write straight to a file you choose first (else kept in memory until the end: fine for a few days)</label>
       frames/s <select id="vidFps"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select><br>
-      sound: <label><input type="checkbox" class="vidCh" value="ears"> its ears</label> <label><input type="checkbox" class="vidCh" value="house" checked> the house</label> <label><input type="checkbox" class="vidCh" value="voice"> its voice</label> <label><input type="checkbox" class="vidCh" value="mind"> inner sound</label> <label><input type="checkbox" class="vidCh" value="thought"> thinking</label><br>
+      sound: <label><input type="checkbox" class="vidCh" value="ears"> its ears</label> <label><input type="checkbox" class="vidCh" value="narrator"> the narrator (highlights)</label> <label><input type="checkbox" class="vidCh" value="house" checked> the house</label> <label><input type="checkbox" class="vidCh" value="voice"> its voice</label> <label><input type="checkbox" class="vidCh" value="mind"> inner sound</label> <label><input type="checkbox" class="vidCh" value="thought"> thinking</label><br>
       speed <select id="vidSpeed"><option value="1">1× (real time: a day ≈ 6 min)</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
       shape <select id="vidShape"><option value="16:9" selected>16:9 YouTube: telemetry left and right, the room in the centre</option><option value="9:16">9:16 Shorts / TikTok: telemetry above and under</option><option value="1:1">1:1 square: telemetry above and under</option><option value="shown">as shown: one column at the right</option></select>
       size <select id="vidSize"><option value="720" selected>720p</option><option value="1080">1080p</option></select>
       angle <select id="vidAngle" title="the viewer shows the chosen angle at once; drag the view to fine-tune it, 'as you see now' keeps that"><option value="now" selected>as you see now</option><option value="35,0">front, low (35°)</option><option value="50,0">front, the player's view (50°)</option><option value="35,-40">front-left, low</option><option value="35,40">front-right, low</option><option value="70,0">high (70°)</option><option value="89,0">straight from above</option><option value="20,0">very low (20°)</option></select>
       camera <select id="vidCam"><option value="follow" selected>follows the robot</option><option value="free">fixed: the whole home</option></select>
       zoom <select id="vidZoom"><option value="1">as now</option><option value="0.7" selected>closer (0.7)</option><option value="0.5">close (0.5)</option><option value="1.4">further (1.4)</option></select><br>
+      <label title="lab/highlights.py finds the special moments of a day (lifts, the box, returns from memory, words understood, feeding, crying, conflicts, thinking first, the light) and writes an explainer and a narration for each"><input type="checkbox" id="vidHl"> <b>highlights only</b>: the special moments of each day, each with an explainer card and the narrator (a day without highlights yet is skipped)</label><br>
       <label><input type="checkbox" id="vidText" checked> day, clock and words on the picture</label> <label><input type="checkbox" id="vidTele" checked> the network's telemetry beside it (eye, beliefs, feelings, decision, hand)</label><br>
       <button id="vidStart">● Record and download</button> <button id="vidStop" style="display:none">■ Stop (keeps what is recorded)</button>
       <div class="note" id="vidNote" style="margin:4px 0 0">The sounds are the same files the Sound menu plays; ticked ones are mixed. Its voice and its thinking sound only at the moments it spoke / thought, as in the player. At 2× the sound plays twice as fast.</div>
@@ -607,7 +608,7 @@ function soundNote() {
 const REC = { on: false, t0: 0, speed: 1, chans: [], sched: 0, bufs: {}, rec: null, chunks: [], cv: null, g: null, dest: null, units: [], unit: 0, stop: false, t00: 0, text: true, old: null };
 $('vidBtn').onclick = () => { const p = $('vidPanel'); p.style.display = p.style.display === 'none' ? '' : 'none'; };
 $('vidStop').onclick = () => { REC.stop = true; };
-new MutationObserver(() => console.log('video: ' + $('vidState').textContent)).observe($('vidState'), { childList: true, characterData: true, subtree: true });
+new MutationObserver(() => console.warn('video: ' + $('vidState').textContent)).observe($('vidState'), { childList: true, characterData: true, subtree: true });
 function camOffset(zoom) {                                        // the camera relative to what it looks at: the chosen angle (elevation, azimuth) at the current distance, or the view as it is
   const cur = camera.position.clone().sub(controls.target), dist = cur.length() * zoom, a = $('vidAngle').value;
   if (a === 'now') return cur.multiplyScalar(zoom);
@@ -636,7 +637,27 @@ function recSave(blob, fname) { const a = document.createElement('a'); a.href = 
 async function recPreload(i, f) {                                 // fast mode: its eye pictures decoded before the moment is drawn
   for (const [k, b] of [['e', f.eye], ['i', f.ir]]) { if (!b || REC.imgs[k + i]) continue; const img = new Image(); img.src = 'data:image/png;base64,' + b; try { await img.decode(); } catch (e) {}
     const ks = Object.keys(REC.imgs); if (ks.length > 12) delete REC.imgs[ks[0]]; REC.imgs[k + i] = { img, ok: true }; } }
-async function recFast(units, fname) {                            // WebCodecs: every frame drawn and encoded as fast as it goes; the sound mixed offline per day
+async function hlPlan(u, n) {                                     // highlights mode: the segments of a unit from data/hl/<key>/day-NNN.json, each long enough for its narration
+  const m = u.self.match(/^live\/([^/]+)\/(day-\d+)$/); if (!m) return null;
+  let d; try { const r = await fetch(`data/hl/${m[1]}/${m[2]}.json`); if (!r.ok) return null; d = await r.json(); } catch (e) { return null; }
+  const narr = REC.chans.includes('narrator'), base = `data/hl/${m[1]}/`;
+  const need = async h => { let buf = null; if (narr && h.wav) { try { buf = await buffer(base + h.wav); } catch (e) {} } const dur = buf ? buf.duration : (h.dur || 0); return { buf, len: Math.ceil(dur * REC.speed / MOMENT) + 2 }; };
+  const segs = []; const add = async (h, a, b, title, text, tail) => { const q = await need(h); if (b - a + 1 < q.len) { if (tail) a = Math.max(0, b - q.len + 1); else b = Math.min(n - 1, a + q.len - 1); } segs.push({ i0: a, i1: b, title, text, buf: q.buf }); };
+  await add(d.intro || {}, 0, 0, `day ${d.day} · ${d.life}`, (d.intro || {}).text || '', false);
+  for (const h of d.highlights || []) await add(h, Math.min(n - 1, h.i0), Math.min(n - 1, h.i1), `${h.at} · ${h.title}`, h.text, false);
+  await add(d.outro || {}, n - 1, n - 1, 'the end of the day', (d.outro || {}).text || '', true);
+  const out = []; for (const sg of segs) { if (out.length && sg.i0 <= out[out.length - 1].i1) sg.i0 = out[out.length - 1].i1 + 1; if (sg.i0 <= sg.i1) out.push(sg); }
+  out.forEach((sg, k) => { sg.k = k + 1; sg.of = out.length; }); return out;
+}
+function recCaption(V) {                                           // the explainer card of the highlight being drawn
+  const c = REC.cap; if (!c || !c.text) return; const g = REC.g, fs = Math.max(11, Math.round(Math.min(V.h / 26, V.w / 40))), lh = Math.round(fs * 1.3), pad = Math.round(fs * 0.7), tw = V.w - 4 * pad;
+  g.font = `400 ${fs}px system-ui, sans-serif`; const lines = []; for (const para of String(c.text).split('\n')) { let line = ''; for (const w of para.split(/\s+/)) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > tw && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); }
+  const h = pad * 2 + fs * 1.25 + lh * lines.length, y0 = V.y + V.h - h - pad;
+  g.fillStyle = 'rgba(12,15,18,0.84)'; g.fillRect(V.x + pad, y0, V.w - 2 * pad, h); g.textBaseline = 'top';
+  g.fillStyle = '#f0b429'; g.font = `600 ${fs}px system-ui, sans-serif`; g.fillText(`${c.title}${c.of ? '   ·   ' + c.k + ' of ' + c.of : ''}`, V.x + 2 * pad, y0 + pad, tw);
+  g.fillStyle = '#f2f2f2'; g.font = `400 ${fs}px system-ui, sans-serif`; lines.forEach((l, j) => g.fillText(l, V.x + 2 * pad, y0 + pad + fs * 1.25 + j * lh, tw));
+}
+async function recFast(units, fname) {                            // WebCodecs: every frame drawn and encoded as fast as it goes; the sound mixed offline per day; in highlights mode only the segments
   const fps = +$('vidFps').value, W = REC.lay.w, H = REC.lay.h, fpm = Math.max(1, Math.round(fps * MOMENT / REC.speed)), dt = MOMENT / REC.speed / fpm;
   let target, writable = null; if (REC.handle) { writable = await REC.handle.createWritable(); target = new WM.FileSystemWritableFileStreamTarget(writable); } else target = new WM.ArrayBufferTarget();
   const audio = REC.chans.length ? { codec: 'A_OPUS', sampleRate: 48000, numberOfChannels: 1 } : undefined;
@@ -645,28 +666,35 @@ async function recFast(units, fname) {                            // WebCodecs: 
   if (!(await VideoEncoder.isConfigSupported(vcfg)).supported) throw new Error('this browser cannot encode VP9 (untick fast)');
   const venc = new VideoEncoder({ output: (c, m) => mux.addVideoChunk(c, m), error: e => { REC.err = e; } }); venc.configure(vcfg);
   let aenc = null; if (audio) { aenc = new AudioEncoder({ output: (c, m) => mux.addAudioChunk(c, m), error: e => { REC.err = e; } }); aenc.configure({ codec: 'opus', sampleRate: 48000, numberOfChannels: 1, bitrate: 96000 }); }
-  let t0 = 0, nf = 0;
+  let t0 = 0, nf = 0, skipped = [];
   try {
     for (let u = 0; u < units.length && !REC.stop; u++) {
       await recLoadUnit(units[u]); const ep = S.ep, n = ep.frames.length; S.playing = false; REC.imgs = {};
-      if (aenc) { const len = Math.ceil(n * MOMENT / REC.speed * 48000) + 4800; const oc = new OfflineAudioContext(1, len, 48000); const g = oc.createGain(); g.gain.value = 0.9; g.connect(oc.destination);
-        for (let i = 0; i < n; i++) { const f = ep.frames[i]; for (const c of REC.chans) { const buf = REC.bufs[c]; if (!buf) continue; if (c === 'voice' && !f.said) continue; if (c === 'thought' && !(f.think && f.think.heard)) continue; if (i * MOMENT >= buf.duration) continue;
-          const src = oc.createBufferSource(); src.buffer = buf; src.playbackRate.value = REC.speed; src.connect(g); src.start(i * MOMENT / REC.speed, i * MOMENT, MOMENT); } }
-        const ab = await oc.startRendering(); const data = ab.getChannelData(0), total = Math.round(n * MOMENT / REC.speed * 48000);
+      let plan = [{ i0: 0, i1: n - 1 }]; if (REC.hl) { plan = await hlPlan(units[u], n); if (!plan) { skipped.push(units[u].self); $('vidState').textContent = `no highlights made yet for ${units[u].self}: skipped`; continue; } }
+      const M = plan.reduce((a, sg) => a + sg.i1 - sg.i0 + 1, 0);
+      if (aenc) { const len = Math.ceil(M * MOMENT / REC.speed * 48000) + 4800; const oc = new OfflineAudioContext(1, len, 48000); const g = oc.createGain(); g.gain.value = 0.9; g.connect(oc.destination); let base = 0;
+        for (const sg of plan) { if (sg.buf) { const src = oc.createBufferSource(); src.buffer = sg.buf; src.connect(g); src.start(base * MOMENT / REC.speed); }
+          for (let i = sg.i0; i <= sg.i1; i++, base++) { const f = ep.frames[i]; for (const c of REC.chans) { const buf = REC.bufs[c]; if (!buf) continue; if (c === 'voice' && !f.said) continue; if (c === 'thought' && !(f.think && f.think.heard)) continue; if (i * MOMENT >= buf.duration) continue;
+            const src = oc.createBufferSource(); src.buffer = buf; src.playbackRate.value = REC.speed; src.connect(g); src.start(base * MOMENT / REC.speed, i * MOMENT, MOMENT); } } }
+        const ab = await oc.startRendering(); const data = ab.getChannelData(0), total = Math.round(M * MOMENT / REC.speed * 48000);
         for (let q = 0; q < total; q += 48000) { const m = Math.min(48000, total - q); const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: m, numberOfChannels: 1, timestamp: Math.round((t0 + q / 48000) * 1e6), data: data.slice(q, q + m) }); aenc.encode(ad); ad.close(); } }
-      for (let i = 0; i < n && !REC.stop; i++) {
-        const f = ep.frames[i]; if (REC.lay.panels.length) await recPreload(i, f);
-        for (let k = 0; k < fpm; k++) { S.t = i + k / fpm; apply(S.t); recCamera(); renderer.render(scene, camera); recDraw();
-          const vf = new VideoFrame(REC.cv, { timestamp: Math.round((t0 + (i * fpm + k) * dt) * 1e6), duration: Math.round(dt * 1e6) }); venc.encode(vf, { keyFrame: nf % (fps * 5) === 0 }); vf.close(); nf++;
-          while (venc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4)); if (REC.err) throw REC.err; }
-        if (i % 4 === 0) { const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `encoding ${units.length > 1 ? `day ${u + 1} of ${units.length}: ` : ''}moment ${i + 1} of ${n} · ${nf} frames · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; await new Promise(r => setTimeout(r, 0)); }
-      }
-      t0 += n * MOMENT / REC.speed;
+      let q = 0;
+      for (const sg of plan) { REC.cap = sg.text ? sg : null;
+        for (let i = sg.i0; i <= sg.i1 && !REC.stop; i++, q++) {
+          const f = ep.frames[i]; if (REC.lay.panels.length) await recPreload(i, f);
+          for (let k = 0; k < fpm; k++) { S.t = i + k / fpm; apply(S.t); recCamera(); renderer.render(scene, camera); recDraw();
+            const vf = new VideoFrame(REC.cv, { timestamp: Math.round((t0 + (q * fpm + k) * dt) * 1e6), duration: Math.round(dt * 1e6) }); venc.encode(vf, { keyFrame: nf % (fps * 5) === 0 }); vf.close(); nf++;
+            while (venc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4)); if (REC.err) throw REC.err; }
+          if (q % 4 === 0) { const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `encoding ${units.length > 1 ? `day ${u + 1} of ${units.length}: ` : ''}${REC.hl ? `highlight ${sg.k} of ${sg.of}, ` : ''}moment ${q + 1} of ${M} · ${nf} frames · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; await new Promise(r => setTimeout(r, 0)); }
+        } }
+      REC.cap = null; t0 += M * MOMENT / REC.speed;
     }
     await venc.flush(); if (aenc) await aenc.flush(); mux.finalize();
   } finally { try { venc.close(); } catch (e) {} try { aenc && aenc.close(); } catch (e) {} }
-  if (writable) { await writable.close(); $('vidState').textContent = `saved ${fname} (${nf} frames, ${Math.round(t0)} s of video)`; }
-  else recSave(new Blob([target.buffer], { type: 'video/webm' }), fname);
+  if (!nf) throw new Error(skipped.length ? 'no highlights made yet for these days (lab/highlights.py)' : 'nothing recorded');
+  const note = skipped.length ? ` · skipped ${skipped.length} day(s) without highlights` : '';
+  if (writable) { await writable.close(); $('vidState').textContent = `saved ${fname} (${nf} frames, ${Math.round(t0)} s of video)${note}`; }
+  else { recSave(new Blob([target.buffer], { type: 'video/webm' }), fname); if (note) $('vidState').innerHTML += esc(note); }
 }
 function recTitle(f) {
   const ep = S.ep, d = S.data; const day = (S.liveName || '').match(/day-(\d+)/); const hh = f.hour != null ? `${String(Math.floor(f.hour)).padStart(2, '0')}:${String(Math.floor((f.hour % 1) * 60)).padStart(2, '0')}` : '';
@@ -701,6 +729,14 @@ function recPanel(f, R) {                                         // the network
     g.fillStyle = '#d8dde2'; g.fillText(sv, bx + bw + pad / 2, y); y += lh; };
   const partA = part === 'a' || part === 'all', partB = part === 'b' || part === 'all';
   if (partA) {
+    if (REC.chans && REC.chans.length) { head('You hear'); const snd = (f.sounding && f.sounding.length) ? '♪ ' + f.sounding.join(', ') : 'nothing is sounding';
+      for (const c of REC.chans) {
+        if (c === 'ears') txt(`its ears: ${snd} · loudness ${f.loud}` + ((f.heard && f.heard.length) ? ` · a person says “${f.heard.join(' ')}”` : ''), (f.sounding && f.sounding.length) || (f.heard && f.heard.length) ? '#f0b429' : '#d8dde2');
+        else if (c === 'house') txt(`the house: ${snd}`, (f.sounding && f.sounding.length) ? '#f0b429' : '#d8dde2');
+        else if (c === 'voice') txt(f.said ? `its voice: 🗣 ${f.understood ? 'says “' + f.understood + '”' : 'a sound' + (f.own ? ', closest “' + f.own + '”' : '')}` : 'its voice: quiet now', f.said ? '#f0b429' : '#d8dde2');
+        else if (c === 'mind') txt(`its inner sound${f.mindLoud != null ? ' · ' + f.mindLoud : ''}`, '#c9a8ff');
+        else if (c === 'thought') txt((f.think && f.think.heard) ? `its thinking: 💭 ${f.think.line || 'now'}` : 'its thinking: silent now', (f.think && f.think.heard) ? '#c9a8ff' : '#d8dde2');
+        else if (c === 'narrator') txt(REC.cap ? `the narrator: ${REC.cap.title}` : 'the narrator: between highlights', REC.cap ? '#f0b429' : '#d8dde2'); } }
     const ew = Math.round((tw - pad) / 2), eh = Math.round(ew * 0.75); if (nl(eh + lh + 2)) {
       const ie = recImg('e' + Math.floor(S.t), f.eye), ii = f.ir ? recImg('i' + Math.floor(S.t), f.ir) : null;
       g.fillStyle = '#000'; g.fillRect(x, y, ew, eh); g.fillRect(x + ew + pad, y, ew, eh); g.imageSmoothingEnabled = false;
@@ -736,6 +772,7 @@ function recPanel(f, R) {                                         // the network
 function recDraw() {                                              // the 3D picture, the telemetry column and two lines of text on the export canvas
   const g = REC.g, cv = REC.cv, V = REC.lay.v; g.fillStyle = '#0c0f12'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(renderer.domElement, V.x, V.y, V.w, V.h);
   if (S.ep && REC.lay.panels.length) { const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (f) for (const R of REC.lay.panels) try { recPanel(f, R); } catch (e) {} }
+  recCaption(V);
   if (!REC.text || !S.ep) return; const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (!f) return;
   const [a, b] = recTitle(f); const fs = Math.max(10, Math.round(Math.min(V.h / 30, V.w / 48))); g.font = `600 ${fs}px system-ui, sans-serif`; g.textBaseline = 'top';
   const pad = Math.round(fs * 0.5); const w = Math.min(V.w - 2 * pad, Math.max(g.measureText(a).width, b ? g.measureText(b).width : 0) + pad * 2);
@@ -754,16 +791,17 @@ async function recLoadUnit(u) {                                   // load the se
   if ($('selfSel').value !== u.self || !S.data) { $('selfSel').value = u.self; await loadSelf(u.self); }
   if (+$('epSel').value !== u.ep) { $('epSel').value = u.ep; } setEpisode(u.ep); S.playing = false;
   REC.bufs = {}; const ep = S.ep, urls = { ears: ep.audio, house: ep.house, voice: ep.voice, mind: ep.mind, thought: ep.thought };
-  for (const c of REC.chans) if (urls[c]) REC.bufs[c] = await buffer(urls[c]);
+  for (const c of REC.chans) if (urls[c] && c !== 'narrator') REC.bufs[c] = await buffer(urls[c]);
+  REC.today = ''; for (const f of ep.frames.slice(0, 40)) for (const e of (f.events || [])) if (String(e).startsWith('today:')) REC.today = String(e).slice(6).trim();
 }
 $('vidStart').onclick = async () => {
   if (REC.on || REC.fast || !S.ep) return; unlockAudio(); AC = AC || new AudioContext();
   const units = recUnits(); if (!units.length) { $('vidState').textContent = 'no days chosen'; return; }
-  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value; REC.err = null; REC.handle = null; REC.rec = null;
+  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.hl = $('vidHl').checked; REC.cap = null; REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value; REC.err = null; REC.handle = null; REC.rec = null;
   const fast = $('vidFast').checked && 'VideoEncoder' in window && 'VideoFrame' in window;
   const name0 = (units[0].self.startsWith('live/') ? units[0].self.split('/')[1] : units[0].self).replace(/[^\w.-]+/g, '_');
   const dayOf = u => u.self.endsWith('/now') && S.data ? 'day-' + String(S.data.age_days).padStart(3, '0') : (u.self.match(/day-\d+/) || ['ep' + u.ep])[0];
-  const fname = `${name0}-${units.length > 1 ? dayOf(units[0]) + '-to-' + dayOf(units[units.length - 1]) : dayOf(units[0])}-${REC.speed}x.webm`;
+  const fname = `${name0}-${units.length > 1 ? dayOf(units[0]) + '-to-' + dayOf(units[units.length - 1]) : dayOf(units[0])}-${REC.speed}x${REC.hl ? '-highlights' : ''}.webm`;
   if (fast && window.showSaveFilePicker && $('vidStream').checked) { try { REC.handle = await showSaveFilePicker({ suggestedName: fname, types: [{ description: 'WebM video', accept: { 'video/webm': ['.webm'] } }] }); } catch (e) { $('vidState').textContent = 'no file chosen'; return; } }
   const r = host.getBoundingClientRect(); REC.lay = recLayout($('vidShape').value, +$('vidSize').value, REC.tele, r.width / Math.max(1, r.height)); const W = REC.lay.w, H = REC.lay.h;
   REC.old = { sound: S.sound, speed: S.speed, pr: renderer.getPixelRatio(), w: r.width, h: r.height, playing: S.playing, live: S.liveName, self: $('selfSel').value, ep: +$('epSel').value };
@@ -785,11 +823,14 @@ $('vidStart').onclick = async () => {
       REC.rec.onstop = () => recSave(new Blob(REC.chunks, { type: 'video/webm' }), fname);
       REC.rec.start(1000); REC.on = true;
       for (let k = 0; k < units.length && !REC.stop; k++) {
-        REC.on = false; await recLoadUnit(units[k]); REC.sched = 0; S.t = 0; lastShown = -1; apply(0); renderer.render(scene, camera); recDraw();
-        REC.p0 = performance.now() + 300; REC.t0 = AC.currentTime + 0.3; REC.on = true; S.playing = true;
+        REC.on = false; await recLoadUnit(units[k]); let plan = null; if (REC.hl) { plan = await hlPlan(units[k], S.ep.frames.length); if (!plan) { $('vidState').textContent = `no highlights made yet for ${units[k].self}: skipped`; continue; } }
+        let si = 0; const seg = () => plan ? plan[si] : null, jump = i => { REC.p0 = performance.now() + 300 - i * MOMENT / REC.speed * 1000; REC.t0 = AC.currentTime + 0.3 - i * MOMENT / REC.speed; REC.sched = i; S.t = i; lastShown = -1; apply(i); REC.cap = seg();
+          const sg = seg(); if (sg && sg.buf) { const src = AC.createBufferSource(); src.buffer = sg.buf; src.connect(REC.gain); src.start(AC.currentTime + 0.3); } };
+        REC.sched = 0; jump(plan ? plan[0].i0 : 0); renderer.render(scene, camera); recDraw(); REC.on = true; S.playing = true;
         while (!REC.stop && S.playing) { await new Promise(r => setTimeout(r, 250));
-          const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `recording ${units.length > 1 ? `day ${k + 1} of ${units.length}: ` : ''}moment ${Math.floor(S.t) + 1} of ${S.ep.frames.length} · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; }
-        await new Promise(r => setTimeout(r, 400));
+          if (plan && S.t >= seg().i1 + 1) { si++; if (si >= plan.length) { S.playing = false; break; } REC.on = false; jump(seg().i0); REC.on = true; }
+          const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `recording ${units.length > 1 ? `day ${k + 1} of ${units.length}: ` : ''}${plan ? `highlight ${seg().k} of ${seg().of}, ` : ''}moment ${Math.floor(S.t) + 1} of ${S.ep.frames.length} · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; }
+        REC.cap = null; await new Promise(r => setTimeout(r, 400));
       }
     }
   } catch (e) { console.error(e); $('vidState').textContent = 'recording failed: ' + e.message; }
