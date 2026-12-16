@@ -11,11 +11,15 @@ EV = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '
 LAB = os.path.join(EV, 'viewer', 'lab'); INBOX = os.path.join(LAB, 'inbox'); SETTINGS = os.path.join(LAB, 'settings.json'); STATUS = os.path.join(LAB, 'status.json')
 RUNS = os.path.join(LAB, 'runs.json'); SEED = os.path.join(EV, 'seed')
 sys.path.insert(0, NET); from school import labcontrol
+sys.path.insert(0, os.path.join(EV, 'lab')); import seeds_collect; T_SEEDS = [0.0]
 MEM_LIMIT_KB, NEED_FREE_MB, DISK_MAX_GB = 12000000, 6000, 27.0   # (14 Dec, life 9B) 12 GB virtual and 27 GB of the 40 GB workspace (24.2 GB used at the 9B birth, 5 GB of it old live views): life 9's day-4 battery died at the 8 GB limit (tests9 beside a 3.4 GB self); the pod has 15 GB now
 BASE = ['--profile', 'gemini', '--real', '--acuity', '--steps', '12', '--window', '10', '--burn', '2', '--blind', '0.3', '--talk', '--voice2',
         '--voice_seed', os.path.join(SEED, 'voice.pt'), '--think', '--think_seed', '40', '--save_every', '1', '--family', '--ladder']   # --family: the talking family (2026-12-12)
 DEFAULTS = {'until_age': 80, 'lessons': 6, 'lesson_steps': True, 'press_cost': 0.5, 'echo': 4, 'practice': 1, 'linger': 0, 'test_every': 4, 'night_steps': 12, 'lr': 2e-3}
 notes = []
+SEEDS = 3   # (16 Dec, the user) every new life is born as SEEDS seeds (K-s1..K-sn): the same code, world and settings, another --seed each, lived day by day in turn
+            # (one process at a time, the youngest seed first, so the three stay within a day of each other and every change reaches all three on the same day);
+            # runs.json 'seeds': 1 asks for a single birth. A cohort's knobs (the panel's and the night's) live in runs.json under the cohort key ('knobs').
 NIGHT = ('night_steps', 'press_cost', 'lr')                                       # set by Claude (in settings.json by hand), not by the panel
 
 
@@ -145,7 +149,8 @@ def launch(key, fresh, knobs, until_toddler):
            '--lessons', str(k['lessons']), '--press_cost', str(k['press_cost']), '--echo', str(k['echo']), '--practice', str(k['practice']), '--out', r['out'], '--control', SETTINGS]
     cmd[cmd.index('--steps') + 1] = str(k['night_steps'])
     cmd += ['--lr', str(r.get('lr', DEFAULTS['lr']))]                            # (2026-12-12) the night's learning rate, per run (viewer/lab/runs.json): a big self wants 6e-4
-    cmd += ['--t7_trials', str(int(r.get('t7_trials', 6)))]                     # (14 Dec, the user) the battery's size per run (runs.json): 6 = the 8B size; life 9B goes on at 3 (its day-4 battery ran for hours)
+    cmd += ['--t7_trials', str(int(r.get('t7_trials', 6)))]
+    if r.get('seed'): cmd += ['--seed', str(int(r['seed']))]                  # (16 Dec) a cohort member's own dice, every day (run_life seeds the home with seed + age)                     # (14 Dec, the user) the battery's size per run (runs.json): 6 = the 8B size; life 9B goes on at 3 (its day-4 battery ran for hours)
     if k['lesson_steps']: cmd.append('--lesson_steps')
     if r.get('sound_only'): cmd.append('--sound_only')
     if r.get('blind_days'): cmd += ['--blind_days', str(int(r['blind_days']))]   # (life 8) blind first days
@@ -165,9 +170,72 @@ def launch(key, fresh, knobs, until_toddler):
     p = subprocess.Popen(['sh', '-c', sh], cwd=code, env=env, start_new_session=True)
     r['pid'] = p.pid; r['cmd'] = ' '.join(cmd); rr = runs(); rr[key] = r; jwrite(RUNS, rr)
     note('started', key, 'grown' if grown else 'fresh' if fresh else 'continue', 'pid', p.pid, k)
-    if fresh:                                                               # its days as 3D episodes in the viewer, like life 4
+    if fresh or (r.get('cohort') and not watcher_alive(r['out'])):           # its days as 3D episodes in the viewer, like life 4 (a cohort member: the watcher is restarted when it has gone)
         sp = subprocess.Popen(['sh', '-c', f'exec python3 -u school/snapshots.py {shlex.quote(r["out"])} {key} >> {shlex.quote(os.path.join(EV, "snapshots.out"))} 2>&1'], cwd=code, env=env, start_new_session=True)
         note('snapshot watcher for', key, 'pid', sp.pid)
+
+
+def watcher_alive(out):
+    out = os.path.realpath(out)
+    for line in subprocess.run(['ps', '-eo', 'stat=,args='], capture_output=True, text=True).stdout.splitlines():
+        p = line.split(None, 1)
+        if len(p) == 2 and 'Z' not in p[0] and 'school/snapshots.py' in p[1] and os.path.realpath(p[1].split()[2] if len(p[1].split()) > 2 else '') == out: return True
+    return False
+
+
+def age_of(r):
+    d = jread(os.path.join(r['out'], 'log.json'), {}).get('days') or []
+    return int(d[-1].get('day', 0)) if d else 0
+
+
+def cohort_of(key, rr):
+    """the cohort a key belongs to (the cohort record's key), or None"""
+    r = rr.get(key) or {}
+    return key if r.get('members') else r.get('cohort')
+
+
+def make_cohort(key, rr, n, knobs):
+    """(16 Dec, the user) a new life is born n times: K-s1..K-sn with the same code, world and settings and another --seed each. K itself
+    becomes the cohort record (members, knobs, active). The night knobs of the cohort come from the run entry (night_steps, press_cost, lr),
+    else the defaults. cohort_tick() lives their days in turn."""
+    r = rr[key]; members = []
+    for i in range(1, n + 1):
+        mk = f'{key}-s{i}'; m = {a: b for a, b in r.items() if a not in ('pid', 'cmd', 'members', 'knobs', 'active', 'last', 'tries', 'seeds', 'waitT')}
+        m.update({'name': f"{r['name']} (seed {i})", 'out': r['out'].rstrip('/') + f'-s{i}', 'seed': i, 'cohort': key, 'started': r.get('started')})
+        if r.get('box'): m['box'] = r['box'].rstrip('/') + f'-s{i}'
+        rr[mk] = m; members.append(mk)
+    kn = labcontrol.clean(knobs or {})
+    for nk in NIGHT:
+        if nk in r: kn[nk] = r[nk]
+    r.update({'members': members, 'seeds': n, 'knobs': kn, 'active': True, 'tries': {}})
+    jwrite(RUNS, rr); note('cohort', key, 'born as', n, 'seeds:', ', '.join(members), '- their days are lived in turn, the youngest first; knobs', kn)
+    return members
+
+
+def cohort_tick():
+    """every 5 s: an active cohort with no run living gets its next day: the youngest seed, one day per process (--until_age age+1)"""
+    rr = runs()
+    for key, r in list(rr.items()):
+        if not r.get('members') or not r.get('active'): continue
+        if procs(): return
+        ok, why = can_start()
+        if not ok:
+            if time.time() - r.get('waitT', 0) > 600: r['waitT'] = time.time(); jwrite(RUNS, rr); note('cohort', key, 'waits:', why)
+            return
+        k = dict(DEFAULTS); k.update(r.get('knobs') or {}); until = int(k['until_age'])
+        ms = sorted((age_of(rr[m]), i, m) for i, m in enumerate(r['members']) if m in rr)
+        todo = [x for x in ms if x[0] < until]
+        if not todo:
+            r['active'] = False; jwrite(RUNS, rr); note('cohort', key, 'done: every seed lived to day', until, '(a higher until_age and continue for more)'); return
+        age, i, m = todo[0]
+        t = f'{m}@{age}'; tries = r.get('tries') or {}; tries[t] = tries.get(t, 0) + 1
+        r['tries'] = {a: b for a, b in tries.items() if a.endswith(f'@{age}') or a.endswith(f'@{age - 1}')}
+        if tries[t] > 2:
+            r['active'] = False; jwrite(RUNS, rr); note('cohort', key, 'stopped:', m, 'did not get past day', age + 1, 'twice (its run.log says why); continue retries'); return
+        r['last'] = m; jwrite(RUNS, rr)
+        k['until_age'] = age + 1
+        launch(m, not os.path.exists(os.path.join(rr[m]['out'], 'self.pt')), k, False)
+        return
 
 
 def handle(q):
@@ -177,6 +245,14 @@ def handle(q):
     living = procs()
     key = q.get('run') or next((k for k, r in rr.items() if any(p['out'] == os.path.realpath(r['out']) for p in living)), None) or (list(rr)[-1] if rr else None)
     knobs.update({k: (cur[k] if cur.get('run') == key and k in cur else DEFAULTS[k]) for k in NIGHT})
+    ck = cohort_of(key, rr) if key else None                                 # (16 Dec) a cohort: apply / stop / continue act on the whole cohort
+    if ck and act == 'apply':
+        kn = dict(rr[ck].get('knobs') or {}); kn.update({a: b for a, b in labcontrol.clean(knobs).items() if a not in NIGHT}); rr[ck]['knobs'] = kn; jwrite(RUNS, rr)
+        return note('settings for cohort', ck, '(taken at each seed\'s next day):', {a: kn[a] for a in labcontrol.KNOBS if a in kn})
+    if ck and act == 'stop':
+        rr[ck]['active'] = False; jwrite(RUNS, rr); return note('cohort', ck, 'pauses: the living seed ends its day with its self saved, no next day is started; continue resumes the turns')
+    if ck and act in ('continue', 'start'):
+        rr[ck]['active'] = True; rr[ck]['tries'] = {}; jwrite(RUNS, rr); return note('cohort', ck, 'continues: the turns resume (the youngest seed first)')
     if act == 'apply':
         if key not in rr: return note('apply: no such run', key)
         s = settings_for(key, knobs); note('settings for', key, '(taken at its next day):', {k: s[k] for k in labcontrol.KNOBS if k in s})
@@ -189,7 +265,10 @@ def handle(q):
         if not ok: return note(act, 'refused:', why)
         if key not in rr: return note('start: no such run', key)
         if os.path.exists(os.path.join(rr[key]['out'], 'self.pt')): return note('start: a self exists already for', key, '- use continue')
-        rr[key]['started'] = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()); jwrite(RUNS, rr); launch(key, True, knobs, bool(q.get('until_toddler')))
+        rr[key]['started'] = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()); jwrite(RUNS, rr)
+        n = int(rr[key].get('seeds', SEEDS))
+        if n > 1: return make_cohort(key, rr, n, knobs)                          # (16 Dec, the user) born as n seeds; cohort_tick starts the first day
+        launch(key, True, knobs, bool(q.get('until_toddler')))
     elif act in ('new', 'continue'):
         ok, why = can_start()
         if not ok: return note(act, 'refused:', why)
@@ -199,6 +278,7 @@ def handle(q):
             out = os.path.join(EV, 'curriculum', key)
             if os.path.exists(out): return note('new: folder exists already', out)
             rr[key] = {'name': f'{key}: {name}', 'out': out, 'world': 'baby', 'by': 'lab', 'started': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}; jwrite(RUNS, rr)
+            if SEEDS > 1: return make_cohort(key, rr, SEEDS, knobs)
             launch(key, True, knobs, bool(q.get('until_toddler')))
         else:
             if key not in rr or not os.path.exists(os.path.join(rr[key]['out'], 'self.pt')): return note('continue: no saved self for', key)
@@ -236,7 +316,8 @@ def status():
     for p in living:                                                        # e.g. tonight's trial: shown, not steered
         if not any(os.path.realpath(r['out']) == p['out'] for r in rr.values()):
             x = run_info('seen', {'name': 'not from the lab: ' + (os.path.relpath(p['out'], '/app/workspace')), 'out': p['out'], 'world': p['world'], 'by': 'another script'}); x['out'] = p['out']; info.append(x)
-    doc = {'updated': time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime()), 'living': lv, 'runs': info,
+    cohorts = {k: {'members': [{'key': m, 'age': age_of(rr[m])} for m in r['members'] if m in rr], 'active': bool(r.get('active')), 'until': (r.get('knobs') or {}).get('until_age', DEFAULTS['until_age']), 'last': r.get('last')} for k, r in rr.items() if r.get('members')}
+    doc = {'updated': time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime()), 'living': lv, 'runs': info, 'cohorts': cohorts,
                     'settings': jread(SETTINGS, {}), 'defaults': DEFAULTS, 'knobs': {k: v[3] for k, v in labcontrol.KNOBS.items()}, 'ranges': {k: [v[1], v[2]] for k, v in labcontrol.KNOBS.items()},
                     'freeMB': free_mb(), 'diskGB': disk_used_gb(), 'play': dict(jread(os.path.join(EV, 'viewer', 'data', 'play', 'state.json'), {}), alive=bool(play_pid())), 'canStart': ok, 'why': why, 'notes': notes[-15:]}
     same = {k: v for k, v in doc.items() if k not in ('updated', 'freeMB')}; key = json.dumps(same, sort_keys=True, default=str)
@@ -317,6 +398,11 @@ if __name__ == '__main__':
         except Exception as e: print('sound collector failed', repr(e), flush=True)
         try: c1_due()
         except Exception as e: print('c1 failed', repr(e), flush=True)
+        try: cohort_tick()
+        except Exception as e: print('cohort failed', repr(e), flush=True)
+        try:
+            if time.time() - T_SEEDS[0] > 120: T_SEEDS[0] = time.time(); seeds_collect.write_if_changed()   # (16 Dec) the seeds side by side for viewer/seeds/
+        except Exception as e: print('seeds collect failed', repr(e), flush=True)
         try: status()
         except Exception as e: print('status failed', repr(e), flush=True)
         time.sleep(5)

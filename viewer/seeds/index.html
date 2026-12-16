@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>living-net: seeds</title>
+<style>
+  :root { --bg:#0f1317; --panel:#161c23; --panel2:#1c242d; --line:#2a333c; --text:#e8ebee; --dim:#8b96a1; --n1:#f0b429; --n2:#5aa9e6; --n3:#4cc38a; --bad:#e5484d; --chance:#6b7580; --born:#c084fc; }
+  * { box-sizing:border-box } html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif }
+  a { color:var(--n2); text-decoration:none } a:hover { text-decoration:underline }
+  header { position:sticky; top:0; z-index:5; backdrop-filter:blur(10px); background:rgba(15,19,23,.85); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center }
+  header h1 { margin:0; font-size:18px; font-weight:650; letter-spacing:.2px } header .sub { color:var(--dim); font-size:12px }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-left:auto } .chip { border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer }
+  .chip.on { border-color:var(--n1); color:var(--n1) } .chip.ghost { color:var(--dim); cursor:default }
+  main { max-width:1280px; margin:0 auto; padding:22px 24px 80px }
+  h2 { font-size:15px; font-weight:650; margin:28px 0 12px; color:var(--text) } h2 small { color:var(--dim); font-weight:400; margin-left:8px }
+  .seeds { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px }
+  .seed { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; position:relative; overflow:hidden }
+  .seed::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c) }
+  .seed .n { font-weight:700; font-size:13px; color:var(--c); letter-spacing:.4px } .seed .age { font-size:26px; font-weight:650; margin:4px 0 2px } .seed .age small { font-size:13px; color:var(--dim); font-weight:400 }
+  .seed .meta { color:var(--dim); font-size:12px; display:flex; gap:10px; flex-wrap:wrap } .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--dim); margin-right:5px; vertical-align:middle }
+  .dot.live { background:var(--n3); box-shadow:0 0 0 0 rgba(76,195,138,.6); animation:pulse 1.6s infinite } @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(76,195,138,.6)} 100%{box-shadow:0 0 0 9px rgba(76,195,138,0)} }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px 12px }
+  .card h3 { margin:0; font-size:13px; font-weight:650 } .card .def { color:var(--dim); font-size:12px; margin:2px 0 8px; min-height:16px }
+  svg { display:block; width:100%; height:120px; overflow:visible } .spark svg { height:54px }
+  .vals { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:8px; font-size:12px }
+  .pill { border-radius:8px; padding:3px 8px; background:var(--panel2); border:1px solid var(--line); font-variant-numeric:tabular-nums } .pill b { color:var(--c); font-weight:650; margin-right:4px }
+  .pill.mean { border-color:var(--text); } .pill.born { color:var(--born) } .pill.chance { color:var(--chance) }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--dim); font-size:12px; margin:6px 0 0 } .legend i { display:inline-block; width:18px; height:0; border-top:2px solid var(--c); vertical-align:middle; margin-right:6px } .legend i.dash { border-top-style:dashed } .legend i.dot { border-top-style:dotted }
+  table { border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums } th,td { padding:5px 8px; border-bottom:1px solid var(--line); text-align:right } th:first-child,td:first-child { text-align:left } th { color:var(--dim); font-weight:500 }
+  .toggle { margin-left:auto; display:flex; gap:6px } .toggle button { border:1px solid var(--line); background:var(--panel); color:var(--dim); border-radius:8px; padding:5px 10px; font-size:12px; cursor:pointer } .toggle button.on { color:var(--text); border-color:var(--text) }
+  .row { display:flex; align-items:center; gap:10px } .empty { color:var(--dim); padding:40px; text-align:center; border:1px dashed var(--line); border-radius:14px }
+  footer { color:var(--dim); font-size:12px; margin-top:34px; line-height:1.6 }
+</style></head><body>
+<header><div><h1>Seeds <span class="sub">the same life born three times, side by side</span></h1><div class="sub" id="upd"></div></div><div class="chips" id="chips"></div></header>
+<main id="main"><div class="empty">Loading…</div></main>
+<script>
+const $ = s => document.querySelector(s); const C = ['var(--n1)', 'var(--n2)', 'var(--n3)']; let D = null, cur = null, mode = 'charts';
+const f3 = v => v == null ? '–' : (Math.abs(v) >= 100 ? Math.round(v) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(3).replace(/0+$/, '').replace(/\.$/, ''));
+function stats(vs) { const h = vs.filter(v => v != null); if (!h.length) return null; return { mean: h.reduce((a, b) => a + b, 0) / h.length, min: Math.min(...h), max: Math.max(...h), n: h.length }; }
+function chart(series, opts) {                 // series: [{xs:[], ys:[]}] x3 ; opts: {chance, born, y01, days}
+  const W = 320, H = 110, L = 28, R = 6, T = 8, B = 20; const xs = [...new Set(series.flatMap(s => s.xs))].sort((a, b) => a - b); if (!xs.length) return '<svg viewBox="0 0 320 110"></svg>';
+  const allY = series.flatMap(s => s.ys).concat(opts.chance != null ? [opts.chance] : [], opts.born != null ? [opts.born] : []);
+  let y0 = 0, y1 = opts.y01 ? 1 : Math.max(...allY) * 1.08 || 1; if (!opts.y01 && Math.min(...allY) < 0) y0 = Math.min(...allY);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) === x0 ? x0 + 1 : Math.max(...xs);
+  const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B);
+  let g = '';
+  for (const t of (opts.y01 ? [0, .5, 1] : [y0, (y0 + y1) / 2, y1])) g += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 5}" y="${Y(t) + 4}" fill="var(--dim)" font-size="10" text-anchor="end">${f3(t)}</text>`;
+  for (const x of xs) g += `<text x="${X(x)}" y="${H - 5}" fill="var(--dim)" font-size="10" text-anchor="middle">${x}</text>`;
+  if (opts.chance != null) g += `<line x1="${L}" x2="${W - R}" y1="${Y(opts.chance)}" y2="${Y(opts.chance)}" stroke="var(--chance)" stroke-dasharray="5 4" stroke-width="1.3"><title>chance ${f3(opts.chance)}</title></line>`;
+  if (opts.born != null) g += `<line x1="${L}" x2="${W - R}" y1="${Y(opts.born)}" y2="${Y(opts.born)}" stroke="var(--born)" stroke-dasharray="2 4" stroke-width="1.5"><title>newborn self ${f3(opts.born)}</title></line>`;
+  series.forEach((s, i) => { if (!s.xs.length) return; const pts = s.xs.map((x, k) => `${X(x)},${Y(s.ys[k])}`); g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${C[i]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.xs.forEach((x, k) => g += `<circle cx="${X(x)}" cy="${Y(s.ys[k])}" r="3.2" fill="${C[i]}"><title>N${i + 1} day ${x}: ${f3(s.ys[k])}</title></circle>`); });
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}</svg>`;
+}
+function pills(vals, extra) { let h = vals.map((v, i) => `<span class="pill" style="--c:${C[i]}"><b>N${i + 1}</b>${f3(v)}</span>`).join(''); const s = stats(vals); if (s && s.n > 1) h += `<span class="pill mean">mean ${f3(s.mean)} · ${f3(s.min)} to ${f3(s.max)}</span>`; return h + (extra || ''); }
+function bornMean(row) { const c = D.controls || {}; const vs = Object.keys(c).filter(k => k.startsWith('born')).map(k => c[k][row]).filter(v => v != null); return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null; }
+function render() {
+  const co = D.cohorts.find(c => c.key === cur) || D.cohorts[0]; if (!co) { $('#main').innerHTML = '<div class="empty">No cohort yet. The first automatic cohort is born with the next new life; life 10 appears when its log is there.</div>'; return; }
+  cur = co.key; $('#chips').innerHTML = D.cohorts.map(c => `<button class="chip ${c.key === cur ? 'on' : ''}" data-k="${c.key}">${c.key}${c.auto ? '' : ' (by hand)'}</button>`).join('') + `<a class="chip" href="../">← viewer</a>`;
+  document.querySelectorAll('.chip[data-k]').forEach(b => b.onclick = () => { cur = b.dataset.k; render(); });
+  const M = co.members; let h = `<div class="row"><h2 style="margin-top:6px">${co.name}<small>${co.active ? 'living' : 'paused'} · to day ${co.until || '?'} · ${co.auto ? 'born by the lab controller, days in turn' : 'seeds 2 and 3 born by hand (queue.sh), life 10 first'}</small></h2></div>`;
+  h += `<div class="seeds">` + [0, 1, 2].map(i => { const m = M[i]; if (!m) return `<div class="seed" style="--c:${C[i]}"><div class="n">N${i + 1}</div><div class="age" style="color:var(--dim)">not born yet</div></div>`;
+    return `<div class="seed" style="--c:${C[i]}"><div class="n">N${i + 1} <span style="color:var(--dim);font-weight:400">seed ${m.seed} · ${m.key}</span></div><div class="age">day ${m.age} <small>${Object.keys(m.tests).length} test days</small></div><div class="meta"><span><i class="dot ${m.living ? 'live' : ''}"></i>${m.living ? 'living now' : m.exists ? (co.active ? 'waiting its turn' : 'paused') : 'not born yet'}</span><span>${m.moments.toLocaleString()} moments</span><span>${m.nightsKept}/${m.age} nights kept</span></div></div>`; }).join('') + `</div>`;
+  h += `<div class="row"><h2>The battery<small>every test day, N1 N2 N3; dashed = chance, dotted = the newborn self (controls)</small></h2><div class="toggle"><button class="${mode === 'charts' ? 'on' : ''}" data-m="charts">charts</button><button class="${mode === 'table' ? 'on' : ''}" data-m="table">table</button></div></div>`;
+  const days = [...new Set(M.flatMap(m => Object.keys(m.tests).map(Number)))].sort((a, b) => a - b);
+  if (mode === 'charts') {
+    h += '<div class="grid">' + D.rows.map(r => { const series = [0, 1, 2].map(i => { const m = M[i]; const xs = m ? days.filter(d => m.tests[d] && m.tests[d][r.key] != null) : []; return { xs, ys: xs.map(d => m.tests[d][r.key]) }; });
+      const last = days.length ? days[days.length - 1] : null; const lv = [0, 1, 2].map(i => M[i] && last != null && M[i].tests[last] ? M[i].tests[last][r.key] : null); const born = bornMean(r.key);
+      return `<div class="card"><h3>${r.key}</h3><div class="def">${r.label}</div>${chart(series, { chance: r.chance, born, y01: true })}<div class="vals">${last != null ? `<span style="color:var(--dim)">day ${last}:</span>` : ''}${pills(lv, (born != null ? `<span class="pill born">newborn ${f3(born)}</span>` : '') + (r.chance != null ? `<span class="pill chance">chance ${f3(r.chance)}</span>` : ''))}</div></div>`; }).join('') + '</div>';
+  } else {
+    h += '<div class="card" style="overflow-x:auto"><table><tr><th>row</th>' + days.map(d => `<th colspan="4">day ${d}</th>`).join('') + '</tr><tr><th></th>' + days.map(() => '<th>N1</th><th>N2</th><th>N3</th><th>mean · range</th>').join('') + '</tr>' +
+      D.rows.map(r => `<tr><td title="${r.label}">${r.key}${r.chance != null ? ` <span style="color:var(--chance)">(chance ${f3(r.chance)})</span>` : ''}</td>` + days.map(d => { const vs = [0, 1, 2].map(i => M[i] && M[i].tests[d] ? M[i].tests[d][r.key] : null); const s = stats(vs); return vs.map((v, i) => `<td style="color:${C[i]}">${f3(v)}</td>`).join('') + `<td>${s ? (s.n > 1 ? `${f3(s.mean)} · ${f3(s.min)}–${f3(s.max)}` : f3(s.mean)) : '–'}</td>`; }).join('') + '</tr>').join('') + '</table></div>';
+  }
+  const ldays = [...new Set(M.flatMap(m => Object.keys(m.ledger).map(Number)))].sort((a, b) => a - b);
+  if (ldays.length) {
+    h += `<h2>The lived days<small>the nightly ledger, counted from the frames; one point per day</small></h2><div class="grid">` + D.ledgerRows.map(r => { const series = [0, 1, 2].map(i => { const m = M[i]; const xs = m ? ldays.filter(d => m.ledger[d] && m.ledger[d][r.key] != null) : []; return { xs, ys: xs.map(d => m.ledger[d][r.key]) }; });
+      const last = ldays[ldays.length - 1]; const lv = [0, 1, 2].map(i => M[i] && M[i].ledger[last] ? M[i].ledger[last][r.key] : null);
+      return `<div class="card spark"><h3>${r.key}</h3><div class="def">${r.label}</div>${chart(series, { y01: r.key === 'selfShare' })}<div class="vals"><span style="color:var(--dim)">day ${last}:</span>${pills(lv)}</div></div>`; }).join('') + '</div>';
+  }
+  const ctl = Object.keys(D.controls || {}); if (ctl.length) h += `<h2>Controls<small>the same battery on a self that lived no day (born1, born2) and a second roll of the day-20 battery (self20-b2)</small></h2><div class="card" style="overflow-x:auto"><table><tr><th>row</th>${ctl.map(k => `<th>${k}</th>`).join('')}</tr>${D.rows.map(r => `<tr><td>${r.key}</td>${ctl.map(k => `<td>${f3(D.controls[k][r.key])}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  h += `<footer>Each seed is the same code, the same home, the same family schedule and the same battery, born with another roll of the dice (--seed): the initial weights not copied from the seed senses, the first day's exploration, the family's choices, the night's batches. The spread between N1, N2 and N3 is the error bar every comparison between lives is measured against. One battery item is 6 situations × 3–6 trials, so one trial moves a row by 0.06–0.17: read trends over test days, not single points. Definitions and the raw numbers: <a href="https://github.com/Wvdstoep/living-net" target="_blank">github.com/Wvdstoep/living-net</a> (lab/science).</footer>`;
+  $('#main').innerHTML = h; document.querySelectorAll('.toggle button').forEach(b => b.onclick = () => { mode = b.dataset.m; render(); });
+}
+async function load() { try { D = await (await fetch('../data/seeds.json?' + Date.now())).json(); $('#upd').textContent = 'updated ' + (D.updated || ''); render(); } catch (e) { $('#main').innerHTML = '<div class="empty">No seeds data yet (data/seeds.json).</div>'; } }
+load(); setInterval(load, 120000);
+</script></body></html>
