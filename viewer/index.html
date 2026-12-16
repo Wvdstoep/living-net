@@ -665,7 +665,7 @@ async function sndMissing(units) {                                 // (patch 15)
   return out; }
 async function sndFetch(list) {                                     // (patch 15) asks the pod's worker to bring those days' sound from the box; true when it is there
   const st = $('vidState'); let key = localStorage.getItem('labKey') || '';
-  if (!key) { key = prompt('Lab password: the sound of this day is on the storage box and is fetched for this video only') || ''; if (!key) { st.textContent = 'no password: no sound fetched'; return false; } localStorage.setItem('labKey', key); }
+  if (!key && !AUTH.user) { st.textContent = 'sign in in the Lab tab first: the sound of this day is on the storage box'; return false; }
   const byRun = {}; for (const x of list) (byRun[x.run] = byRun[x.run] || []).push(x.day);
   for (const run in byRun) { let r; try { r = await (await fetch('api/sound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, run, days: byRun[run] }) })).json(); } catch (e) { r = { ok: false, error: 'no answer from the viewer' }; }
     if (!r.ok) { st.textContent = 'sound not fetched: ' + (r.error || '?'); if (/password/.test(r.error || '')) localStorage.removeItem('labKey'); return false; } }
@@ -680,14 +680,14 @@ async function sndFetch(list) {                                     // (patch 15
     if (mm > 1800) { st.textContent = 'gave up waiting for the box after 30 minutes'; return false; } }
 }
 async function sndRelease() {                                       // (patch 15) after the video: the fetched sound goes off the server again (the worker deletes only what it fetched)
-  const list = REC.fetched || []; REC.fetched = null; if (!list.length) return; const key = localStorage.getItem('labKey') || ''; if (!key) return;
+  const list = REC.fetched || []; REC.fetched = null; if (!list.length) return; const key = localStorage.getItem('labKey') || ''; if (!key && !AUTH.user) return;
   const byRun = {}; for (const x of list) (byRun[x.run] = byRun[x.run] || []).push(x.day);
   for (const run in byRun) { try { await fetch('api/sound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, run, days: byRun[run], release: true }) }); } catch (e) {} }
   $('vidState').textContent += ' · the fetched sound is removed from the server again';
 }
 async function hlMake(list, force) {                                // (16 Dec) asks the pod (lab/hl_worker.py) to make them and waits; true when every day is there
   const st = $('hlState'); if (!list.length) { st.textContent = 'nothing to make'; return true; }
-  let key = localStorage.getItem('labKey') || ''; if (!key) { key = prompt('Lab password (the same as the Lab tab): making highlights calls DeepSeek through your Featherless token') || ''; if (!key) { st.textContent = 'no password, nothing made'; return false; } localStorage.setItem('labKey', key); }
+  let key = localStorage.getItem('labKey') || ''; if (!key && !AUTH.user) { st.textContent = 'sign in in the Lab tab first'; return false; }
   const byRun = {}; for (const x of list) (byRun[x.run] = byRun[x.run] || []).push(x.day);
   for (const run in byRun) { let r; try { r = await (await fetch('api/highlights', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, run, days: byRun[run], force: !!force }) })).json(); } catch (e) { r = { ok: false, error: 'no answer from the viewer' }; }
     if (!r.ok) { st.textContent = 'not queued: ' + (r.error || '?'); if (/password/.test(r.error || '')) localStorage.removeItem('labKey'); return false; } }
@@ -1138,8 +1138,8 @@ let liveT = null;
 
 // ------------------------------------------------------------ B: play mode - you are the person (school/play.py)
 let PL = { on: false, seq: 0, timer: null, state: null, frames: [] };
-async function playApi(body) { const key = localStorage.getItem('labKey') || ($('labKey') ? $('labKey').value.trim() : '');
-  if (!key) { playMsg('put your lab password in the Lab tab first'); return { ok: false }; }
+async function playApi(body) { const key = localStorage.getItem('labKey') || '';
+  if (!key && !AUTH.user) { playMsg('sign in in the Lab tab first'); return { ok: false }; }
   try { return await (await fetch('api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, ...body }) })).json(); } catch (e) { return { ok: false, error: 'no connection' }; } }
 function playMsg(t) { const el = $('playMsg'); if (el) el.textContent = t; }
 const cmd = (c, extra) => playApi({ action: 'cmd', cmd: c, ...(extra || {}) }).then(j => { if (!j.ok) playMsg('refused: ' + (j.error || '')); });
@@ -1264,8 +1264,29 @@ const NIGHTHELP = {
 let labS = null, labRun = null, labEdit = {}, labTimer = null;
 function labVal(k) { if (k in labEdit) return labEdit[k]; const r = labS && labS.runs.find(x => x.key === labRun), st = labS && labS.settings;
   if (st && st.run === labRun && k in st) return st[k]; if (r && r.knobs && k in r.knobs) return r.knobs[k]; return labS ? labS.defaults[k] : 0; }
+let AUTH = { signedUp: false, user: null }, authMsg = '';                 // (16 Dec) the owner's sign-in (server: /api/auth)
+async function authCall(body) { try { const r = await fetch('api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return await r.json(); } catch (e) { return { ok: false, error: 'could not reach the server' }; } }
+async function authState() { const j = await authCall({ action: 'state' }); if (j.ok) AUTH = { signedUp: j.signedUp, user: j.user }; return AUTH; }
+function authRow() {
+  if (AUTH.user) return `<div class="row">🔓 Signed in as <b>${esc(AUTH.user)}</b> <button id="authOut">sign out</button> <span id="labMsg" class="note">${esc(authMsg)}</span>
+    <details style="margin-left:auto"><summary class="note" style="cursor:pointer">change your password</summary><div class="row">Current <input type="password" id="authCur" size="14" autocomplete="current-password"> New <input type="password" id="authNew" size="14" autocomplete="new-password" placeholder="at least 10 characters"> again <input type="password" id="authNew2" size="14" autocomplete="new-password"> <button id="authPw">save</button></div><div class="note">Only a scrambled form (hash) is kept on the server. Other signed-in browsers are signed out.</div></details></div>`;
+  if (!AUTH.signedUp) return `<div class="card" style="margin:10px 0"><h3>Create the owner account (once)</h3><p class="note">The lab is yours alone: one account, made once; after that nobody can sign up again. You need the one-time setup code Claude gave you in the chat.</p>
+    <div class="row">Name <input type="text" id="authName" size="18" autocomplete="username"> Password <input type="password" id="authPw1" size="16" autocomplete="new-password" placeholder="at least 10 characters"> again <input type="password" id="authPw2" size="16" autocomplete="new-password"></div>
+    <div class="row">Setup code <input type="text" id="authCode" size="26" autocomplete="off"> <button class="go" id="authSignup">create the account</button> <span id="labMsg" class="note">${esc(authMsg)}</span></div></div>`;
+  return `<div class="row">🔒 Sign in: name <input type="text" id="authName" size="16" autocomplete="username"> password <input type="password" id="authPw1" size="16" autocomplete="current-password"> <button class="go" id="authIn">sign in</button> <span id="labMsg" class="note">${esc(authMsg)}</span></div>`;
+}
+function authWire() {
+  const done = async j => { authMsg = j.ok ? '' : ('refused: ' + (j.error || '?')); await authState(); labDraw(); };
+  if ($('authOut')) $('authOut').onclick = async () => { await authCall({ action: 'logout' }); authMsg = 'signed out'; privFiles = null; await authState(); labDraw(); };
+  if ($('authIn')) { const go = async () => done(await authCall({ action: 'login', name: $('authName').value, password: $('authPw1').value })); $('authIn').onclick = go; $('authPw1').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+  if ($('authSignup')) $('authSignup').onclick = async () => { if ($('authPw1').value !== $('authPw2').value) { authMsg = 'the two passwords differ'; labDraw(); return; }
+    done(await authCall({ action: 'signup', name: $('authName').value, password: $('authPw1').value, code: $('authCode').value })); };
+  if ($('authPw')) $('authPw').onclick = async () => { if ($('authNew').value !== $('authNew2').value) { authMsg = 'the two new passwords differ'; labDraw(); return; }
+    const j = await authCall({ action: 'passwd', password: $('authCur').value, newpw: $('authNew').value }); authMsg = j.ok ? 'password changed' : ('refused: ' + j.error); labDraw(); };
+}
+authState().then(() => { if (typeof labDraw === 'function' && labS) labDraw(); });
 async function labSend(action, extra) {
-  const key = $('labKey').value.trim(); localStorage.setItem('labKey', key);
+  const key = localStorage.getItem('labKey') || '';
   const settings = {}; LABK.forEach(k => settings[k] = labVal(k));
   $('labMsg').textContent = 'sending…';
   try { const r = await fetch('api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, action, run: labRun, settings, ...(extra || {}) }) });
@@ -1286,8 +1307,7 @@ function labDraw() {
   let h = `<h2>Lab — you set the knobs and start or stop the runs</h2>
   <div class="note">Changes reach a living run at the start of its <b>next day</b>. A stop ends it after the day it is living, with its self saved. One run at a time; every run has a memory limit. Status ${labS.updated}: ${labS.freeMB} MB memory free, workspace ${labS.diskGB} GB used. ${labS.living.length ? '<b class="chg">A run is living now' + (alive ? ' (this one)' : ' (another one: ' + labS.living.map(p => p.out.split('/').slice(-2).join('/')).join(', ') + ')') + '</b>' : 'Nothing is living now: you can start or continue a run.'}</div>
   ${labLiving()}
-  <div class="row">Lab password <input type="password" id="labKey" size="16" value="${localStorage.getItem('labKey') || ''}"> <button id="labCheck">check</button> <span id="labMsg" class="note"></span>
-    <details style="margin-left:auto"><summary class="note" style="cursor:pointer">set your own password</summary><div class="row">Current key or password: (the field on the left) · New password <input type="password" id="labNewPw" size="16" placeholder="at least 8 characters"> again <input type="password" id="labNewPw2" size="16"> <button id="labSetPw">save password</button></div><div class="note">Only a scrambled form (hash) of it is kept on the server; nobody can read it back, Claude neither. The old key stops working.</div></details></div>
+  ${authRow()}
   <div class="row">Run <select id="labRunSel">${runs.map(x => `<option value="${x.key === 'seen' ? 'seen:' + x.out : x.key}" ${(x.key === 'seen' ? 'seen:' + x.out : x.key) === labRun ? 'selected' : ''}>${x.name} — day ${x.age}${living.some(o => o.endsWith(x.out)) ? ' (living)' : ''}</option>`).join('')}</select></div>
   <div class="card" style="margin:10px 0"><h3>How the lab works</h3><div class="note" style="color:var(--text)">
     <p>A <b>run</b> is one life of the network, day after day. Each <b>day</b> it is carried through the home by a person: it sees, hears the names of things and rooms, tries to speak, and in the evening there are <b>switch lessons</b>; during the day <b>echo games</b> with its first words. Each <b>night</b> it sleeps: it replays everything it lived that day and learns from it. Every few days it takes a <b>test</b>.</p>
@@ -1313,12 +1333,13 @@ function labDraw() {
     <div class="row"><button class="go" id="labNew" ${labS.canStart ? '' : 'disabled'}>Start a new life</button></div>
     ${!labS.canStart ? `<div class="note">Cannot start now: ${labS.why}</div>` : ''}</div>
   ${labDaysCard(r)}
+  ${privCard()}
   <div class="card"><h3>Lab desk notes</h3><pre>${(labS.notes || []).slice().reverse().join('\n') || '—'}</pre></div></div>`;
-  const keep = $('labKey') ? $('labKey').value : null; $('lab').innerHTML = h; if (keep !== null) $('labKey').value = keep;
+  const keepN = $('authName') ? $('authName').value : null; $('lab').innerHTML = h; if (keepN !== null && $('authName')) $('authName').value = keepN;
   $('lab').querySelectorAll('[data-k]').forEach(el => el.oninput = () => { const k = el.dataset.k; labEdit[k] = el.type === 'checkbox' ? el.checked : (k === 'press_cost' ? +(+el.value).toFixed(2) : +el.value); el.parentElement.querySelector('span').textContent = el.type === 'checkbox' ? (el.checked ? 'on' : 'off') : labEdit[k]; el.parentElement.querySelector('span').className = 'chg'; });
   $('labRunSel').onchange = e => { labRun = e.target.value; labEdit = {}; labDraw(); };
-  $('labCheck').onclick = () => labSend('check');
-  $('labSetPw').onclick = async () => { const a = $('labNewPw').value, b = $('labNewPw2').value;
+  authWire(); privWire();
+  if (false) $('labSetPw').onclick = async () => { const a = $('labNewPw').value, b = $('labNewPw2').value;
     if (a.length < 8) { $('labMsg').textContent = 'the new password needs at least 8 characters'; return; } if (a !== b) { $('labMsg').textContent = 'the two new passwords differ'; return; }
     try { const r = await fetch('api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: $('labKey').value.trim(), action: 'setpw', newpw: a }) }); const j = await r.json();
       if (j.ok) { $('labKey').value = a; localStorage.setItem('labKey', a); $('labNewPw').value = $('labNewPw2').value = ''; $('labMsg').textContent = 'your password is saved: use it from now on'; } else $('labMsg').textContent = 'refused: ' + j.error; }
@@ -1328,6 +1349,27 @@ function labDraw() {
   if ($('labCont')) $('labCont').onclick = () => labSend('continue', { until_toddler: $('labTod').checked });
   $('labNew').onclick = () => { const name = $('labName').value.trim() || 'lab life'; if (confirm(`Start a new life “${name}” from day 1 with these knobs?`)) labSend('new', { name, until_toddler: $('labTod2').checked, run: undefined }); };
 }
+let privFiles = null, privMsg = '';                                   // (16 Dec) the owner's private publishing notes (not on GitHub)
+const PRIVHELP = { 'PUBLISH.md': 'the plan: name, ORCID, Zenodo DOI, arXiv or OSF, pre-registration', 'OSF.md': 'the OSF preprint form, every field ready to paste',
+  'ARXIV.md': 'the arXiv package: title, abstract, categories', 'RELEASE-v0.1.md': 'the GitHub release text (v0.1)', 'OUTREACH.md': 'who to write to, posts for X and Mastodon' };
+function privCard() {
+  const rows = (privFiles || []).map(f => `<tr><td><b>${esc(f.name)}</b><div class="note">${esc(PRIVHELP[f.name] || '')}</div></td><td class="note">${(f.size / 1024).toFixed(1)} KB · ${esc(f.mtime.slice(0, 16).replace('T', ' '))} UTC</td><td><button data-priv="${esc(f.name)}">⬇ download</button></td></tr>`).join('');
+  return `<div class="card"><h3>🔒 Your publishing notes (private)</h3><p class="note">Kept on your server only, not on GitHub. Your sign-in above opens them.</p>
+    <div class="row"><button id="privShow">${privFiles ? 'refresh the list' : 'show my notes'}</button>${privFiles && privFiles.length ? ' <button id="privAll">⬇ download all</button>' : ''} <span class="note">${esc(privMsg)}</span></div>
+    ${privFiles ? (privFiles.length ? `<table>${rows}</table>` : '<p class="note">No notes in the private folder.</p>') : ''}</div>`;
+}
+async function privCall(body) { const key = localStorage.getItem('labKey') || '';
+  if (!key && !AUTH.user) { privMsg = 'sign in first (above)'; labDraw(); return null; }
+  try { return await fetch('api/private', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key }, body)) }); }
+  catch (e) { privMsg = 'could not reach the server'; labDraw(); return null; } }
+async function privList() { const r = await privCall({}); if (!r) return; const j = await r.json().catch(() => ({}));
+  if (!j.ok) { privMsg = 'refused: ' + (j.error || r.status); privFiles = null; } else { privFiles = j.files; privMsg = ''; } labDraw(); }
+async function privGet(name) { const r = await privCall({ file: name }); if (!r) return;
+  if (!r.ok) { const j = await r.json().catch(() => ({})); privMsg = 'refused: ' + (j.error || r.status); labDraw(); return; }
+  const b = await r.blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function privWire() { if ($('privShow')) $('privShow').onclick = privList;
+  if ($('privAll')) $('privAll').onclick = async () => { for (const f of privFiles || []) { await privGet(f.name); await new Promise(r => setTimeout(r, 400)); } };
+  $('lab').querySelectorAll('[data-priv]').forEach(b => b.onclick = () => privGet(b.dataset.priv)); }
 function labLiving() {
   const L = labS.living || [];
   if (!L.length) return '<div class="card" style="margin:10px 0"><h3>Living now</h3><p class="note">No run is living. Continue one or start a new life below.</p></div>';

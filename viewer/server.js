@@ -13,6 +13,54 @@ function keyOk(given) {                                         // lab/.key hold
   if (k.startsWith('scrypt:')) { const [, salt, h] = k.split(':'); return same(hashPw(given, salt), h); }
   return same(given, k); }
 function same(a, b) { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); }
+const AUTHF = path.join(LAB, '.auth.json'), SIGNF = path.join(LAB, '.signup.json'), SESSF = path.join(LAB, '.sessions.json'), DAY = 86400000;
+function readJ(f) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } }
+function writeJ(f, o) { fs.writeFileSync(f + '.tmp', JSON.stringify(o), { mode: 0o600 }); fs.renameSync(f + '.tmp', f); }
+function sha(t) { return crypto.createHash('sha256').update(String(t)).digest('hex'); }
+let sessions = readJ(SESSF) || {};
+function account() { return readJ(AUTHF); }
+function cookieOf(req, name) { for (const part of String(req.headers.cookie || '').split(';')) { const i = part.indexOf('='); if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim(); } return ''; }
+function sessionUser(req) { const t = cookieOf(req, 'lnsess'); if (!t) return null; const s = sessions[sha(t)]; if (!s || s.exp < Date.now()) return null; return s.user; }
+function newSession(res, user) { const t = crypto.randomBytes(32).toString('hex'); const now = Date.now();
+  for (const k of Object.keys(sessions)) if (sessions[k].exp < now) delete sessions[k];
+  sessions[sha(t)] = { user, exp: now + 30 * DAY }; writeJ(SESSF, sessions);
+  res.setHeader('Set-Cookie', `lnsess=${t}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${30 * 86400}`); }
+function authOk(req, q) { if (sessionUser(req)) return true; return !account() && keyOk((q && q.key) || ''); }   // the old key only until the owner account exists
+function auth(req, res) {
+  let body = '';
+  req.on('data', c => { body += c; if (body.length > 4000) req.destroy(); });
+  req.on('end', () => {
+    const now = Date.now(); tries = tries.filter(t => now - t < 60000);
+    let q; try { q = JSON.parse(body || '{}'); } catch (e) { return send(res, 400, { ok: false, error: 'not json' }); }
+    const acc = account(), a = String(q.action || 'state');
+    if (a === 'state') return send(res, 200, { ok: true, signedUp: !!acc, user: sessionUser(req) });
+    if (a === 'logout') { const t = cookieOf(req, 'lnsess'); if (t) { delete sessions[sha(t)]; writeJ(SESSF, sessions); }
+      res.setHeader('Set-Cookie', 'lnsess=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0'); return send(res, 200, { ok: true }); }
+    if (tries.length >= 10) return send(res, 429, { ok: false, error: 'too many tries, wait a minute' });
+    const name = String(q.name || '').trim(), pw = String(q.password || '');
+    if (a === 'signup') {
+      if (acc) return send(res, 409, { ok: false, error: 'the owner account exists already: sign in' });
+      const sc = readJ(SIGNF); if (!sc || sc.exp < now) return send(res, 403, { ok: false, error: 'no valid setup code on the server (ask Claude for a new one)' });
+      if (!same(sha(String(q.code || '').trim()), sc.hash)) { tries.push(now); return send(res, 403, { ok: false, error: 'wrong setup code' }); }
+      if (!/^[\w .@-]{2,40}$/.test(name)) return send(res, 400, { ok: false, error: 'a name of 2 to 40 letters, digits, spaces, . @ - _' });
+      if (pw.length < 10 || pw.length > 200) return send(res, 400, { ok: false, error: 'the password needs at least 10 characters' });
+      const salt = crypto.randomBytes(16).toString('hex');
+      writeJ(AUTHF, { name, salt, hash: hashPw(pw, salt), created: new Date().toISOString() });
+      try { fs.unlinkSync(SIGNF); } catch (e) {}
+      newSession(res, name); return send(res, 200, { ok: true, user: name }); }
+    if (a === 'login') {
+      if (!acc) return send(res, 409, { ok: false, error: 'no account yet: sign up first' });
+      if (name.toLowerCase() !== String(acc.name).toLowerCase() || !same(hashPw(pw, acc.salt), acc.hash)) { tries.push(now); return send(res, 403, { ok: false, error: 'wrong name or password' }); }
+      newSession(res, acc.name); return send(res, 200, { ok: true, user: acc.name }); }
+    if (a === 'passwd') {
+      const u = sessionUser(req); if (!u || !acc) return send(res, 403, { ok: false, error: 'sign in first' });
+      if (!same(hashPw(pw, acc.salt), acc.hash)) { tries.push(now); return send(res, 403, { ok: false, error: 'the current password is wrong' }); }
+      const np = String(q.newpw || ''); if (np.length < 10 || np.length > 200) return send(res, 400, { ok: false, error: 'the new password needs at least 10 characters' });
+      const salt = crypto.randomBytes(16).toString('hex'); writeJ(AUTHF, Object.assign(acc, { salt, hash: hashPw(np, salt), changed: new Date().toISOString() }));
+      sessions = {}; newSession(res, acc.name); return send(res, 200, { ok: true }); }   // every other session ends with the old password
+    return send(res, 400, { ok: false, error: 'unknown action' });
+  });
+}
 function send(res, code, obj) { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' }); res.end(JSON.stringify(obj)); }
 function lab(req, res) {
   let body = '';
@@ -21,8 +69,9 @@ function lab(req, res) {
     const now = Date.now(); tries = tries.filter(t => now - t < 60000);
     if (tries.length >= 10) return send(res, 429, { ok: false, error: 'too many wrong keys, wait a minute' });
     let q; try { q = JSON.parse(body); } catch (e) { return send(res, 400, { ok: false, error: 'not json' }); }
-    if (!keyOk(q.key || '')) { tries.push(now); return send(res, 403, { ok: false, error: 'wrong lab key' }); }
+    if (!authOk(req, q)) { tries.push(now); return send(res, 403, { ok: false, error: account() ? 'sign in first (Lab tab)' : 'wrong lab key' }); }
     if (q.action === 'check') return send(res, 200, { ok: true });
+    if (q.action === 'setpw' && account()) return send(res, 400, { ok: false, error: 'use the account password change (Lab tab)' });
     if (q.action === 'setpw') {                                    // the person's own password replaces the key; only its hash is kept
       const pw = String(q.newpw || ''); if (pw.length < 8 || pw.length > 200) return send(res, 400, { ok: false, error: 'the new password needs at least 8 characters' });
       const salt = crypto.randomBytes(16).toString('hex'), f = path.join(LAB, '.key');
@@ -46,7 +95,7 @@ function highlights(req, res) {                                   // (16 Dec) {k
     const now = Date.now(); tries = tries.filter(t => now - t < 60000);
     if (tries.length >= 10) return send(res, 429, { ok: false, error: 'too many wrong keys, wait a minute' });
     let q; try { q = JSON.parse(body); } catch (e) { return send(res, 400, { ok: false, error: 'not json' }); }
-    if (!keyOk(q.key || '')) { tries.push(now); return send(res, 403, { ok: false, error: 'wrong lab password' }); }
+    if (!authOk(req, q)) { tries.push(now); return send(res, 403, { ok: false, error: account() ? 'sign in first (Lab tab)' : 'wrong lab password' }); }
     const run = String(q.run || '').slice(0, 60), days = (Array.isArray(q.days) ? q.days : []).map(Number).filter(d => Number.isInteger(d) && d > 0 && d < 10000).slice(0, 400);
     if (!/^[\w.-]+$/.test(run) || !days.length) return send(res, 400, { ok: false, error: 'which life and days?' });
     const r = { run, days, force: !!q.force, at: new Date().toISOString() };
@@ -61,7 +110,7 @@ function sound(req, res) {                                        // (16 Dec) {k
     const now = Date.now(); tries = tries.filter(t => now - t < 60000);
     if (tries.length >= 10) return send(res, 429, { ok: false, error: 'too many wrong keys, wait a minute' });
     let q; try { q = JSON.parse(body); } catch (e) { return send(res, 400, { ok: false, error: 'not json' }); }
-    if (!keyOk(q.key || '')) { tries.push(now); return send(res, 403, { ok: false, error: 'wrong lab password' }); }
+    if (!authOk(req, q)) { tries.push(now); return send(res, 403, { ok: false, error: account() ? 'sign in first (Lab tab)' : 'wrong lab password' }); }
     const run = String(q.run || '').slice(0, 60), days = (Array.isArray(q.days) ? q.days : []).map(Number).filter(d => Number.isInteger(d) && d > 0 && d < 10000).slice(0, 60);
     if (!/^[\w.-]+$/.test(run) || !days.length) return send(res, 400, { ok: false, error: 'which life and days?' });
     const r = { kind: q.release ? 'release' : 'sound', run, days, at: new Date().toISOString() };
@@ -69,9 +118,27 @@ function sound(req, res) {                                        // (16 Dec) {k
     fs.mkdir(path.join(LAB, 'hl', 'in'), { recursive: true }, () => fs.writeFile(f, JSON.stringify(r), err => err ? send(res, 500, { ok: false, error: 'could not write the request' }) : send(res, 200, { ok: true, queued: days.length })));
   });
 }
+const PRIV = path.join(root, '..', 'private', 'publish');           // (16 Dec) the owner's publishing notes: never served by GET, only here with the lab password
+function priv(req, res) {
+  let body = '';
+  req.on('data', c => { body += c; if (body.length > 4000) req.destroy(); });
+  req.on('end', () => {
+    const now = Date.now(); tries = tries.filter(t => now - t < 60000);
+    if (tries.length >= 10) return send(res, 429, { ok: false, error: 'too many wrong keys, wait a minute' });
+    let q; try { q = JSON.parse(body); } catch (e) { return send(res, 400, { ok: false, error: 'not json' }); }
+    if (!authOk(req, q)) { tries.push(now); return send(res, 403, { ok: false, error: account() ? 'sign in first (Lab tab)' : 'wrong lab password' }); }
+    let names = []; try { names = fs.readdirSync(PRIV).filter(n => /^[\w.-]+$/.test(n) && fs.statSync(path.join(PRIV, n)).isFile()).sort(); } catch (e) {}
+    if (!q.file) return send(res, 200, { ok: true, files: names.map(n => { const st = fs.statSync(path.join(PRIV, n)); return { name: n, size: st.size, mtime: st.mtime.toISOString() }; }) });
+    const n = String(q.file); if (!names.includes(n)) return send(res, 404, { ok: false, error: 'no such note' });
+    fs.readFile(path.join(PRIV, n), (err, buf) => { if (err) return send(res, 500, { ok: false, error: 'could not read it' });
+      res.writeHead(200, { 'Content-Type': n.endsWith('.md') ? 'text/markdown; charset=utf-8' : 'application/octet-stream', 'Content-Disposition': `attachment; filename="${n}"`, 'Cache-Control': 'no-store' }); res.end(buf); });
+  });
+}
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; if (p.endsWith('/')) p += 'index.html';   // (2026-12-13) /v2/ -> /v2/index.html
+  if (p === '/api/auth') { if (req.method === 'POST') return auth(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) sign-in: one owner account, one-time signup
   if (p === '/api/lab') { if (req.method === 'POST') return lab(req, res); res.writeHead(405); return res.end('POST only'); }
+  if (p === '/api/private') { if (req.method === 'POST') return priv(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) the owner's private publishing notes, lab password
   if (p === '/api/sound') { if (req.method === 'POST') return sound(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) the sound of a finished life, from the box for one video
   if (p === '/api/highlights') { if (req.method === 'POST') return highlights(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) the video panel asks for the highlights of chosen days
   const f = path.normalize(path.join(root, p));
