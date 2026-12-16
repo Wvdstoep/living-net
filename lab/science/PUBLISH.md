@@ -59,3 +59,7 @@ Sign in to Zenodo, GitHub releases, arXiv, ORCID or OSF as you, or ask an endors
 ## In one line
 
 Name + ORCID in the files (today), a Zenodo DOI from a GitHub release (today), arXiv with an endorser or OSF Preprints without one (this week), the life-11 plan registered on OSF (optional). After that, anyone who publishes from this repository without citing you is in breach of the licence and behind your dated record.
+
+## Status (16 Dec 2026, 21:4x UTC)
+
+Name, ORCID, Zenodo DOI (with CC BY 4.0 and the copyright line on the record) are done. The OSF preprint is prepared in `OSF.md` and waits for life 11's day 32 (about 18 Dec); `build_pdf.sh` renders the PDF with one title block and a footer carrying the DOI.
