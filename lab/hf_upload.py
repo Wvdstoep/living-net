@@ -54,7 +54,7 @@ def main():
     ops = [{'key': 'header', 'value': {'summary': a.message, 'description': ''}}]
     for p in files:
         rel = os.path.relpath(p, a.folder).replace(os.sep, '/'); size = os.path.getsize(p)
-        if size > 10 * 1024 * 1024 or p.endswith(('.pt', '.npz', '.bin', '.safetensors')):
+        if size > 10 * 1024 * 1024 or p.endswith(('.pt', '.npz', '.bin', '.safetensors', '.gz', '.parquet')):
             oid = sha256(p); print(f'LFS {rel} {size}'); lfs_upload(a.repo, a.type, token, p, oid, size, a.dry)
             ops.append({'key': 'lfsFile', 'value': {'path': rel, 'algo': 'sha256', 'oid': oid, 'size': size}})
         else:

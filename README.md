@@ -55,7 +55,7 @@ on those clips at night, so any word the parent uses can be heard and said later
 holds only the files that differ from `living-net11/`. Decisions: `lab/LIFE12-PLAN.md`; pre-registration: `lab/LIFE12-NOTES.md`.
 Tests: `living-net12/tests/test_organ12.py`, `test_mouth12.py`, `test_parent12.py`, `test_vocab12.py`, `test_tests12.py`.
 
-Weights of the selves (too large for GitHub) are published on Hugging Face as `Pietje/living-net`; `lab/hf/` holds the model card and loader,
+Weights of the selves (too large for GitHub) are published on Hugging Face as `Pietje/living-net`, and every life's days (moment by moment, without the eye pictures and without sound) as the dataset `Pietje/living-net-data` (built by `lab/build_hf_dataset.py`, card `lab/hf/README-data.md`); `lab/hf/` holds the model card and loader,
 `lab/hf_upload.py` the uploader (plain HTTP, no git-lfs needed).
 
 ## How a life is run
