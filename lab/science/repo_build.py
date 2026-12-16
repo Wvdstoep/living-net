@@ -27,7 +27,7 @@ for f in ('EVAL-RESULTS.md', 'EVAL-TABLE.md', 'REAL-DATA-PLAN.md'): shutil.copy(
 shutil.copy(f'{EV}/README.md', f'{R}/EVAL-README.md')
 for src, dst in (('README.md', 'README.md'), ('LICENSE', 'LICENSE'), ('CITATION.cff', 'CITATION.cff'), ('gitignore', '.gitignore')): shutil.copy(f'{EV}/lab/science/{src}', f'{R}/{dst}')
 # nothing private: fail loudly
-bad = [p for p in ('viewer/lab/.key', 'box/box.conf', 'datasets/speech', 'datasets/voices', 'viewer/v2/tex', 'real', 'datasets/panos.npz') if os.path.exists(f'{R}/{p}')]
+bad = [p for p in ('viewer/lab/.key', 'box/box.conf', 'datasets/speech', 'datasets/voices', 'viewer/v2/tex', 'real', 'datasets/panos.npz', 'private', 'lab/science/PUBLISH.md', 'lab/science/OSF.md', 'lab/science/ARXIV.md', 'lab/science/RELEASE-v0.1.md') if os.path.exists(f'{R}/{p}')]   # 16 Dec: the owner's publishing notes stay private (living-net-eval/private/publish)
 bad += [os.path.join(d, f) for d, _, fs in os.walk(f'{R}/viewer/data') for f in fs if f.startswith('day-') or f.endswith('.wav')]
 if bad: print('PRIVATE IN REPO:', bad); sys.exit(1)
 pat = re.compile(r'BEGIN (RSA|OPENSSH) PRIVATE KEY|ssh-rsa AAAA|sk-[A-Za-z0-9]{20}|BOX_PASS|password\s*[:=]\s*\S{6,}')
