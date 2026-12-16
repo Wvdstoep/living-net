@@ -39,11 +39,27 @@ function lab(req, res) {
     fs.mkdir(path.join(LAB, 'inbox'), { recursive: true }, () => fs.writeFile(f, JSON.stringify(r), err => err ? send(res, 500, { ok: false, error: 'could not write the request' }) : send(res, 200, { ok: true, queued: r.action })));
   });
 }
+function highlights(req, res) {                                   // (16 Dec) {key, run, days:[1,2,..], force} -> lab/hl/in/ for lab/hl_worker.py: one DeepSeek call + voice a day, only on a person's word
+  let body = '';
+  req.on('data', c => { body += c; if (body.length > 8000) req.destroy(); });
+  req.on('end', () => {
+    const now = Date.now(); tries = tries.filter(t => now - t < 60000);
+    if (tries.length >= 10) return send(res, 429, { ok: false, error: 'too many wrong keys, wait a minute' });
+    let q; try { q = JSON.parse(body); } catch (e) { return send(res, 400, { ok: false, error: 'not json' }); }
+    if (!keyOk(q.key || '')) { tries.push(now); return send(res, 403, { ok: false, error: 'wrong lab password' }); }
+    const run = String(q.run || '').slice(0, 60), days = (Array.isArray(q.days) ? q.days : []).map(Number).filter(d => Number.isInteger(d) && d > 0 && d < 10000).slice(0, 400);
+    if (!/^[\w.-]+$/.test(run) || !days.length) return send(res, 400, { ok: false, error: 'which life and days?' });
+    const r = { run, days, force: !!q.force, at: new Date().toISOString() };
+    const f = path.join(LAB, 'hl', 'in', now + '-' + crypto.randomBytes(3).toString('hex') + '.json');
+    fs.mkdir(path.join(LAB, 'hl', 'in'), { recursive: true }, () => fs.writeFile(f, JSON.stringify(r), err => err ? send(res, 500, { ok: false, error: 'could not write the request' }) : send(res, 200, { ok: true, queued: days.length })));
+  });
+}
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; if (p.endsWith('/')) p += 'index.html';   // (2026-12-13) /v2/ -> /v2/index.html
   if (p === '/api/lab') { if (req.method === 'POST') return lab(req, res); res.writeHead(405); return res.end('POST only'); }
+  if (p === '/api/highlights') { if (req.method === 'POST') return highlights(req, res); res.writeHead(405); return res.end('POST only'); }   // (16 Dec) the video panel asks for the highlights of chosen days
   const f = path.normalize(path.join(root, p));
-  if (!f.startsWith(root) || f.endsWith('server.js') || p.split('/').some(s => s.startsWith('.')) || p.startsWith('/lab/inbox') || p.startsWith('/lab/done') || p.startsWith('/lab/play')) { res.writeHead(404); return res.end('not found'); }
+  if (!f.startsWith(root) || f.endsWith('server.js') || p.split('/').some(s => s.startsWith('.')) || p.startsWith('/lab/inbox') || p.startsWith('/lab/done') || p.startsWith('/lab/play') || p.startsWith('/lab/hl')) { res.writeHead(404); return res.end('not found'); }
   fs.readFile(f, (err, buf) => {
     if (err) { res.writeHead(404); return res.end('not found'); }
     res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': p.startsWith('/vendor/') ? 'max-age=86400' : 'no-cache' });

@@ -143,7 +143,7 @@
       <label><input type="checkbox" id="vidFast" checked> fast: encode as fast as this computer renders, no playback meanwhile (Chrome / Edge; the file is chosen first and written while it goes)</label>
       <label><input type="checkbox" id="vidStream" checked> write straight to a file you choose first (else kept in memory until the end: fine for a few days)</label>
       frames/s <select id="vidFps"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select><br>
-      sound: <label><input type="checkbox" class="vidCh" value="ears"> its ears</label> <label><input type="checkbox" class="vidCh" value="narrator"> the narrator (highlights)</label> <label><input type="checkbox" class="vidCh" value="house" checked> the house</label> <label><input type="checkbox" class="vidCh" value="voice"> its voice</label> <label><input type="checkbox" class="vidCh" value="mind"> inner sound</label> <label><input type="checkbox" class="vidCh" value="thought"> thinking</label><br>
+      sound: <label><input type="checkbox" class="vidCh" value="ears"> its ears</label> <label><input type="checkbox" class="vidCh" value="house" checked> the house</label> <label><input type="checkbox" class="vidCh" value="voice"> its voice</label> <label><input type="checkbox" class="vidCh" value="mind"> inner sound</label> <label><input type="checkbox" class="vidCh" value="thought"> thinking</label><br>
       speed <select id="vidSpeed"><option value="1">1× (real time: a day ≈ 6 min)</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
       shape <select id="vidShape"><option value="16:9" selected>16:9 YouTube: telemetry left and right, the room in the centre</option><option value="9:16">9:16 Shorts / TikTok: telemetry above and under</option><option value="1:1">1:1 square: telemetry above and under</option><option value="shown">as shown: one column at the right</option></select>
       size <select id="vidSize"><option value="720" selected>720p</option><option value="1080">1080p</option></select>
@@ -151,6 +151,7 @@
       camera <select id="vidCam"><option value="follow" selected>follows the robot</option><option value="free">fixed: the whole home</option></select>
       zoom <select id="vidZoom"><option value="1">as now</option><option value="0.7" selected>closer (0.7)</option><option value="0.5">close (0.5)</option><option value="1.4">further (1.4)</option></select><br>
       <label title="lab/highlights.py finds the special moments of a day (lifts, the box, returns from memory, words understood, feeding, crying, conflicts, thinking first, the light) and writes an explainer and a narration for each"><b>highlights</b> <select id="vidHlMode"><option value="">none</option><option value="day">the whole day, with the explainer card and the narrator when a special moment happens</option><option value="only">only the special moments: a short video of them with explainer cards and the narrator</option></select> (from lab/highlights.py; a day without highlights yet: 'only' skips it, 'whole day' records it plain)</label><br>
+      <div class="row" style="margin:4px 0"><button id="vidMake" title="lab/highlights.py on the pod: one DeepSeek call through your Featherless token and the piper voice per day, about 20 s a day; only when you press this (or Record with highlights chosen). Shift-click remakes days that have them already.">✎ make the highlights for the chosen days</button><div class="note" id="hlState" style="margin-top:3px"></div></div>
       <label><input type="checkbox" id="vidText" checked> day, clock and words on the picture</label> <label><input type="checkbox" id="vidTele" checked> the network's telemetry beside it (eye, beliefs, feelings, decision, hand)</label><br>
       <button id="vidStart">● Record and download</button> <button id="vidStop" style="display:none">■ Stop (keeps what is recorded)</button>
       <div class="note" id="vidNote" style="margin:4px 0 0">The sounds are the same files the Sound menu plays; ticked ones are mixed. Its voice and its thinking sound only at the moments it spoke / thought, as in the player. At 2× the sound plays twice as fast.</div>
@@ -637,6 +638,31 @@ function recSave(blob, fname) { const a = document.createElement('a'); a.href = 
 async function recPreload(i, f) {                                 // fast mode: its eye pictures decoded before the moment is drawn
   for (const [k, b] of [['e', f.eye], ['i', f.ir]]) { if (!b || REC.imgs[k + i]) continue; const img = new Image(); img.src = 'data:image/png;base64,' + b; try { await img.decode(); } catch (e) {}
     const ks = Object.keys(REC.imgs); if (ks.length > 12) delete REC.imgs[ks[0]]; REC.imgs[k + i] = { img, ok: true }; } }
+async function hlMissing(units) {                                  // (16 Dec) the chosen recorded days that have no data/hl/<key>/day-NNN.json yet
+  const out = []; for (const u of units) { const m = u.self.match(/^live\/([^/]+)\/day-(\d+)$/); if (!m) continue;
+    let ok = false; try { ok = (await fetch(`data/hl/${m[1]}/day-${m[2]}.json`, { method: 'HEAD' })).ok; } catch (e) {} if (!ok) out.push({ run: m[1], day: +m[2] }); }
+  return out; }
+async function hlMake(list, force) {                                // (16 Dec) asks the pod (lab/hl_worker.py) to make them and waits; true when every day is there
+  const st = $('hlState'); if (!list.length) { st.textContent = 'nothing to make'; return true; }
+  let key = localStorage.getItem('labKey') || ''; if (!key) { key = prompt('Lab password (the same as the Lab tab): making highlights calls DeepSeek through your Featherless token') || ''; if (!key) { st.textContent = 'no password, nothing made'; return false; } localStorage.setItem('labKey', key); }
+  const byRun = {}; for (const x of list) (byRun[x.run] = byRun[x.run] || []).push(x.day);
+  for (const run in byRun) { let r; try { r = await (await fetch('api/highlights', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, run, days: byRun[run], force: !!force }) })).json(); } catch (e) { r = { ok: false, error: 'no answer from the viewer' }; }
+    if (!r.ok) { st.textContent = 'not queued: ' + (r.error || '?'); if (/password/.test(r.error || '')) localStorage.removeItem('labKey'); return false; } }
+  const t0 = Date.now(), total = list.length; st.textContent = `queued ${total} day${total > 1 ? 's' : ''} on the pod…`;
+  while (true) { await new Promise(r => setTimeout(r, 3000)); let q = null; try { q = await (await fetch('data/hl/status.json?' + Date.now())).json(); } catch (e) {}
+    const mm = Math.round((Date.now() - t0) / 1000);
+    if (!q) { st.textContent = `waiting for the pod's worker (lab/hl_worker.py)… ${mm}s`; if (mm > 120) { st.textContent = 'the pod\'s worker is not answering (is lab/hl_worker.py running?)'; return false; } continue; }
+    if (q.busy) { st.textContent = `${q.note || 'making'} · ${q.done || 0} of ${q.of || total} done · ${mm}s`; continue; }
+    const left = await hlMissing(list.map(x => ({ self: `live/${x.run}/day-${String(x.day).padStart(3, '0')}` })));
+    if (!left.length && !force) { st.textContent = `done: ${total} day${total > 1 ? 's' : ''} have their highlights (${mm}s)`; return true; }
+    if (q.last && q.last.ok && force) { st.textContent = `remade ${q.last.done} day${q.last.done > 1 ? 's' : ''} (${mm}s)`; return true; }
+    if (q.last && !q.last.ok) { st.textContent = 'failed: ' + (q.last.error || '?'); return false; }
+    if (mm > 1800) { st.textContent = 'gave up waiting after 30 minutes'; return false; } }
+}
+$('vidMake').onclick = async e => { const units = recUnits(); if (!units.length) { $('hlState').textContent = 'no days chosen'; return; }
+  const all = units.filter(u => /^live\/[^/]+\/day-\d+$/.test(u.self)).map(u => { const m = u.self.match(/^live\/([^/]+)\/day-(\d+)$/); return { run: m[1], day: +m[2] }; });
+  const list = e.shiftKey ? all : await hlMissing(units); if (!list.length) { $('hlState').textContent = all.length ? 'every chosen day has its highlights already (Shift-click to remake them)' : 'only recorded days (day-NNN) can have highlights'; return; }
+  $('vidMake').disabled = true; try { await hlMake(list, e.shiftKey); } finally { $('vidMake').disabled = false; } };
 async function hlPlan(u, n) {                                     // highlights mode: the segments of a unit from data/hl/<key>/day-NNN.json, each long enough for its narration
   const m = u.self.match(/^live\/([^/]+)\/(day-\d+)$/); if (!m) return null;
   let d; try { const r = await fetch(`data/hl/${m[1]}/${m[2]}.json`); if (!r.ok) return null; d = await r.json(); } catch (e) { return null; }
@@ -800,7 +826,8 @@ async function recLoadUnit(u) {                                   // load the se
 $('vidStart').onclick = async () => {
   if (REC.on || REC.fast || !S.ep) return; unlockAudio(); AC = AC || new AudioContext();
   const units = recUnits(); if (!units.length) { $('vidState').textContent = 'no days chosen'; return; }
-  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.hl = $('vidHlMode').value; REC.cap = null; REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value; REC.err = null; REC.handle = null; REC.rec = null;
+  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.hl = $('vidHlMode').value; if (REC.hl && !REC.chans.includes('narrator')) REC.chans.push('narrator'); REC.cap = null; REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value; REC.err = null; REC.handle = null; REC.rec = null;
+  if (REC.hl) { const miss = await hlMissing(units); if (miss.length && !(await hlMake(miss, false))) return; }
   const fast = $('vidFast').checked && 'VideoEncoder' in window && 'VideoFrame' in window;
   const name0 = (units[0].self.startsWith('live/') ? units[0].self.split('/')[1] : units[0].self).replace(/[^\w.-]+/g, '_');
   const dayOf = u => u.self.endsWith('/now') && S.data ? 'day-' + String(S.data.age_days).padStart(3, '0') : (u.self.match(/day-\d+/) || ['ep' + u.ep])[0];
