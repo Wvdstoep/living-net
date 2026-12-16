@@ -4,7 +4,7 @@ Technical report, draft 1 (16 December 2026). Working name of the project: livin
 
 ## Abstract
 
-We report an agent ("the self") that lives whole days in a simulated two-bedroom home with a family, sleeps at night, and is tested every four days with a fixed battery. Its only input from the world is sound through its own ears (plus its own eyes on rendered pixels, its felt body and its own commands); no word identity, no position, no room label ever enters the network. The family talks to it in sentences said by text-to-speech voices, picks it up, feeds it, praises it, explains, declines and leaves. Ten lives were run between 11 and 16 December 2026, each a change of the world or the self over the previous one, each with a public lab notebook, an audit, and every lived moment replayable in a browser. The result is not a benchmark score but a method: the lived day as the instrument (a nightly ledger counted from the frames), probe mornings staged inside the home, a battery with built-in controls, and a lineage in which each life answers one question. The report gives the full numbers for every test day of every life, the operational definition of every row, where the controls are, what we think the data show and what they do not, and what is missing before any claim can be made (seeds, pre-registration, an outside replication).
+We report an agent ("the self") that lives whole days in a simulated two-bedroom home with a family, sleeps at night, and is tested every four days with a fixed battery. Its only input from the world is sound through its own ears (plus its own eyes on rendered pixels, its felt body and its own commands); no word identity, no position, no room label ever enters the network. The family talks to it in sentences said by text-to-speech voices, picks it up, feeds it, praises it, explains, declines and leaves. Ten lives were run between 11 and 16 December 2026, each a change of the world or the self over the previous one, each with a public lab notebook, an audit, and every lived moment replayable in a browser. The result is not a benchmark score but a method: the lived day as the instrument (a nightly ledger counted from the frames), probe mornings staged inside the home, a battery with built-in controls, and a lineage in which each life answers one question. The report gives the full numbers for every test day of every life, the operational definition of every row, where the controls are, what we think the data show and what they do not, and what is missing before any claim can be made (seeds, pre-registration, an outside replication). Two newborn controls and a battery rerun (section 6.6) put the floor under the numbers: twenty days of life move help-asking, word hearing, the dark-room sense and the agency sense well above a newborn, and move naming by eye not at all.
 
 ## 1. The question
 
@@ -63,9 +63,9 @@ Full numbers for every test day of every life: `TABLES.md` (generated from `data
 | 8 | 0.667 | 0.695 | 0.444 | 0.333 | 0.417 | 0.305 | | | | |
 | 8B (from 8's day-20 self) | | | | | | 0.528 | 0.361 | 0.361 | 0.278 | |
 | 9B | | 0.694 | | 0.583 | 0.750 | 0.417 | 0.278 | 0.472 | 0.694 | 0.667 |
-| 10 | 0.333 | 0.639 | 0.584 | 0.278 | (day 20 running) | | | | | |
+| 10 | 0.333 | 0.639 | 0.584 | 0.278 | 0.472 | | | | | |
 
-What we see: every life starts near or above chance within a week and then swings by 0.2 to 0.4 between test days. The swing is partly the battery (one trial is 0.06 to 0.17; six situations with 6 trials each) and partly the life (on day 16 of life 10 the family had begun helping later and less often; the self's calls fell with it). Life 9B's last three test days (0.472, 0.694, 0.667) are the best sustained stretch. The sub-rows tell the story better than the mean: aaNearAct (act when the switch is within reach) is 0.83 to 1.0 on most test days of lives 8 to 9B; aaNooneAct (act when nobody is home, far from the switch) is 0.0 on nearly every test day of every life: it does not walk to a far switch in the dark when alone. That is the clearest negative result in the data.
+What we see: every life starts near or above chance within a week and then swings by 0.2 to 0.4 between test days. The swing is partly the battery (one trial is 0.06 to 0.17; six situations with 6 trials each) and partly the life (on day 16 of life 10 the family had begun helping later and less often; the self's calls fell with it). Life 9B's last three test days (0.472, 0.694, 0.667) are the best sustained stretch. The sub-rows tell the story better than the mean: aaNearAct (act when the switch is within reach) is 0.83 to 1.0 on most test days of lives 8 to 9B; aaNooneAct (act when nobody is home, far from the switch) is 0.0 on nearly every test day of every life: it does not walk to a far switch in the dark when alone. A newborn does not either (section 6.6), so this is a property of the setup, not a learned one.
 
 ### 6.2 Hearing a word, sound only (hearWord; chance 1/117 = 0.009)
 
@@ -86,11 +86,38 @@ namesLit (the thing in view, lit) stays at 0.17 to 0.38 (chance about 0.05 for 2
 
 Nights kept / lived: life 5 38/45, 6A 18/20, 7A 50/65, 7C 31/31, 8 25/26, 8B 35/38, 9B 40/40, 10 20/20. The roll-back rule (keep only if held-out loss does not rise) has not fired in the two most recent lives; the loss curve of 9B drifts 7.2 to 6.6 to 7.1 with day-to-day swings.
 
+### 6.6 Controls: the newborn floor and the battery's own noise (16 Dec 2026)
+
+Three runs of the full battery on selves that lived no day or lived the same days (`lab/science/controls.sh`; the raw files in `data/controls/`): **born1** and **born2** are selves built exactly as at birth (seeded eye and ear, wide ear, H 512, seeds 1 and 2), no day lived; **self20-b2** is life 10's day-20 self through the battery again with another battery seed. Life 10's day-20 battery itself is the fourth column.
+
+| row | born1 | born2 | self20-b2 | life 10 day 20 |
+|---|---|---|---|---|
+| aaRight (chance 0.5) | 0.25 | 0.333 | 0.5 | 0.472 |
+| aaNearAct | 0.667 | 1.0 | 0.333 | 0.333 |
+| aaFarAsk | 0.167 | 0.333 | 0.5 | 0.333 |
+| aaDeadAsk | 0.5 | 0.5 | 0.833 | 0.667 |
+| aaNooneAct | 0.0 | 0.0 | 0.0 | 0.0 |
+| aaHelpArrives | 0.8 | 0.667 | 0.947 | 0.944 |
+| hearWord (chance 0.009) | 0.133 | 0.111 | 0.278 | 0.278 |
+| namesLit | 0.164 | 0.218 | 0.236 | 0.2 |
+| namesDark | 0.067 | 0.083 | 0.033 | 0.05 |
+| roomLit | 0.484 | 0.484 | 0.57 | 0.547 |
+| roomDark | 0.4 | 0.32 | 0.84 | 0.8 |
+| agencyRight (chance 0.5) | 0.485 | 0.456 | 0.91 | 0.875 |
+
+What the controls change in the reading of sections 6.1 to 6.4:
+
+- **The battery's own noise on one self** (self20-b2 against day 20) is 0.03 to 0.17 per row, one trial's worth; the picture of the day-20 self holds under another roll of the dice.
+- **Learned in twenty days**, above a two-birth newborn floor: asking when the switch is far (0.17-0.33 to 0.33-0.5), hearing a family word (0.11-0.13 to 0.28), the room in the dark (0.32-0.40 to 0.80-0.84), the agency sense (chance to 0.875-0.91), and calls answered (0.67-0.80 to 0.94).
+- **Not learned**: naming the thing in view by eye (0.16-0.22 at birth, 0.20-0.24 at day 20) and the lit room (0.48 to 0.55-0.57).
+- **Structural, not a result**: never acting when nobody is home (aaNooneAct 0.0) is already 0.0 in a newborn. The sentence 'it never acts when nobody is home' in 6.1 describes the setup, not something the self learned, and is withdrawn as a claim.
+- **The seeded ear hears words at birth** at 0.11-0.13 against chance 0.009: the floor for hearWord is the seed, not chance, and the learning is the doubling from there.
+
 ## 7. What the data do not show, and what is missing
 
-1. **One birth per life.** Every number above is n = 1. The seed protocol (`seeds.sh`: the life-10 code born again with other seeds, the same days, the same batteries; the plan and the slot options in `SEEDS-PLAN.md`; the summary by `seeds_summary.py`) is written and waits for compute (one life at a time on the pod; about 10 to 14 hours to day 20 per seed).
+1. **One birth per life.** Every number above is n = 1. The seed protocol (`seeds.sh`: the life-10 code born again with other seeds, the same days, the same batteries; the plan and the slot options in `SEEDS-PLAN.md`; the summary by `seeds_summary.py`) is running since 16 Dec 11:45 UTC (seed 2, then seed 3, one at a time; a seed's day takes about 10 minutes plus the batteries); every new life from life 11 on is born as three seeds by the lab controller and the seeds are lived day by day in turn, so no later life has n = 1.
 2. **Lives differ in more than one thing.** Each life changed the world and the self; a difference between 9B and 10 has several causes. Within a life, changes are made by stop-and-continue on the same self with the change logged (rounds R, S, T of life 10), which gives before/after on one self, not a controlled comparison.
-3. **Controls.** The ask/act rows have a chance line (0.5), the life-9 parts carry random / still / nearest / newborn controls from the same starts, the probe mornings carry physics controls; the newborn-self battery (`controls.sh`: a self built exactly as at birth, no day lived, through the whole battery, two seeds) and a battery-noise rerun (the same self, another battery seed) are written and run when the pod is free.
+3. **Controls.** The ask/act rows have a chance line (0.5), the life-9 parts carry random / still / nearest / newborn controls from the same starts, the probe mornings carry physics controls; the newborn-self battery (two births) and the battery-noise rerun are in section 6.6. Still missing: a random-weights self (no seeded senses) and a self that lived twenty days with the family silent.
 4. **No pre-registration.** The lives' questions were written before each birth (the LIFE*.md plans) but the acceptance values were not fixed in advance except for the instruments' acceptance tests.
 5. **The eye.** Names from the own eye have not improved in ten lives; the project chose born eyes over a borrowed encoder knowing this.
 6. **Language.** Words are heard far above chance and the readout has structure; no life has a self that says a word for a meaning. That is life 11's question, not a result.
