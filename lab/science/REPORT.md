@@ -146,25 +146,25 @@ The project sits between four literatures and borrows its questions from each.
 
 References
 
-- Asada, M., Hosoda, K., Kuniyoshi, Y., Ishiguro, H., Inui, T., Yoshikawa, Y., Ogino, M., Yoshida, C. (2009). Cognitive developmental robotics: a survey. IEEE Transactions on Autonomous Mental Development 1(1), 12-34.
-- Cangelosi, A., Schlesinger, M. (2015). Developmental Robotics: From Babies to Robots. MIT Press.
+- Asada, M., Hosoda, K., Kuniyoshi, Y., Ishiguro, H., Inui, T., Yoshikawa, Y., Ogino, M., Yoshida, C. (2009). Cognitive developmental robotics: a survey. IEEE Transactions on Autonomous Mental Development 1(1), 12-34. doi:10.1109/TAMD.2009.2021702
+- Cangelosi, A., Schlesinger, M. (2015). Developmental Robotics: From Babies to Robots. MIT Press. ISBN 9780262028011
 - Defossez, A., Mazare, L., Orsini, M., Royer, A., Perez, P., Jegou, H., Grave, E., Zeghidour, N. (2024). Moshi: a speech-text foundation model for real-time dialogue. arXiv:2410.00037.
-- Hafner, D., Lillicrap, T., Ba, J., Norouzi, M. (2020). Dream to control: learning behaviors by latent imagination. ICLR 2020. Hafner, D., Pasukonis, J., Ba, J., Lillicrap, T. (2023). Mastering diverse domains through world models. arXiv:2301.04104.
-- Kuhl, P. K. (2004). Early language acquisition: cracking the speech code. Nature Reviews Neuroscience 5, 831-843.
-- LeCun, Y. (2022). A path towards autonomous machine intelligence. OpenReview, version 0.9.2.
-- Metta, G., Natale, L., Nori, F., Sandini, G., Vernon, D., Fadiga, L., von Hofsten, C., Rosander, K., Lopes, M., Santos-Victor, J., Bernardino, A., Montesano, L. (2010). The iCub humanoid robot: an open-systems platform for research in cognitive development. Neural Networks 23(8-9), 1125-1134.
-- Orhan, A. E., Gupta, V. V., Lake, B. M. (2020). Self-supervised learning through the eyes of a child. NeurIPS 2020.
-- Oudeyer, P.-Y., Kaplan, F., Hafner, V. V. (2007). Intrinsic motivation systems for autonomous mental development. IEEE Transactions on Evolutionary Computation 11(2), 265-286.
-- Oudeyer, P.-Y., Smith, L. B. (2016). How evolution may work through curiosity-driven developmental process. Topics in Cognitive Science 8(2), 492-502.
-- Piaget, J. (1952). The Origins of Intelligence in Children. International Universities Press (original 1936).
-- Schmidhuber, J. (1991). A possibility for implementing curiosity and boredom in model-building neural controllers. From Animals to Animats: SAB 1991, 222-227.
-- Smith, L., Gasser, M. (2005). The development of embodied cognition: six lessons from babies. Artificial Life 11(1-2), 13-29.
-- Stanley, K. O., Lehman, J., Soros, L. (2017). Open-endedness: the last grand challenge you've never heard of. O'Reilly Radar.
-- Sullivan, J., Mei, M., Perfors, A., Wojcik, E., Frank, M. C. (2021). SAYCam: a large, longitudinal audiovisual dataset recorded from the infant's perspective. Open Mind 5, 20-29.
-- Tomasello, M. (2003). Constructing a Language: A Usage-Based Theory of Language Acquisition. Harvard University Press.
-- Vong, W. K., Wang, W., Orhan, A. E., Lake, B. M. (2024). Grounded language acquisition through the eyes and ears of a single child. Science 383(6682), 504-511.
+- Hafner, D., Lillicrap, T., Ba, J., Norouzi, M. (2020). Dream to control: learning behaviors by latent imagination. ICLR 2020 (arXiv:1912.01603). Hafner, D., Pasukonis, J., Ba, J., Lillicrap, T. (2023). Mastering diverse domains through world models. arXiv:2301.04104.
+- Kuhl, P. K. (2004). Early language acquisition: cracking the speech code. Nature Reviews Neuroscience 5, 831-843. doi:10.1038/nrn1533
+- LeCun, Y. (2022). A path towards autonomous machine intelligence. OpenReview, version 0.9.2, 27 June 2022 (openreview.net/forum?id=BZ5a1r-kVsf).
+- Metta, G., Natale, L., Nori, F., Sandini, G., Vernon, D., Fadiga, L., von Hofsten, C., Rosander, K., Lopes, M., Santos-Victor, J., Bernardino, A., Montesano, L. (2010). The iCub humanoid robot: an open-systems platform for research in cognitive development. Neural Networks 23(8-9), 1125-1134. doi:10.1016/j.neunet.2010.08.010
+- Orhan, A. E., Gupta, V. V., Lake, B. M. (2020). Self-supervised learning through the eyes of a child. NeurIPS 2020 (arXiv:2007.16189).
+- Oudeyer, P.-Y., Kaplan, F., Hafner, V. V. (2007). Intrinsic motivation systems for autonomous mental development. IEEE Transactions on Evolutionary Computation 11(2), 265-286. doi:10.1109/TEVC.2006.890271
+- Oudeyer, P.-Y., Smith, L. B. (2016). How evolution may work through curiosity-driven developmental process. Topics in Cognitive Science 8(2), 492-502. doi:10.1111/tops.12196
+- Piaget, J. (1952). The Origins of Intelligence in Children. International Universities Press, translated by Margaret Cook (original: La naissance de l'intelligence chez l'enfant, 1936).
+- Schmidhuber, J. (1991). A possibility for implementing curiosity and boredom in model-building neural controllers. From Animals to Animats: Proceedings of the First International Conference on Simulation of Adaptive Behavior (Meyer and Wilson, eds.), MIT Press, 222-227.
+- Smith, L., Gasser, M. (2005). The development of embodied cognition: six lessons from babies. Artificial Life 11(1-2), 13-29. doi:10.1162/1064546053278973
+- Stanley, K. O., Lehman, J., Soros, L. (2017). Open-endedness: the last grand challenge you've never heard of. O'Reilly Radar, 19 December 2017.
+- Sullivan, J., Mei, M., Perfors, A., Wojcik, E., Frank, M. C. (2021). SAYCam: a large, longitudinal audiovisual dataset recorded from the infant's perspective. Open Mind 5, 20-29. doi:10.1162/opmi_a_00039
+- Tomasello, M. (2003). Constructing a Language: A Usage-Based Theory of Language Acquisition. Harvard University Press. ISBN 0674010302
+- Vong, W. K., Wang, W., Orhan, A. E., Lake, B. M. (2024). Grounded language acquisition through the eyes and ears of a single child. Science 383(6682), 504-511. doi:10.1126/science.adi1374
 
-The reference list was written from memory of the literature and checked for author, venue and year as far as the authors could; a reader who finds an error is asked to open an issue on the repository.
+Every entry of this list was checked on 16 December 2026 against the publisher's, the proceedings' or arXiv's record (authors, title, venue, year, pages, identifier); a reader who still finds an error is asked to open an issue on the repository.
 
 ## 10. How to read the notebook
 

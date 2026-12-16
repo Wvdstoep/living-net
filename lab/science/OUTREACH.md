@@ -10,7 +10,7 @@ We raised one recurrent network through ten simulated lives in a four-room home 
 
 - Category: cs.AI (cross-list cs.RO, cs.NE). Title as in REPORT.md. Abstract: REPORT.md 'Abstract' (under 1920 characters).
 - Build the PDF: `pandoc lab/science/REPORT.md -o report.pdf --pdf-engine=xelatex -V geometry:margin=2.5cm` (or submit the Markdown rendered through any editor). arXiv asks for an endorsement for a first submission in cs.AI; a person from one of the groups below can give it after reading the report.
-- Before submitting: fill section 9 with citations (Oudeyer & Kaplan 2007; Cangelosi & Schlesinger 2015; Vong et al. 2024 Science; Orhan & Lake 2024; Défossez et al. 2024 Moshi; Hafner et al. 2023 DreamerV3; Bardes et al. 2024 V-JEPA), and the seeds and controls results once they exist.
+- Section 9 (related work, 17 references) is written and every reference was checked against its record on 16 Dec 2026; the controls are in section 6.6. Before submitting: add the three-seed results of life 10 (SEEDS.md, expected 17 Dec) to section 6 and the abstract, and re-render the PDF.
 
 ## A DOI without waiting for arXiv (Zenodo)
 
