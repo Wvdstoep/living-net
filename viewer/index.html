@@ -152,6 +152,11 @@
       zoom <select id="vidZoom"><option value="1">as now</option><option value="0.7" selected>closer (0.7)</option><option value="0.5">close (0.5)</option><option value="1.4">further (1.4)</option></select><br>
       <label title="lab/highlights.py finds the special moments of a day (lifts, the box, returns from memory, words understood, feeding, crying, conflicts, thinking first, the light) and writes an explainer and a narration for each"><b>highlights</b> <select id="vidHlMode"><option value="">none</option><option value="day">the whole day, with the explainer card and the narrator when a special moment happens</option><option value="only">only the special moments: a short video of them with explainer cards and the narrator</option></select> (from lab/highlights.py; a day without highlights yet: 'only' skips it, 'whole day' records it plain)</label><br>
       <div class="row" style="margin:4px 0"><button id="vidMake" title="lab/highlights.py on the pod: one DeepSeek call through your Featherless token and the piper voice per day, about 20 s a day; only when you press this (or Record with highlights chosen). Shift-click remakes days that have them already.">✎ make the highlights for the chosen days</button><div class="note" id="hlState" style="margin-top:3px"></div></div>
+      <div id="hlSocial" style="display:none;margin:4px 0;border:1px solid #2a323a;border-radius:6px;padding:6px"><b>for the upload page</b> <span class="note" id="hlSocialDay"></span><br>
+        <div class="row" style="margin:3px 0"><input id="hlTitle" readonly style="width:78%"> <button class="hlCopy" data-for="hlTitle">copy</button></div>
+        <div class="row" style="margin:3px 0"><textarea id="hlDesc" readonly rows="4" style="width:78%;resize:vertical"></textarea> <button class="hlCopy" data-for="hlDesc">copy</button></div>
+        <div class="row" style="margin:3px 0"><input id="hlTags" readonly style="width:78%"> <button class="hlCopy" data-for="hlTags">copy</button></div>
+        <div class="row" style="margin:3px 0"><button class="hlCopy" data-for="all">copy all three</button> <span class="note" id="hlCopied"></span></div></div>
       <label><input type="checkbox" id="vidText" checked> day, clock and words on the picture</label> <label><input type="checkbox" id="vidTele" checked> the network's telemetry beside it (eye, beliefs, feelings, decision, hand)</label><br>
       <button id="vidStart">● Record and download</button> <button id="vidStop" style="display:none">■ Stop (keeps what is recorded)</button>
       <div class="note" id="vidNote" style="margin:4px 0 0">The sounds are the same files the Sound menu plays; ticked ones are mixed. Its voice and its thinking sound only at the moments it spoke / thought, as in the player. At 2× the sound plays twice as fast.</div>
@@ -638,6 +643,16 @@ function recSave(blob, fname) { const a = document.createElement('a'); a.href = 
 async function recPreload(i, f) {                                 // fast mode: its eye pictures decoded before the moment is drawn
   for (const [k, b] of [['e', f.eye], ['i', f.ir]]) { if (!b || REC.imgs[k + i]) continue; const img = new Image(); img.src = 'data:image/png;base64,' + b; try { await img.decode(); } catch (e) {}
     const ks = Object.keys(REC.imgs); if (ks.length > 12) delete REC.imgs[ks[0]]; REC.imgs[k + i] = { img, ok: true }; } }
+async function hlSocial() {                                         // (patch 12) the chosen first day's title / description / hashtags, if it has highlights
+  const box = $('hlSocial'); const units = recUnits(); const u = units.find(x => /^live\/[^/]+\/day-\d+$/.test(x.self)); if (!u) { box.style.display = 'none'; return; }
+  const m = u.self.match(/^live\/([^/]+)\/(day-\d+)$/); let d = null; try { const r = await fetch(`data/hl/${m[1]}/${m[2]}.json`); if (r.ok) d = await r.json(); } catch (e) {}
+  if (!d || !d.social) { box.style.display = 'none'; return; }
+  const so = d.social; $('hlTitle').value = so.title || ''; $('hlDesc').value = so.description || ''; $('hlTags').value = (so.hashtags || []).join(' ');
+  $('hlSocialDay').textContent = `${d.life}, day ${d.day}` + (units.length > 1 ? ' (the first chosen day)' : '') + (d.by === 'template' ? ' · plain template, no model' : ''); $('hlCopied').textContent = ''; box.style.display = '';
+}
+document.querySelectorAll('.hlCopy').forEach(b => b.onclick = async () => { const k = b.dataset.for; const t = k === 'all' ? `${$('hlTitle').value}\n\n${$('hlDesc').value}\n\n${$('hlTags').value}` : $(k).value;
+  try { await navigator.clipboard.writeText(t); $('hlCopied').textContent = 'copied'; } catch (e) { const el = k === 'all' ? $('hlDesc') : $(k); el.select(); document.execCommand('copy'); $('hlCopied').textContent = 'copied'; } });
+$('vidFrom').addEventListener('change', hlSocial); $('vidTo').addEventListener('change', hlSocial); $('vidLife').addEventListener('change', () => setTimeout(hlSocial, 50)); $('vidBtn').addEventListener('click', () => setTimeout(hlSocial, 50));
 async function hlMissing(units) {                                  // (16 Dec) the chosen recorded days that have no data/hl/<key>/day-NNN.json yet
   const out = []; for (const u of units) { const m = u.self.match(/^live\/([^/]+)\/day-(\d+)$/); if (!m) continue;
     let ok = false; try { ok = (await fetch(`data/hl/${m[1]}/day-${m[2]}.json`, { method: 'HEAD' })).ok; } catch (e) {} if (!ok) out.push({ run: m[1], day: +m[2] }); }
@@ -654,8 +669,8 @@ async function hlMake(list, force) {                                // (16 Dec) 
     if (!q) { st.textContent = `waiting for the pod's worker (lab/hl_worker.py)… ${mm}s`; if (mm > 120) { st.textContent = 'the pod\'s worker is not answering (is lab/hl_worker.py running?)'; return false; } continue; }
     if (q.busy) { st.textContent = `${q.note || 'making'} · ${q.done || 0} of ${q.of || total} done · ${mm}s`; continue; }
     const left = await hlMissing(list.map(x => ({ self: `live/${x.run}/day-${String(x.day).padStart(3, '0')}` })));
-    if (!left.length && !force) { st.textContent = `done: ${total} day${total > 1 ? 's' : ''} have their highlights (${mm}s)`; return true; }
-    if (q.last && q.last.ok && force) { st.textContent = `remade ${q.last.done} day${q.last.done > 1 ? 's' : ''} (${mm}s)`; return true; }
+    if (!left.length && !force) { st.textContent = `done: ${total} day${total > 1 ? 's' : ''} have their highlights (${mm}s)`; hlSocial(); return true; }
+    if (q.last && q.last.ok && force) { st.textContent = `remade ${q.last.done} day${q.last.done > 1 ? 's' : ''} (${mm}s)`; hlSocial(); return true; }
     if (q.last && !q.last.ok) { st.textContent = 'failed: ' + (q.last.error || '?'); return false; }
     if (mm > 1800) { st.textContent = 'gave up waiting after 30 minutes'; return false; } }
 }
@@ -788,7 +803,8 @@ function recPanel(f, R) {                                         // the network
       txt(`this movement is mine: ${f.agency == null ? '–' : (f.agency * 100).toFixed(0) + '%'}${f.mindLoud != null ? ' · inner sound ' + f.mindLoud : ''}${f.thoughtLoud != null ? ' · thinking ' + f.thoughtLoud : ''}`); }
     if (f.think) { const t = f.think; head('Thinking'); if (t.line) txt('💭 ' + t.line, '#c9a8ff'); txt(`thought ${t.steps} step(s)` + (t.vSay != null ? ` · say ${(t.vSay * 100).toFixed(0)}% vs quiet ${(t.vQuiet * 100).toFixed(0)}%` : '') + ((t.cands || []).length ? ` · ${t.cands.length} moves tried` : '')); }
     if (f.feel) { const nm = ['need D', 'contact S', 'activation A', 'goal g', 'pain P', 'boredom B', 'hunger H', 'stress T', 'weakness W', 'satisfaction Z', 'tiredness Y', 'learning L'], col9 = ['#e0604a', '#5aa9e6', '#e0a030', '#a678f0', '#ff3030', '#888', '#f08030', '#d03060', '#707090', '#50c070', '#6080c0', '#f0d040'];
-      head('How it feels' + (f.energy != null ? ` · energy ${f.energy.toFixed(2)} rest ${(f.rest ?? 0).toFixed(2)}` : '')); f.feel.slice(0, 12).forEach((v, j) => bar(nm[j], v, v.toFixed(2), col9[j]));
+      head('How it feels'); if (f.energy != null) { bar('energy E', f.energy, f.energy.toFixed(2), '#50c0a0'); bar('rest R', f.rest ?? 0, (f.rest ?? 0).toFixed(2), '#60a0e0'); }   // (patch 13) the body's reserves as bars; hunger / tiredness fire when they run low
+      f.feel.slice(0, 12).forEach((v, j) => { if (j !== 8) bar(nm[j], v, v.toFixed(2), col9[j]); });   // weakness W is never written by any life: not shown
       const ev = Object.entries(f.feelEv || {}).filter(([k, v]) => v && k !== 'frozen' && k !== 'E' && k !== 'R').map(([k, v]) => k + (typeof v === 'number' && v !== 1 ? ' ' + v.toFixed(2) : '')); if (ev.length) txt('moved by: ' + ev.join(', '), '#9aa3ab'); }
     if (f.dec) { const d = f.dec, e = f.exe || {}, pl = d.plan || {}; head('Decision'); txt(`${d.free ? 'free to act' : 'held'} · speak ${(d.p * 100).toFixed(0)}%${d.u != null ? ', urge ' + (d.u * 100).toFixed(0) + '%' : ''}${d.why ? ', because: ' + d.why : ''}${pl.steps ? ' · thought ' + pl.steps : ''}`);
       if (e.cmd) txt(`did: forward ${e.cmd[0]} m, turn ${e.cmd[1]}°${e.cmd[2] ? ', pressed' : ''}${e.said ? ', spoke' + (e.word ? ' “' + e.word + '”' : '') : ', silent'}`); }

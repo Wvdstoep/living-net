@@ -167,7 +167,7 @@ def template(ctx, segs):
     sp = ctx['summary'].get('speech') or {}
     if sp: intro += f" Listen for its own voice: it makes {sp['sounds']} sounds today" + (f", and the ones closest to a word sound like {', '.join(sp['closestToWords'][:3])}" if sp['closestToWords'] else ', none of them a word yet') + '.'
     sm = ctx['summary']; outro = f"By the end of the day it lifted things {sm['lifts']} time{'s' if sm['lifts'] != 1 else ''}, handled {sm['thingsHandled']} different things, went back to a thing from memory {sm['returnsFromMemory']} time{'s' if sm['returnsFromMemory'] != 1 else ''}, made {sm['said']} sounds, was understood {sm['understood']} time{'s' if sm['understood'] != 1 else ''}, and put the light on by itself {sm['lightsSelf']} time{'s' if sm['lightsSelf'] != 1 else ''}."
-    return {'intro': intro, 'outro': outro, 'items': items, 'by': 'template'}
+    return {'intro': intro, 'outro': outro, 'items': items, 'by': 'template', 'social': None}
 
 SYS = ("You write the narration of a short documentary video about a baby robot: a neural network that lives day by day in a simulated family home, "
        "with eyes, ears, a mouth, a hand and wheels; on some days a person carries it. You get the facts of the special moments of one day, as the "
@@ -179,7 +179,11 @@ SYS = ("You write the narration of a short documentary video about a baby robot:
        "sounds like and whether it decides to say it out loud. In the intro, after the day, tell the watchers in one sentence what to listen for in its voice today; "
        "in the outro, say in words how its language went (sounds, closest words, understood). Speak slowly: short sentences, a full stop between thoughts. When an item says dark is true, say that it happens in the dark, without sight; when held_by_person is true, that it is in the person's arms. "
        "Also write an intro (what day of which life this is, what the day holds, what to listen for) and an outro (the day's numbers in words, its language), at most three sentences each. "
-       "Answer with JSON only: {\"intro\": \"...\", \"outro\": \"...\", \"items\": [{\"title\": \"at most 6 words\", \"text\": \"...\"}]} with exactly as many items as given, in the same order.")
+       "Also write 'social' for the video's upload page: 'title' (at most 70 characters, concrete and curious, true to the facts, no clickbait), "
+       "'description' (two or three sentences: what this video shows, which life and day, what to watch and listen for; the facts only), and 'hashtags' "
+       "(6 to 8, each starting with #, e.g. #ArtificialLife #BabyRobot #NeuralNetwork plus ones that fit the day). "
+       "Answer with JSON only: {\"intro\": \"...\", \"outro\": \"...\", \"items\": [{\"title\": \"at most 6 words\", \"text\": \"...\"}], "
+       "\"social\": {\"title\": \"...\", \"description\": \"...\", \"hashtags\": [\"#...\"]}} with exactly as many items as given, in the same order.")
 
 def llm(ctx, segs, model):
     import urllib.request
@@ -202,7 +206,11 @@ def llm(ctx, segs, model):
         items = j.get('items') or []
         if len(items) != len(segs): return None
         for it in items: it['title'] = str(it.get('title', ''))[:60]; it['text'] = str(it.get('text', ''))[:400]
-        return {'intro': str(j.get('intro', ''))[:500], 'outro': str(j.get('outro', ''))[:500], 'items': items, 'by': model, 'usage': out.get('usage')}
+        so = j.get('social') if isinstance(j.get('social'), dict) else {}
+        social = {'title': str(so.get('title', ''))[:120], 'description': str(so.get('description', ''))[:800],
+                  'hashtags': [str(h)[:40] for h in (so.get('hashtags') or []) if str(h).startswith('#')][:10]}
+        if not social['title']: social = None
+        return {'intro': str(j.get('intro', ''))[:500], 'outro': str(j.get('outro', ''))[:500], 'items': items, 'by': model, 'usage': out.get('usage'), 'social': social}
     except Exception as e:
         print('  llm failed:', str(e)[:200]); return None
 
@@ -290,8 +298,13 @@ def make_day(key, day, args):
         if not args.no_voice:
             wp = 'day-%03d-h%02d.wav' % (day, k + 1); h['wav'] = wp; h['dur'] = speak(it['text'], os.path.join(od, wp), args.speaker)
         hl.append(h)
+    social = words.get('social') or {   # the template version: from the day's own facts
+        'title': f"{life[0].upper() + life[1:]}, day {day}: " + (hl[0]['title'] if hl else (today or 'a day in the home')),
+        'description': f"A baby robot (a neural network) lives day {day} of {life} in a simulated family home. " + (f"Today: {today}. " if today else '') +
+                       ('Watch for: ' + '; '.join(h['title'].lower() for h in hl[:4]) + '. ' if hl else '') + 'Explainer cards and a narrator tell you what you see; the purple bubble is its own voice.',
+        'hashtags': ['#ArtificialLife', '#BabyRobot', '#NeuralNetwork', '#DevelopmentalRobotics', '#AI', '#LivingNet']}
     doc = {'key': key, 'day': day, 'life': life, 'moments': n, 'made': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'by': words['by'], 'today': today, 'summary': summary,
-           'intro': {'text': words['intro']}, 'outro': {'text': words['outro']}, 'highlights': hl, 'candidates': len(ms)}
+           'intro': {'text': words['intro']}, 'outro': {'text': words['outro']}, 'highlights': hl, 'candidates': len(ms), 'social': social}
     if not args.no_voice:
         for part in ('intro', 'outro'):
             wp = 'day-%03d-%s.wav' % (day, part); doc[part]['wav'] = wp; doc[part]['dur'] = speak(words[part], os.path.join(od, wp), args.speaker)
