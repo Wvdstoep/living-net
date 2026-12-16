@@ -4,7 +4,7 @@
 
 ## The gap today
 
-- Done 16 Dec 2026: the report's byline, `CITATION.cff`, `LICENSE` and both READMEs name Wesley van der Stoep, with a ready citation and BibTeX entry. Still open: the ORCID iD (step 1, point 2) and the affiliation line.
+- Done 16 Dec 2026: the report's byline, `CITATION.cff`, `LICENSE` and both READMEs name Wesley van der Stoep, with a ready citation and BibTeX entry. ORCID 0009-0006-4074-5295 registered and added the same day. Still open: the affiliation line (own company or "independent researcher").
 - The GitHub history is a timestamp (first push 16 Dec 2026 09:18 UTC), but a Git history is not a citable record and the commits carry a generic author name.
 - There is no DOI yet and no arXiv id, so the work has no permanent address that a journal, a reviewer or a search engine treats as a publication.
 

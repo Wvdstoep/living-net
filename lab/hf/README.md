@@ -51,13 +51,14 @@ their eye arrays), and no raw voice recordings of the owner. The family's voices
 
 ## Citation
 
-Author: Wesley van der Stoep. Please cite:
+Author: Wesley van der Stoep, ORCID [0009-0006-4074-5295](https://orcid.org/0009-0006-4074-5295). Please cite:
 
 > Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. https://github.com/Wvdstoep/living-net
 
 ```bibtex
 @techreport{vanderstoep2026livingnet,
   author      = {van der Stoep, Wesley},
+  note        = {ORCID 0009-0006-4074-5295},
   title       = {One network that lives: ten lives of a sound-only agent raised by a simulated family},
   institution = {living-net},
   type        = {Technical report, draft 1},

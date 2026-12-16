@@ -4,7 +4,7 @@ Fill the affiliation and ORCID before submitting. Everything else is ready to pa
 
 **Title:** One network that lives: ten lives of a sound-only agent raised by a simulated family
 
-**Authors:** Wesley van der Stoep (<affiliation or "independent researcher">), ORCID <id once registered>
+**Authors:** Wesley van der Stoep (<affiliation or "independent researcher">), ORCID 0009-0006-4074-5295
 
 **Primary category:** cs.AI (Artificial Intelligence). **Cross-lists:** cs.RO (Robotics), cs.NE (Neural and Evolutionary Computing).
 

@@ -7,6 +7,7 @@ authors:
   - given-names: "Wesley"
     name-particle: "van der"
     family-names: "Stoep"
+    orcid: "https://orcid.org/0009-0006-4074-5295"
 repository-code: "https://github.com/Wvdstoep/living-net"
 license: MIT
 preferred-citation:
@@ -16,6 +17,7 @@ preferred-citation:
     - given-names: "Wesley"
       name-particle: "van der"
       family-names: "Stoep"
+      orcid: "https://orcid.org/0009-0006-4074-5295"
   year: 2026
   month: 12
   notes: "Technical report, draft 1"
