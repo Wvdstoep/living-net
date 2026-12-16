@@ -5,5 +5,5 @@ version: "2026-12-16"
 date-released: "2026-12-16"
 authors:
   - name: "the living-net project owner (see the repository)"
-repository-code: "https://github.com/<owner>/living-net"
+repository-code: "https://github.com/Wvdstoep/living-net"
 license: MIT
