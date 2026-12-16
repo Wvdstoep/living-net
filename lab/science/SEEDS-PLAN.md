@@ -26,6 +26,10 @@ The rule (one life at a time) means life 10 cannot continue while a seed lives. 
 
 Whichever slot: `seeds.sh` refuses to start while a `run_life.py` process lives, and it writes to `/app/local/runs/life10-sN` only (no panel, no viewer entry, no runs.json), so the living life is never touched. The diaries go to the box under `diaries/life10-sN` by the run's own `DIARY_BOX`.
 
+## The decision (16 Dec 09:35 UTC)
+
+The user chose the slot right after the day-20 battery: life 10 is paused at day 20 (its day-20 self untouched), `controls.sh` runs first, then `queue.sh` births seed 2 and seed 3 one after the other to day 20 and writes the summary. Life 10 resumes on round T afterwards, with the user.
+
 ## What is measured
 
 The same rows as in `TABLES.md`, per test day, for each seed: `aaRight`, `aaNearAct`, `aaFarAsk`, `aaDeadAsk`, `aaNooneAct`, `hearWord`, `namesLit`, `namesDark`, `roomLit`, `roomDark`, `agencyRight`, and the ledger rows of the lived days (self-driven moments, things held, help asked, words said on purpose, the listener's recognition of its own voice). `seeds_summary.py` reads every `/app/local/runs/life10-s*/log.json` beside life 10's own and writes `lab/science/data/seeds/SEEDS.md`: per row and test day, each seed's value, the mean, and the range (min to max). With n = 3 a range is the honest spread; no standard deviation is printed.
