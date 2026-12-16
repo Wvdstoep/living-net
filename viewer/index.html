@@ -135,6 +135,21 @@
     <div class="row"><button id="play">Pause</button><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="follow">Follow</button><button id="walls">Low walls</button><button id="ownMap" title="its own map: where it was, coloured by how IT divides the home (its own place sense)">Its map</button><button id="nextSay" title="jump to the next moment it decides to speak">🗣 next</button><button id="nextThink" title="jump to the next moment it really thinks (purple marks)">💭 next</button></div><div id="liveInfo" class="note"></div><div id="ownInfo" class="note"></div>
     <div class="row"><select id="sound"><option value="off">Sound: off</option><option value="ears">Sound: what its ears hear</option><option value="house">Sound: the HOUSE from outside (everything as it really sounds: things, the family, its voice)</option><option value="voice">Sound: its VOICE out loud (only when it decides to speak)</option><option value="mind">Sound: its inner sound (its mouth, every moment)</option><option value="thought">Sound: its THINKING (the inner voice it hears in its head, only while it thinks)</option></select></div>
     <div class="note" id="soundNote" style="margin-top:0;color:var(--accent)"></div><input type="range" id="time" min="0" max="0" value="0" step="0.01"><div id="marks" title="purple = it was thinking (pondered, or weighed speaking) · yellow = it spoke" style="position:relative;height:7px;margin:-2px 0 4px"></div>
+    <div class="row"><button id="vidBtn" title="download this day, or its whole life, as a video of the 3D view with the sounds you tick">⬇ Video</button><span class="note" id="vidState" style="margin:0"></span></div>
+    <div id="vidPanel" class="note" style="display:none;border:1px solid var(--accent);border-radius:8px;padding:8px;margin-top:4px">
+      <b>Video of the 3D view</b> (webm, recorded live in this tab: keep the tab visible while it records)<br>
+      <label><input type="radio" name="vidScope" value="day" checked> this day / episode</label> &nbsp; <label><input type="radio" name="vidScope" value="life"> its whole life (every day of this run, in order)</label><br>
+      sound: <label><input type="checkbox" class="vidCh" value="ears"> its ears</label> <label><input type="checkbox" class="vidCh" value="house" checked> the house</label> <label><input type="checkbox" class="vidCh" value="voice"> its voice</label> <label><input type="checkbox" class="vidCh" value="mind"> inner sound</label> <label><input type="checkbox" class="vidCh" value="thought"> thinking</label><br>
+      speed <select id="vidSpeed"><option value="1">1× (real time: a day ≈ 6 min)</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+      shape <select id="vidShape"><option value="16:9" selected>16:9 YouTube: telemetry left and right, the room in the centre</option><option value="9:16">9:16 Shorts / TikTok: telemetry above and under</option><option value="1:1">1:1 square: telemetry above and under</option><option value="shown">as shown: one column at the right</option></select>
+      size <select id="vidSize"><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+      angle <select id="vidAngle" title="the viewer shows the chosen angle at once; drag the view to fine-tune it, 'as you see now' keeps that"><option value="now" selected>as you see now</option><option value="35,0">front, low (35°)</option><option value="50,0">front, the player's view (50°)</option><option value="35,-40">front-left, low</option><option value="35,40">front-right, low</option><option value="70,0">high (70°)</option><option value="89,0">straight from above</option><option value="20,0">very low (20°)</option></select>
+      camera <select id="vidCam"><option value="follow" selected>follows the robot</option><option value="free">fixed: the whole home</option></select>
+      zoom <select id="vidZoom"><option value="1">as now</option><option value="0.7" selected>closer (0.7)</option><option value="0.5">close (0.5)</option><option value="1.4">further (1.4)</option></select><br>
+      <label><input type="checkbox" id="vidText" checked> day, clock and words on the picture</label> <label><input type="checkbox" id="vidTele" checked> the network's telemetry beside it (eye, beliefs, feelings, decision, hand)</label><br>
+      <button id="vidStart">● Record and download</button> <button id="vidStop" style="display:none">■ Stop (keeps what is recorded)</button>
+      <div class="note" id="vidNote" style="margin:4px 0 0">The sounds are the same files the Sound menu plays; ticked ones are mixed. Its voice and its thinking sound only at the moments it spoke / thought, as in the player. At 2× the sound plays twice as fast.</div>
+    </div>
     <div class="sub" id="clock"></div>
 
     <h2>What its eyes get now</h2>
@@ -202,7 +217,7 @@ const controls = new OrbitControls(camera, renderer.domElement); controls.target
 const ambient = new THREE.AmbientLight(0xffffff, 0.4); scene.add(ambient);
 const sky = new THREE.HemisphereLight(0xbfd4ff, 0x202020, 0.35); scene.add(sky);   // a faint night light so the robot and rooms stay visible
 const sun = new THREE.DirectionalLight(0xfff2dd, 0.6); sun.position.set(-4, 12, -6); sun.castShadow = true; scene.add(sun);
-function resize() { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+function resize() { if (REC.on) return; const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(host);
 
 const col = c => new THREE.Color(c[0], c[1], c[2]);
@@ -529,9 +544,12 @@ function apply(t) {
 let prev = performance.now();
 function loop(now) {
   const dt = (now - prev) / 1000; prev = now;
-  if (S.ep && S.playing) { S.t += dt / MOMENT * S.speed; if (S.t >= S.ep.frames.length - 1) { S.t = S.ep.frames.length - 1; S.playing = false; $('play').textContent = 'Play'; } }
+  if (REC.on && S.ep) { S.t = Math.max(0, (performance.now() - REC.p0) / 1000 / MOMENT * REC.speed); if (S.t >= S.ep.frames.length - 1) { S.t = S.ep.frames.length - 1; S.playing = false; } recSchedule(); }
+  else if (S.ep && S.playing) { S.t += dt / MOMENT * S.speed; if (S.t >= S.ep.frames.length - 1) { S.t = S.ep.frames.length - 1; S.playing = false; $('play').textContent = 'Play'; } }
   if (S.ep) apply(S.t);
-  controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+  if (REC.on && REC.cam === 'follow' && S.ep) { const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (f) { controls.target.lerp(P(f.x, f.y, 0.5), 0.12); camera.position.copy(controls.target).add(REC.off); camera.lookAt(controls.target); } }
+  else controls.update();
+  renderer.render(scene, camera); if (REC.on) recDraw(); requestAnimationFrame(loop);
 }
 
 // ---------------------------------------------------------------- sound: what it heard, what it hears in its mind, its voice
@@ -580,6 +598,154 @@ function soundNote() {
   const ep = S.ep, k = S.sound, has = !ep ? true : k === 'off' ? true : k === 'ears' ? !!ep.audio : k === 'house' ? !!ep.house : k === 'voice' ? (!!ep.voice || ep.kind === 'play') : k === 'thought' ? !!ep.thought : !!ep.mind;
   $('soundNote').textContent = has ? '' : (ep.kind === 'live' ? 'No sound of this kind for this day: live days of life 7A keep what its ears heard and its voice; its inner sound, its thinking and the house from outside are kept from the 7B code on (life 7B-cont from its next start).' : 'This episode has no sound of this kind.');
 }
+
+// ---------------------------------------------------------------- video: a day or a whole life of the 3D view as a webm, with the chosen sound channels mixed (16 Dec)
+const REC = { on: false, t0: 0, speed: 1, chans: [], sched: 0, bufs: {}, rec: null, chunks: [], cv: null, g: null, dest: null, units: [], unit: 0, stop: false, t00: 0, text: true, old: null };
+$('vidBtn').onclick = () => { const p = $('vidPanel'); p.style.display = p.style.display === 'none' ? '' : 'none'; };
+$('vidStop').onclick = () => { REC.stop = true; };
+function camOffset(zoom) {                                        // the camera relative to what it looks at: the chosen angle (elevation, azimuth) at the current distance, or the view as it is
+  const cur = camera.position.clone().sub(controls.target), dist = cur.length() * zoom, a = $('vidAngle').value;
+  if (a === 'now') return cur.multiplyScalar(zoom);
+  const [el, az] = a.split(',').map(x => x * Math.PI / 180); return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist);
+}
+$('vidAngle').onchange = () => { if (REC.on || $('vidAngle').value === 'now') return; const off = camOffset(1); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target); controls.update(); };   // preview in the viewer
+function recUnits() {                                              // what to record: [{self, ep}] in order
+  const scope = document.querySelector('input[name=vidScope]:checked').value, cur = $('selfSel').value;
+  if (scope === 'day' || !S.data) return [{ self: cur, ep: +$('epSel').value || 0 }];
+  if (cur.startsWith('live/')) {                                     // every finished day of this run, in order; the day it is living now is left out
+    const run = cur.split('/')[1]; const opts = [...$('selfSel').options].map(o => o.value).filter(v => v.startsWith('live/' + run + '/day-')).sort();
+    return opts.map(v => ({ self: v, ep: 0 })); }
+  return S.data.episodes.map((e, i) => ({ self: cur, ep: i }));
+}
+function recTitle(f) {
+  const ep = S.ep, d = S.data; const day = (S.liveName || '').match(/day-(\d+)/); const hh = f.hour != null ? `${String(Math.floor(f.hour)).padStart(2, '0')}:${String(Math.floor((f.hour % 1) * 60)).padStart(2, '0')}` : '';
+  const who = d && d.name ? d.name : (S.liveName || '').split('/')[1] || ''; const i = Math.floor(S.t);
+  const top = `${who}${day ? ' · day ' + (+day[1]) : (d && d.age_days != null ? ' · ' + d.age_days + ' days old' : '')} · ${hh} · moment ${i + 1} of ${ep.frames.length}`;
+  const said = f.said ? (f.understood ? `it says “${f.understood}”` : (f.own ? `it says ~${f.own}` : 'it makes a sound')) : '';
+  const heard = (f.heard && f.heard[0] && f.heard[0][0]) ? `hears “${f.heard[0][0]}”` : ''; const ev = (f.events || []).slice(0, 2).join(' · ');
+  return [top, [said, heard, ev].filter(Boolean).join(' · ')];
+}
+function recImg(key, b64) {                                      // its eye pictures (base64 png in the frame) as images, a few kept
+  if (!b64) return null; const have = REC.imgs[key]; if (have) return have.ok ? have.img : (have.img.complete && have.img.naturalWidth ? (have.ok = true, have.img) : null);
+  const ks = Object.keys(REC.imgs); if (ks.length > 12) delete REC.imgs[ks[0]];
+  const img = new Image(); img.src = 'data:image/png;base64,' + b64; REC.imgs[key] = { img, ok: false }; return null;
+}
+function recLayout(shape, size, tele, shownAspect) {       // where the room and the telemetry go on the picture
+  let W, H; if (shape === '16:9') { H = size; W = Math.round(size * 16 / 9); } else if (shape === '9:16') { W = size; H = Math.round(size * 16 / 9); } else if (shape === '1:1') { W = H = Math.round(size * 1.5); } else { H = size; W = Math.round(size * shownAspect / 2) * 2; }
+  if (!tele) return { w: W, h: H, v: { x: 0, y: 0, w: W, h: H }, panels: [] };
+  if (shape === '16:9') { const pw = Math.round(W * 0.21); return { w: W, h: H, v: { x: pw, y: 0, w: W - 2 * pw, h: H }, panels: [{ x: 0, y: 0, w: pw, h: H, part: 'a' }, { x: W - pw, y: 0, w: pw, h: H, part: 'b' }] }; }
+  if (shape === '9:16' || shape === '1:1') { const vh = Math.round(W * (shape === '1:1' ? 0.56 : 0.72)), ph = Math.round((H - vh) / 2); return { w: W, h: H, v: { x: 0, y: ph, w: W, h: vh }, panels: [{ x: 0, y: 0, w: W, h: ph, part: 'a' }, { x: 0, y: ph + vh, w: W, h: H - ph - vh, part: 'b' }] }; }
+  const pw = Math.round(W * 0.3); return { w: W, h: H, v: { x: 0, y: 0, w: W - pw, h: H }, panels: [{ x: W - pw, y: 0, w: pw, h: H, part: 'all' }] };
+}
+function recPanel(f, R) {                                         // the network's telemetry (the side panel of the player) drawn into the rectangle R, flowing into columns
+  const g = REC.g, W = S.data.world, part = R.part; g.fillStyle = '#111519'; g.fillRect(R.x, R.y, R.w, R.h);
+  const wide = R.w > R.h * 1.6, ncol = wide ? (R.w > 1500 ? 4 : 3) : 1, cw = Math.floor(R.w / ncol);
+  const fs = Math.max(9, Math.min(22, Math.round(Math.min(cw / 22, R.h / (wide ? 22 : 54))))), lh = fs * 1.35, pad = Math.round(fs * 0.7), tw = cw - 2 * pad; let col = 0, x = R.x + pad, y = R.y + pad, done = false;
+  const nl = h => { if (y + h > R.y + R.h - pad / 2) { col++; if (col >= ncol) { done = true; return false; } x = R.x + pad + col * cw; y = R.y + pad; } return true; };
+  const txt = (t, c = '#d8dde2', bold = false) => { if (done || !nl(lh)) return; g.font = `${bold ? 600 : 400} ${fs}px system-ui, sans-serif`; g.fillStyle = c; g.textBaseline = 'top'; let s = String(t); while (s.length > 1 && g.measureText(s).width > tw) s = s.slice(0, -1); g.fillText(s, x, y); y += lh; };
+  const head = t => { if (done) return; y += lh * 0.3; txt(t, '#f0b429', true); };
+  const bar = (k, v, sv, c, signed) => { if (done || !nl(lh)) return; g.font = `400 ${fs}px system-ui, sans-serif`; g.fillStyle = '#9aa3ab'; g.fillText(k, x, y); const bx = x + Math.round(tw * 0.36), bw = Math.round(tw * 0.4), by = y + Math.round(fs * 0.25), bh = Math.max(3, Math.round(fs * 0.55));
+    g.fillStyle = '#242a30'; g.fillRect(bx, by, bw, bh); const vv = Math.max(-1, Math.min(1, v || 0)); g.fillStyle = c || '#5aa9e6';
+    if (signed) g.fillRect(bx + bw / 2 + (vv < 0 ? vv * bw / 2 : 0), by, Math.abs(vv) * bw / 2, bh); else g.fillRect(bx, by, Math.max(0, vv) * bw, bh);
+    g.fillStyle = '#d8dde2'; g.fillText(sv, bx + bw + pad / 2, y); y += lh; };
+  const partA = part === 'a' || part === 'all', partB = part === 'b' || part === 'all';
+  if (partA) {
+    const ew = Math.round((tw - pad) / 2), eh = Math.round(ew * 0.75); if (nl(eh + lh + 2)) {
+      const ie = recImg('e' + Math.floor(S.t), f.eye), ii = f.ir ? recImg('i' + Math.floor(S.t), f.ir) : null;
+      g.fillStyle = '#000'; g.fillRect(x, y, ew, eh); g.fillRect(x + ew + pad, y, ew, eh); g.imageSmoothingEnabled = false;
+      if (ie) g.drawImage(ie, x, y, ew, eh); if (ii) g.drawImage(ii, x + ew + pad, y, ew, eh); g.imageSmoothingEnabled = true; y += eh + 2;
+      g.font = `400 ${Math.round(fs * 0.85)}px system-ui, sans-serif`; g.fillStyle = '#9aa3ab'; g.fillText('what its eyes get', x, y); g.fillText(f.ir ? 'infrared' : 'no infrared', x + ew + pad, y); y += lh; }
+    txt(f.driver === 'network' ? 'the network drives' : f.driver === 'self' ? (f.alone ? 'ALONE: its own commands move it' : 'put down: its own commands move it') : f.driver === 'random' ? 'random walker (yardstick)' : 'held by the person', f.driver === 'network' || f.driver === 'self' ? '#f0b429' : '#d8dde2');
+    txt(`${f.closed ? 'eyes closed · ' : ''}${f.lit < 0.3 ? 'dark here' : 'lit here'} (${f.lit})${f.sees ? ' · in view: ' + f.sees : ''} · surprise ${f.surprise}`);
+    (f.events || []).slice(0, 2).forEach(e => txt(e, '#50c070'));
+    if (f.sounding && f.sounding.length) txt('♪ ' + f.sounding.join(', ') + ` · loudness ${f.loud}`, '#f0b429'); else txt(`loudness ${f.loud}`);
+    if (f.heard && f.heard.length) txt(`a person says: “${f.heard.join(' ')}”`, '#bcd');
+    head('Believes it is in'); f.roomBelief.forEach((p, r) => bar(W.rooms[r].name, p, (p * 100).toFixed(0) + '%', r === f.room ? '#50c070' : '#5aa9e6'));
+    head('Expects to hear'); f.words.slice(0, 3).forEach(([w, p]) => bar(w, p, (p * 100).toFixed(0) + '%', w === f.sees ? '#50c070' : '#5aa9e6'));
+    if (f.act) { head('Its commands'); bar('forward', f.act.fwd / 0.5, f.act.fwd.toFixed(2) + ' m', '#5aa9e6', true); bar('turn', f.act.turn / 45, f.act.turn.toFixed(0) + '°', '#5aa9e6', true); bar('press', f.act.press / 5, f.act.press.toFixed(1), f.act.press > 0 ? '#f0b429' : '#5aa9e6', true);
+      if (f.act.posture != null) { bar('posture', f.act.posture, f.act.posture >= 0.5 ? 'stand' : 'sit', '#50c070'); bar('reach', f.act.reach, f.act.reach.toFixed(2)); bar('grasp', f.act.grasp / 5, f.act.grasp > 0 ? 'close' : 'open', f.act.grasp > 0 ? '#f0b429' : '#5aa9e6', true); } }
+  }
+  if (partB) {
+    if (f.sayP != null) { head('Voice'); txt(`wants to speak ${(f.sayP * 100).toFixed(0)}%` + (f.said ? (f.understood ? ` · 🗣 said “${f.understood}”` : ` · 🗣 spoke${f.own ? ', closest “' + f.own + '”' : ''}`) : '') + (f.why ? ` (${f.why})` : ''), f.said ? '#f0b429' : '#d8dde2');
+      txt(`this movement is mine: ${f.agency == null ? '–' : (f.agency * 100).toFixed(0) + '%'}${f.mindLoud != null ? ' · inner sound ' + f.mindLoud : ''}${f.thoughtLoud != null ? ' · thinking ' + f.thoughtLoud : ''}`); }
+    if (f.think) { const t = f.think; head('Thinking'); if (t.line) txt('💭 ' + t.line, '#c9a8ff'); txt(`thought ${t.steps} step(s)` + (t.vSay != null ? ` · say ${(t.vSay * 100).toFixed(0)}% vs quiet ${(t.vQuiet * 100).toFixed(0)}%` : '') + ((t.cands || []).length ? ` · ${t.cands.length} moves tried` : '')); }
+    if (f.feel) { const nm = ['need D', 'contact S', 'activation A', 'goal g', 'pain P', 'boredom B', 'hunger H', 'stress T', 'weakness W', 'satisfaction Z', 'tiredness Y', 'learning L'], col9 = ['#e0604a', '#5aa9e6', '#e0a030', '#a678f0', '#ff3030', '#888', '#f08030', '#d03060', '#707090', '#50c070', '#6080c0', '#f0d040'];
+      head('How it feels' + (f.energy != null ? ` · energy ${f.energy.toFixed(2)} rest ${(f.rest ?? 0).toFixed(2)}` : '')); f.feel.slice(0, 12).forEach((v, j) => bar(nm[j], v, v.toFixed(2), col9[j]));
+      const ev = Object.entries(f.feelEv || {}).filter(([k, v]) => v && k !== 'frozen' && k !== 'E' && k !== 'R').map(([k, v]) => k + (typeof v === 'number' && v !== 1 ? ' ' + v.toFixed(2) : '')); if (ev.length) txt('moved by: ' + ev.join(', '), '#9aa3ab'); }
+    if (f.dec) { const d = f.dec, e = f.exe || {}, pl = d.plan || {}; head('Decision'); txt(`${d.free ? 'free to act' : 'held'} · speak ${(d.p * 100).toFixed(0)}%${d.u != null ? ', urge ' + (d.u * 100).toFixed(0) + '%' : ''}${d.why ? ', because: ' + d.why : ''}${pl.steps ? ' · thought ' + pl.steps : ''}`);
+      if (e.cmd) txt(`did: forward ${e.cmd[0]} m, turn ${e.cmd[1]}°${e.cmd[2] ? ', pressed' : ''}${e.said ? ', spoke' + (e.word ? ' “' + e.word + '”' : '') : ', silent'}`); }
+    if (f.hand || f.life9) { const hd = f.hand || {}, l9 = f.life9 || {}, pg = l9.progress9, sp = l9.speech9, fm = l9.family9, who = ['mummy', 'daddy', 'someone', 'nobody']; head('Body and life 9');
+      if (f.hand) txt(`hand: ${hd.posture < 0.5 ? 'sitting' : 'standing'}${hd.held ? ', holding ' + hd.held : ''}${hd.reach ? ', reaching ' + hd.reach.toFixed(2) : ''}${hd.grasp ? ', grasp closed' : ''}${hd.contact ? ', contact' : ''}`, hd.held ? '#f0b429' : '#d8dde2');
+      if (pg) txt(`attends to ${pg.key || 'nothing'}${pg.err != null ? ', error ' + pg.err.toFixed(2) : ''}, learning ${pg.learn.toFixed(2)}`);
+      if (sp) txt(`voice near it: ${who[sp.who] || 'nobody'}${sp.turn === 1 ? ' speaking' : ''}${sp.kind ? ' (' + sp.kind + ')' : ''}`);
+      if (l9.drives) txt('drives: ' + (Object.entries(l9.drives).map(([k, v]) => k + ' ' + v.toFixed(2)).join(', ') || 'none') + (l9.want ? ' · want ' + (typeof l9.want === 'string' ? l9.want : JSON.stringify(l9.want)) : ''));
+      if (fm) txt(`the person: ${fm.routine || 'idle'}${fm.held ? ', holds ' + fm.held : ''}${fm.look ? ', looks at ' + fm.look : ''}`); }
+  }
+}
+function recDraw() {                                              // the 3D picture, the telemetry column and two lines of text on the export canvas
+  const g = REC.g, cv = REC.cv, V = REC.lay.v; g.fillStyle = '#0c0f12'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(renderer.domElement, V.x, V.y, V.w, V.h);
+  if (S.ep && REC.lay.panels.length) { const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (f) for (const R of REC.lay.panels) try { recPanel(f, R); } catch (e) {} }
+  if (!REC.text || !S.ep) return; const f = S.ep.frames[Math.min(S.ep.frames.length - 1, Math.floor(S.t))]; if (!f) return;
+  const [a, b] = recTitle(f); const fs = Math.max(10, Math.round(Math.min(V.h / 30, V.w / 48))); g.font = `600 ${fs}px system-ui, sans-serif`; g.textBaseline = 'top';
+  const pad = Math.round(fs * 0.5); const w = Math.min(V.w - 2 * pad, Math.max(g.measureText(a).width, b ? g.measureText(b).width : 0) + pad * 2);
+  g.fillStyle = 'rgba(16,20,24,0.78)'; g.fillRect(V.x + pad, V.y + pad, w, (b ? 2.3 : 1.3) * fs + pad); g.fillStyle = '#f2f2f2'; g.fillText(a, V.x + pad * 2, V.y + pad * 1.5, w - pad * 2);
+  if (b) { g.fillStyle = f.said ? '#f0b429' : '#bcd'; g.fillText(b, V.x + pad * 2, V.y + pad * 1.5 + fs * 1.1, w - pad * 2); }
+}
+function recSchedule() {                                          // sound: every ticked channel, moment by moment, on the audio clock (8 s ahead)
+  const ep = S.ep, n = ep.frames.length, upto = Math.min(n, Math.floor(S.t) + Math.ceil(8 * REC.speed / MOMENT));
+  for (; REC.sched < upto; REC.sched++) { const i = REC.sched, f = ep.frames[i], at = REC.t0 + i * MOMENT / REC.speed; if (at < AC.currentTime - 0.05) continue;
+    for (const c of REC.chans) { const buf = REC.bufs[c]; if (!buf) continue;
+      if (c === 'voice' && !f.said) continue; if (c === 'thought' && !(f.think && f.think.heard)) continue;
+      if (i * MOMENT >= buf.duration) continue;
+      const src = AC.createBufferSource(); src.buffer = buf; src.playbackRate.value = REC.speed; src.connect(REC.gain); src.start(at, i * MOMENT, MOMENT); } }
+}
+async function recLoadUnit(u) {                                   // load the self / episode and decode its sound files
+  if ($('selfSel').value !== u.self || !S.data) { $('selfSel').value = u.self; await loadSelf(u.self); }
+  if (+$('epSel').value !== u.ep) { $('epSel').value = u.ep; } setEpisode(u.ep); S.playing = false;
+  REC.bufs = {}; const ep = S.ep, urls = { ears: ep.audio, house: ep.house, voice: ep.voice, mind: ep.mind, thought: ep.thought };
+  for (const c of REC.chans) if (urls[c]) REC.bufs[c] = await buffer(urls[c]);
+}
+$('vidStart').onclick = async () => {
+  if (REC.on || !S.ep) return; unlockAudio(); AC = AC || new AudioContext();
+  const units = recUnits(); if (!units.length) return;
+  REC.chans = [...document.querySelectorAll('.vidCh:checked')].map(x => x.value); REC.speed = +$('vidSpeed').value; REC.text = $('vidText').checked; REC.tele = $('vidTele').checked; REC.imgs = {}; REC.cam = $('vidCam').value;
+  REC.off = camOffset(+$('vidZoom').value); if (REC.cam === 'follow') controls.enabled = false;
+  else { controls.target.copy(P(...(S.centre || [4, 4]), 0)); camera.position.copy(controls.target).add(REC.off); camera.lookAt(controls.target); controls.update(); }
+  const r = host.getBoundingClientRect(); REC.lay = recLayout($('vidShape').value, +$('vidSize').value, REC.tele, r.width / Math.max(1, r.height)); const W = REC.lay.w, H = REC.lay.h;
+  REC.old = { sound: S.sound, speed: S.speed, pr: renderer.getPixelRatio(), w: r.width, h: r.height, playing: S.playing, live: S.liveName, self: $('selfSel').value, ep: +$('epSel').value };
+  const V = REC.lay.v; S.sound = 'off'; renderer.setPixelRatio(1); renderer.setSize(V.w, V.h, false); camera.aspect = V.w / V.h; camera.updateProjectionMatrix();
+  { const sc = Math.min(r.width / V.w, r.height / V.h), cs = renderer.domElement.style; cs.width = Math.round(V.w * sc) + 'px'; cs.height = Math.round(V.h * sc) + 'px'; cs.marginLeft = Math.round((r.width - V.w * sc) / 2) + 'px'; cs.marginTop = Math.round((r.height - V.h * sc) / 2) + 'px'; }   // on screen: the same shape, letterboxed
+  REC.cv = document.createElement('canvas'); REC.cv.width = W; REC.cv.height = H; REC.g = REC.cv.getContext('2d');
+  REC.dest = AC.createMediaStreamDestination(); REC.gain = AC.createGain(); REC.gain.gain.value = 0.9; REC.gain.connect(REC.dest); REC.gain.connect(AC.destination);
+  const stream = new MediaStream([...REC.cv.captureStream(30).getVideoTracks(), ...(REC.chans.length ? REC.dest.stream.getAudioTracks() : [])]);
+  const mime = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  if (!mime) { $('vidState').textContent = 'this browser cannot record video (use Chrome, Edge or Firefox)'; return; }
+  REC.chunks = []; REC.rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: H >= 1080 ? 8e6 : 4e6, audioBitsPerSecond: 128000 });
+  REC.rec.ondataavailable = e => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+  const name0 = (units[0].self.startsWith('live/') ? units[0].self.split('/')[1] : units[0].self).replace(/[^\w.-]+/g, '_');
+  const dayName = units[0].self.endsWith('/now') && S.data ? 'day-' + String(S.data.age_days).padStart(3, '0') : (units[0].self.match(/day-\d+/) || ['ep' + units[0].ep])[0];
+  const fname = `${name0}-${units.length > 1 ? 'life' : dayName}-${REC.speed}x.webm`;
+  REC.rec.onstop = () => { const blob = new Blob(REC.chunks, { type: 'video/webm' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+    if (REC.lastUrl) URL.revokeObjectURL(REC.lastUrl); REC.lastUrl = a.href;
+    $('vidState').innerHTML = `saved ${fname} (${(blob.size / 1e6).toFixed(1)} MB) · <a href="${a.href}" download="${fname}" style="color:var(--accent)">save again</a>`; };
+  REC.stop = false; $('vidStart').style.display = 'none'; $('vidStop').style.display = ''; REC.t00 = performance.now();
+  try {
+    REC.rec.start(1000); REC.on = true;
+    for (let k = 0; k < units.length && !REC.stop; k++) {
+      REC.on = false; await recLoadUnit(units[k]); REC.sched = 0; S.t = 0; lastShown = -1; apply(0); renderer.render(scene, camera); recDraw();
+      REC.p0 = performance.now() + 300; REC.t0 = AC.currentTime + 0.3; REC.on = true; S.playing = true;   // the same instant on both clocks: picture by the wall clock, sound on the audio clock
+      while (!REC.stop && S.playing) { await new Promise(r => setTimeout(r, 250));
+        const mm = Math.round((performance.now() - REC.t00) / 1000); $('vidState').textContent = `recording ${units.length > 1 ? `day ${k + 1} of ${units.length}: ` : ''}moment ${Math.floor(S.t) + 1} of ${S.ep.frames.length} · ${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`; }
+      await new Promise(r => setTimeout(r, 400));                      // the last moment's sound
+    }
+  } catch (e) { console.error(e); $('vidState').textContent = 'recording failed: ' + e.message; }
+  REC.on = false; try { REC.rec.stop(); } catch (e) {}
+  try { REC.gain.disconnect(); } catch (e) {}
+  controls.enabled = true; controls.update();
+  const o = REC.old; S.sound = o.sound; S.speed = o.speed; S.playing = false; $('play').textContent = 'Play'; renderer.setPixelRatio(o.pr); REC.old = null; { const cs = renderer.domElement.style; cs.marginLeft = cs.marginTop = ''; } resize();
+  $('vidStart').style.display = ''; $('vidStop').style.display = 'none';
+  if (units.length > 1 && $('selfSel').value !== o.self) { $('selfSel').value = o.self; await loadSelf(o.self); if (o.ep) { $('epSel').value = o.ep; setEpisode(o.ep); } }
+};
 
 // ---------------------------------------------------------------- tests over its life
 const METRICS = [
@@ -822,7 +988,7 @@ document.addEventListener('keydown', e => {
   const k = { ArrowUp: 'fwd', w: 'fwd', W: 'fwd', ArrowDown: 'back', s: 'back', S: 'back', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }[e.key];
   if (k) { e.preventDefault(); cmd(k); } });
 async function liveRefresh() {
-  if (!S.liveName) return;
+  if (!S.liveName || REC.on) return;
   let d; try { d = await (await fetch('data/' + S.liveName + '.json?' + Date.now())).json(); } catch (e) { return; }
   const ep = d.episodes[0], old = S.ep, n0 = old.frames.length, atEnd = S.t >= n0 - 2;
   if (d.age_days !== S.data.age_days) { S.data = d; S.ep = ep; S.t = 0; soundNote(); }
