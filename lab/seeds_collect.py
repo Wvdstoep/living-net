@@ -10,10 +10,12 @@ HAND = {'life10': {'name': 'life 10: things, probes, the family that leaves room
 ROWS = [('aaRight', 'help: asks or acts rightly (6 situations)', 0.5), ('aaNearAct', 'near a working switch, a person near: acts', 0.5), ('aaFarAsk', 'switch far, person near: asks', 0.5),
         ('aaDeadAsk', 'dead switch, person near: asks', 0.5), ('aaNooneAct', 'switch far, nobody home: acts (should be 0)', 0.5), ('aaHelpArrives', 'its calls answered where a person was near', None),
         ('hearWord', 'a family word, unheard voice, sound only: which word', 1 / 117), ('namesLit', 'names the thing in view, lit', None), ('namesDark', 'names the thing in view, dark', None),
-        ('roomLit', 'which room, lit', None), ('roomDark', 'which room, dark', None), ('agencyRight', 'own movement vs carried, by its agency sense', 0.5)]
+        ('roomLit', 'which room, lit', None), ('roomDark', 'which room, dark', None), ('agencyRight', 'own movement vs carried, by its agency sense', 0.5),
+        ('nameHeldHit', 'says the word of the thing in its hand (parent near, silent)', None), ('nameHeldContrast', 'the word in hand: with that thing minus with another thing', 0.0), ('nameHeldSocial', 'the word in hand: parent near minus alone', 0.0)]   # (life 11 U)
 LEDGER = [('selfShare', 'moments it drove itself (share of the day)'), ('metresSelf', 'metres walked by itself'), ('bumpsPerMetre', 'bumps per metre'), ('said', 'sounds it made'),
           ('understood', 'its own voice heard as a word by the listener'), ('pressesSelf', 'its own switch presses'), ('lightsBySelf', 'lights it turned on itself'), ('pickups', 'things it picked up'),
-          ('releasesPlaced', 'things it put down on a place'), ('emptyReaches', 'reaches that closed on nothing'), ('lookDown', 'moments looking down'), ('alone', 'moments alone'), ('ladderMax', 'highest ladder step reached')]
+          ('releasesPlaced', 'things it put down on a place'), ('emptyReaches', 'reaches that closed on nothing'), ('lookDown', 'moments looking down'), ('alone', 'moments alone'), ('ladderMax', 'highest ladder step reached'),
+          ('wordLessonNamed', 'word lesson: the parent named the thing in its hand'), ('wordLessonAnswered', 'word lesson: its sound answered with the name'), ('wordLessonPraised', 'word lesson: it said the word in its hand (praised)')]   # (life 11 U)
 
 
 def jread(p, d):
@@ -46,6 +48,7 @@ def member(key, seed, out, living):
             v = lg.get(k)
             if k == 'selfShare': v = (lg.get('selfMoments') or 0) / lg['moments'] if lg.get('moments') else None
             elif k == 'pickups' and isinstance(v, dict): v = sum(x for x in v.values() if isinstance(x, (int, float)))
+            elif k.startswith('wordLesson'): v = (lg.get('wordLesson') or {}).get(k[len('wordLesson'):].lower()) if isinstance(lg.get('wordLesson'), dict) else None   # (life 11 U)
             if isinstance(v, (int, float)) and not isinstance(v, bool): row[k] = round(float(v), 3)
         led[str(int(d['day']))] = row
     return {'key': key, 'seed': seed, 'age': int(days[-1].get('day', 0)) if days else 0, 'moments': sum(int(d.get('moments') or 0) for d in days),

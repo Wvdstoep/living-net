@@ -29,6 +29,17 @@ One recurrent network ("the self") lives days in a four-room home with about twe
 | `datasets/fetch.py` | the public datasets the seeds and the words were built from, with licences |
 | `EVAL-RESULTS.md`, `EVAL-TABLE.md` | the concept-memory round before the lives (words bound to a borrowed DINOv2 eye; seeds, baselines, ablations) |
 
+
+## Life 11: the word lesson (born as three seeds)
+
+Life 11 is life 10's code (round T) plus one change, the **word lesson** (`lab/patches/u1_wordlesson_patch.py`): the parent names the
+thing the self's own hand lifts, answers its sounds with the name, and praises the word said with the thing in hand. It adds a battery part
+`nameHeld` (`living-net11/school/tests11.py`: the contrast P(says X | holds X) − P(says X | holds another thing), and near-a-parent minus alone).
+`living-net11/` holds only the files that differ from `living-net10/` (`school/homelife.py`, `school/ledger10.py`, `school/test_child.py`,
+`school/tests11.py`, `tests/test_wordlesson11.py`); apply the patch to a copy of `living-net10` to rebuild it. The pre-registration, with the
+predictions written before birth, is `lab/LIFE11-NOTES.md`. Life 11 is lived as a cohort of three seeds, one day each in turn, by the lab
+controller (`lab/controller.py`); the viewer's Seeds page shows them side by side.
+
 ## How a life is run
 
 Requirements: Python 3.11, PyTorch 2.x (CPU is enough: a day takes 15 to 30 minutes on 3 cores, a night 5 to 7 minutes, a battery 20 to 100 minutes), numpy. `pip install -r living-net10/requirements.txt`.
