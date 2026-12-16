@@ -5,20 +5,27 @@ version: "2026-12-16"
 date-released: "2026-12-16"
 authors:
   - given-names: "Wesley"
-    name-particle: "van der"
-    family-names: "Stoep"
+    family-names: "van der Stoep"
     orcid: "https://orcid.org/0009-0006-4074-5295"
 repository-code: "https://github.com/Wvdstoep/living-net"
 license: MIT
+doi: "10.5281/zenodo.25306997"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25306997"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25306998"
+    description: "Version v0.1"
 preferred-citation:
   type: report
   title: "One network that lives: ten lives of a sound-only agent raised by a simulated family"
   authors:
     - given-names: "Wesley"
-      name-particle: "van der"
-      family-names: "Stoep"
+      family-names: "van der Stoep"
       orcid: "https://orcid.org/0009-0006-4074-5295"
   year: 2026
   month: 12
   notes: "Technical report, draft 1"
+  doi: "10.5281/zenodo.25306997"
   url: "https://github.com/Wvdstoep/living-net"

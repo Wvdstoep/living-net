@@ -8,7 +8,7 @@ Fill the affiliation and ORCID before submitting. Everything else is ready to pa
 
 **Primary category:** cs.AI (Artificial Intelligence). **Cross-lists:** cs.RO (Robotics), cs.NE (Neural and Evolutionary Computing).
 
-**Comments:** Technical report, draft 1. 1708 character abstract. Code, data and lab notebook: https://github.com/Wvdstoep/living-net (doi:10.5281/zenodo.NNNNNNN once the release is archived). Every lived day replayable at https://living-viewer.mavicpro-fan.my-app.engineer.
+**Comments:** Technical report, draft 1. 1708 character abstract. Code, data and lab notebook: https://github.com/Wvdstoep/living-net (doi:10.5281/zenodo.25306997). Every lived day replayable at https://living-viewer.mavicpro-fan.my-app.engineer.
 
 **Licence:** CC BY 4.0 (arXiv's "Creative Commons Attribution" option).
 

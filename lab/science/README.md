@@ -1,5 +1,7 @@
 # living-net: one network that lives
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25306997.svg)](https://doi.org/10.5281/zenodo.25306997)
+
 Repository: https://github.com/Wvdstoep/living-net. Viewer (every day of every life, replayable): https://living-viewer.mavicpro-fan.my-app.engineer.
 
 Ten lives of a sound-only agent raised by a simulated family, with every lived moment replayable, a nightly ledger as the instrument, a fixed test battery every four days, and an append-only lab notebook. Code, notes, run data and the report are here; the frames of every day are on the viewer.
@@ -86,7 +88,7 @@ Author: Wesley van der Stoep, ORCID [0009-0006-4074-5295](https://orcid.org/0009
 
 Please cite:
 
-> Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. https://github.com/Wvdstoep/living-net
+> Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. Zenodo. https://doi.org/10.5281/zenodo.25306997
 
 ```bibtex
 @techreport{vanderstoep2026livingnet,
@@ -97,7 +99,8 @@ Please cite:
   type        = {Technical report, draft 1},
   year        = {2026},
   month       = dec,
-  url         = {https://github.com/Wvdstoep/living-net}
+  doi         = {10.5281/zenodo.25306997},
+  url         = {https://doi.org/10.5281/zenodo.25306997}
 }
 ```
 

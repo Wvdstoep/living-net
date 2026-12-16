@@ -75,7 +75,7 @@ Loading everything with the `datasets` library is not the point of these files: 
 
 Author: Wesley van der Stoep, ORCID [0009-0006-4074-5295](https://orcid.org/0009-0006-4074-5295). Please cite:
 
-> Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. https://github.com/Wvdstoep/living-net
+> Wesley van der Stoep (2026). *One network that lives: ten lives of a sound-only agent raised by a simulated family*. Technical report, draft 1. Zenodo. https://doi.org/10.5281/zenodo.25306997
 
 ```bibtex
 @techreport{vanderstoep2026livingnet,
@@ -86,6 +86,7 @@ Author: Wesley van der Stoep, ORCID [0009-0006-4074-5295](https://orcid.org/0009
   type        = {Technical report, draft 1},
   year        = {2026},
   month       = dec,
-  url         = {https://github.com/Wvdstoep/living-net}
+  doi         = {10.5281/zenodo.25306997},
+  url         = {https://doi.org/10.5281/zenodo.25306997}
 }
 ```

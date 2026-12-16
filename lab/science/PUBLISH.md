@@ -6,7 +6,7 @@
 
 - Done 16 Dec 2026: the report's byline, `CITATION.cff`, `LICENSE` and both READMEs name Wesley van der Stoep, with a ready citation and BibTeX entry. ORCID 0009-0006-4074-5295 registered and added the same day. Still open: the affiliation line (own company or "independent researcher").
 - The GitHub history is a timestamp (first push 16 Dec 2026 09:18 UTC), but a Git history is not a citable record and the commits carry a generic author name.
-- There is no DOI yet and no arXiv id, so the work has no permanent address that a journal, a reviewer or a search engine treats as a publication.
+- Done 16 Dec 2026: Zenodo record for release v0.1, DOI 10.5281/zenodo.25306998; concept DOI (all versions) 10.5281/zenodo.25306997, https://zenodo.org/records/25306998. Still open: arXiv or OSF Preprints.
 
 ## Step 1: put your name on it (today, 15 minutes, owner + engineer)
 
