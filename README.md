@@ -1,5 +1,7 @@
 # living-net: one network that lives
 
+Repository: https://github.com/Wvdstoep/living-net. Viewer (every day of every life, replayable): https://living-viewer.mavicpro-fan.my-app.engineer.
+
 Ten lives of a sound-only agent raised by a simulated family, with every lived moment replayable, a nightly ledger as the instrument, a fixed test battery every four days, and an append-only lab notebook. Code, notes, run data and the report are here; the frames of every day are on the viewer.
 
 - **Report (start here):** [`lab/science/REPORT.md`](lab/science/REPORT.md)
@@ -20,7 +22,7 @@ One recurrent network ("the self") lives days in a four-room home with about twe
 | `living-net10/school/` | the world and the days: `homelife.py` (the home, the day, the carrier, the ladder, needs, the lesson), `things9.py` / `homeworld9.py` (things and physics), `speech9.py` / `sentences9.py` / `family.py` / `routines9.py` (the talking family), `needs9.py` (drives), `soundworld.py` (sound by distance and direction), `run_life.py` (a life: days, nights, batteries), `test_child.py` (the battery in a child process), `tests7.py` / `tests7b.py` / `tests8.py` / `tests9.py` (the battery items and their controls), `ledger10.py` (the nightly ledger), `probes10.py` (probe mornings), `labcontrol.py` (the owner's panel), `liveview.py` / `live_logs.py` (the frames for the viewer) |
 | `living-net10/tests/` | unit tests per step (`python3 tests/test_<name>.py`); `lab/patches/*_regress*.sh` runs the set |
 | `lab/` | the notebook (`BUILDLOG.md`), the plans and audits (`LIFE*.md`, `AUDIT*.md`), the patches by round (`patches/`), the birth bundle of life 10 (`birth10/`), the controller and watchdog (`controller.py`, `watchdog.py`), the word-building scripts (`build_words9.py`, `build_family_words.py`) |
-| `lab/science/` | this package: `REPORT.md`, `TABLES.md`, `data/` (every life's log.json), `collect.py` (builds the tables), `born_self.py` + `controls.sh` (the newborn control and the battery-noise rerun), `seeds.sh` (the same code born again with another seed), `fetch_logs.sh`, `repo_build.py`, `OUTREACH.md` |
+| `lab/science/` | this package: `REPORT.md`, `TABLES.md`, `data/` (every life's log.json), `collect.py` (builds the tables), `born_self.py` + `controls.sh` (the newborn control and the battery-noise rerun), `seeds.sh` + `SEEDS-PLAN.md` + `seeds_summary.py` (the same code born again with another seed: the plan, the queue script, the summary), `fetch_logs.sh`, `repo_build.py`, `OUTREACH.md` |
 | `viewer/` | the 3D viewer (`index.html`, `server.js`, three.js in `vendor/`); its data (frames, sound) is not in the repository |
 | `caregiver/` | the caregiver app: a person is the carrier of a saved self, with a microphone |
 | `seed/` | the seed eye, ear and voice decoder a fresh life is born with (`school/seed_senses.py`, `school/seed_voice.py`) |

@@ -12,6 +12,10 @@ We raised one recurrent network through ten simulated lives in a four-room home 
 - Build the PDF: `pandoc lab/science/REPORT.md -o report.pdf --pdf-engine=xelatex -V geometry:margin=2.5cm` (or submit the Markdown rendered through any editor). arXiv asks for an endorsement for a first submission in cs.AI; a person from one of the groups below can give it after reading the report.
 - Before submitting: fill section 9 with citations (Oudeyer & Kaplan 2007; Cangelosi & Schlesinger 2015; Vong et al. 2024 Science; Orhan & Lake 2024; Défossez et al. 2024 Moshi; Hafner et al. 2023 DreamerV3; Bardes et al. 2024 V-JEPA), and the seeds and controls results once they exist.
 
+## A DOI without waiting for arXiv (Zenodo)
+
+Zenodo gives a citable DOI to a GitHub release in minutes and needs no endorsement: sign in to zenodo.org with the GitHub account, switch the `living-net` repository on under GitHub in the Zenodo settings, then make a release on GitHub (tag `v0.1`, title "living-net: report draft 1 and ten lives"). Zenodo archives the release and mints a DOI; put it in `CITATION.cff` (`doi:`) and in the README. The report on arXiv can cite that DOI for the code and data, and each later release gets its own version DOI under the same concept DOI.
+
 ## Who to write to (groups, not individuals; check their current pages)
 
 1. Developmental robotics: the IEEE ICDL conference community (International Conference on Development and Learning), the Developmental Robotics groups (Cangelosi, Manchester; Oudeyer's Flowers team, Inria Bordeaux; Nagai, Tokyo). Ask: would one of their students run `seeds.sh` on their cluster and compare.

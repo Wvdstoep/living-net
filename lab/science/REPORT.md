@@ -88,7 +88,7 @@ Nights kept / lived: life 5 38/45, 6A 18/20, 7A 50/65, 7C 31/31, 8 25/26, 8B 35/
 
 ## 7. What the data do not show, and what is missing
 
-1. **One birth per life.** Every number above is n = 1. The seed protocol (`seeds.sh`: the life-10 code born again with other seeds, the same days, the same batteries) is written and waits for compute (one life at a time on the pod; about 10 to 12 hours to day 20 per seed).
+1. **One birth per life.** Every number above is n = 1. The seed protocol (`seeds.sh`: the life-10 code born again with other seeds, the same days, the same batteries; the plan and the slot options in `SEEDS-PLAN.md`; the summary by `seeds_summary.py`) is written and waits for compute (one life at a time on the pod; about 10 to 14 hours to day 20 per seed).
 2. **Lives differ in more than one thing.** Each life changed the world and the self; a difference between 9B and 10 has several causes. Within a life, changes are made by stop-and-continue on the same self with the change logged (rounds R, S, T of life 10), which gives before/after on one self, not a controlled comparison.
 3. **Controls.** The ask/act rows have a chance line (0.5), the life-9 parts carry random / still / nearest / newborn controls from the same starts, the probe mornings carry physics controls; the newborn-self battery (`controls.sh`: a self built exactly as at birth, no day lived, through the whole battery, two seeds) and a battery-noise rerun (the same self, another battery seed) are written and run when the pod is free.
 4. **No pre-registration.** The lives' questions were written before each birth (the LIFE*.md plans) but the acceptance values were not fixed in advance except for the instruments' acceptance tests.
@@ -103,9 +103,41 @@ Nights kept / lived: life 5 38/45, 6A 18/20, 7A 50/65, 7C 31/31, 8 25/26, 8B 35/
 - A life: `lab/science/seeds.sh <seed>` runs the exact birth line of life 10 (section 5 of README). A battery on a saved self: `school/test_child.py --out DIR --day N --self DIR/self.pt ...` (the exact flags in `lab/science/controls.sh`).
 - The frames of every day of lives 1 to 10 are kept as `day-NNN.json` (one per day, 1 to 6 MB) on the viewer; the run folders (diaries, selves, logs) are archived as tar files with sha256 on the project's storage box and can be shared on request (tens of GB).
 
-## 9. Related work (to be completed with citations)
+## 9. Related work
 
-Developmental robotics and intrinsically motivated learning (Oudeyer and colleagues; Cangelosi and Schlesinger's Developmental Robotics), the baby-model line that learns words from one child's video (Vong et al. 2024, CVCL; Orhan and Lake), full-duplex speech models without turns (Moshi), world models (Dreamer, V-JEPA), and the artificial-life tradition of open-ended agents. The difference this project tries to make is not in any single component but in the setting: one network, whole lived days with sleep, a family as the only source of structure, sound-only input, and the lived day itself as the measuring instrument.
+The project sits between four literatures and borrows its questions from each.
+
+**Developmental robotics.** Cognitive developmental robotics as a programme (Asada et al. 2009) and the textbook of the field (Cangelosi and Schlesinger 2015) set the frame: a body in a world, a caregiver, development over time as the object of study, not a fixed task. The iCub platform (Metta et al. 2010) is where most of that work lives; the lived days here are its cheap simulated cousin. Smith and Gasser (2005) list what babies have that learning systems lack (multimodality, incremental days, a social world, language as late and grounded); the self here was built to have each of those, and the family is the social world.
+
+**Intrinsic motivation and curiosity.** The boredom feeling, the effectance and curiosity rewards of life 7C, and the learning-progress feeling of life 9 follow Oudeyer, Kaplan and Hafner (2007) and the learning-progress line of work that came from it (Oudeyer and Smith 2016; Schmidhuber 1991 for the first formulation). The help-asking rows measure something that line rarely does: when a curious agent should stop and ask.
+
+**Learning language from one child.** Sullivan et al. (2021) released a headcam corpus of one child (SAYCam); Orhan, Gupta and Lake (2020) and Vong, Wang, Orhan and Lake (2024, CVCL) showed what a network learns from that one child's days. The difference here: no transcript enters the self; the words are sound through its own ears, the family answers what it does, and the next-word readout measures what it has come to expect, not what it was taught. Kuhl (2004) on what infants extract from speech before words, and Tomasello (2003) on language as a usage-based, joint-attention achievement, are the developmental background for the joint-attention routines of life 9.
+
+**Speech models without turns and world models.** The mouth and the listener are small, but the question (speak or stay quiet, in a stream, without turns) is the one full-duplex speech models ask (Moshi: Defossez et al. 2024). The planner that imagines candidate next moments is a tiny relative of learned world models used for control (Dreamer: Hafner et al. 2020, 2023; the predictive joint-embedding line, LeCun 2022). Nothing here competes with those on scale; the contribution is the setting.
+
+**Open-endedness and artificial life.** Stanley, Lehman and Soros (2017) argue for open-ended processes as the goal rather than a task; the lineage of ten lives with a notebook, where each life answers one question and corrections are made on a copy and logged, is one small way of running such a process with an audit trail. The developmental psychologist's method (Piaget 1952: one observer, a few children, diaries of whole days) is the older model for it.
+
+References
+
+- Asada, M., Hosoda, K., Kuniyoshi, Y., Ishiguro, H., Inui, T., Yoshikawa, Y., Ogino, M., Yoshida, C. (2009). Cognitive developmental robotics: a survey. IEEE Transactions on Autonomous Mental Development 1(1), 12-34.
+- Cangelosi, A., Schlesinger, M. (2015). Developmental Robotics: From Babies to Robots. MIT Press.
+- Defossez, A., Mazare, L., Orsini, M., Royer, A., Perez, P., Jegou, H., Grave, E., Zeghidour, N. (2024). Moshi: a speech-text foundation model for real-time dialogue. arXiv:2410.00037.
+- Hafner, D., Lillicrap, T., Ba, J., Norouzi, M. (2020). Dream to control: learning behaviors by latent imagination. ICLR 2020. Hafner, D., Pasukonis, J., Ba, J., Lillicrap, T. (2023). Mastering diverse domains through world models. arXiv:2301.04104.
+- Kuhl, P. K. (2004). Early language acquisition: cracking the speech code. Nature Reviews Neuroscience 5, 831-843.
+- LeCun, Y. (2022). A path towards autonomous machine intelligence. OpenReview, version 0.9.2.
+- Metta, G., Natale, L., Nori, F., Sandini, G., Vernon, D., Fadiga, L., von Hofsten, C., Rosander, K., Lopes, M., Santos-Victor, J., Bernardino, A., Montesano, L. (2010). The iCub humanoid robot: an open-systems platform for research in cognitive development. Neural Networks 23(8-9), 1125-1134.
+- Orhan, A. E., Gupta, V. V., Lake, B. M. (2020). Self-supervised learning through the eyes of a child. NeurIPS 2020.
+- Oudeyer, P.-Y., Kaplan, F., Hafner, V. V. (2007). Intrinsic motivation systems for autonomous mental development. IEEE Transactions on Evolutionary Computation 11(2), 265-286.
+- Oudeyer, P.-Y., Smith, L. B. (2016). How evolution may work through curiosity-driven developmental process. Topics in Cognitive Science 8(2), 492-502.
+- Piaget, J. (1952). The Origins of Intelligence in Children. International Universities Press (original 1936).
+- Schmidhuber, J. (1991). A possibility for implementing curiosity and boredom in model-building neural controllers. From Animals to Animats: SAB 1991, 222-227.
+- Smith, L., Gasser, M. (2005). The development of embodied cognition: six lessons from babies. Artificial Life 11(1-2), 13-29.
+- Stanley, K. O., Lehman, J., Soros, L. (2017). Open-endedness: the last grand challenge you've never heard of. O'Reilly Radar.
+- Sullivan, J., Mei, M., Perfors, A., Wojcik, E., Frank, M. C. (2021). SAYCam: a large, longitudinal audiovisual dataset recorded from the infant's perspective. Open Mind 5, 20-29.
+- Tomasello, M. (2003). Constructing a Language: A Usage-Based Theory of Language Acquisition. Harvard University Press.
+- Vong, W. K., Wang, W., Orhan, A. E., Lake, B. M. (2024). Grounded language acquisition through the eyes and ears of a single child. Science 383(6682), 504-511.
+
+The reference list was written from memory of the literature and checked for author, venue and year as far as the authors could; a reader who finds an error is asked to open an issue on the repository.
 
 ## 10. How to read the notebook
 
